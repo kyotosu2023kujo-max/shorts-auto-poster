@@ -1088,5 +1088,26 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "切断されたプラナリアが問いかける自己の謎 #Shorts",
+    "theme": "プラナリアの記憶再生と自己同一性の崩壊",
+    "angle": "自己同一性のパラドックス",
+    "tone": "思考実験・挑発",
+    "opening_line": "もし君の体が真っ二つに切られたら、どっちが本物の君だと思う？",
+    "style": {
+      "語り口": "友人に話す口調",
+      "構成": "問いかけ始まり",
+      "視点": "視聴者本人",
+      "結末": "行動提案",
+      "長さ": "45秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]

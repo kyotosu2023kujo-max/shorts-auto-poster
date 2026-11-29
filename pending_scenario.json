@@ -1,61 +1,75 @@
 {
-  "title": "さようならという言葉が秘めた祈りの奇跡 #Shorts",
-  "theme": "「さようなら」の語源と変遷（接続詞「然様ならば」から別れの祈りへ）",
-  "angle": "探求者の異変",
-  "opening_line": "私、さようならは、愛を告げる接続詞としてこの世に生まれました。",
+  "title": "切断されたプラナリアが問いかける自己の謎 #Shorts",
+  "theme": "プラナリアの記憶再生と自己同一性の崩壊",
+  "angle": "自己同一性のパラドックス",
+  "opening_line": "もし君の体が真っ二つに切られたら、どっちが本物の君だと思う？",
   "scenes": [
     {
-      "narration": "私、さようならは、愛を告げる接続詞としてこの世に生まれました。",
+      "narration": "もし君の体が真っ二つに切られたら、どっちが本物の君だと思う？実はプラナリアって生き物は、両方とも完全な君になれるんだ。",
       "visual_search_queries": [
-        "old manuscript writing ink",
-        "close up calligraphy vintage japanese paper"
+        "microscope organism petri dish",
+        "planarian flatworm underwater"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "私はかつて接続詞でした",
+      "subtitle_text": "二つに切られたら君はどっち？",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": "flash"
+    },
+    {
+      "narration": "こいつ、頭と尻尾に分断すると、それぞれが脳や内臓を復元して二匹に増える。ここまではただの超再生。",
+      "visual_search_queries": [
+        "laboratory microscope cell division",
+        "flatworm regeneration biology"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "切断されても二匹に再生",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
+    },
+    {
+      "narration": "ゾッとするのはここから。特定の記憶を学習させた後で頭を落としても、尻尾から生えた新しい体にその記憶が残ってたんだよ。",
+      "visual_search_queries": [
+        "dark science laboratory brain scan",
+        "neuron synapses glowing microscope"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "頭を失っても残る記憶",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
+    },
+    {
+      "narration": "脳を一から作り直したのに記憶があるなら、君の意識って本当はどこに宿ってるのか、説明つかないじゃん？",
+      "visual_search_queries": [
+        "person looking at mirror confused",
+        "silhouette human head mystery glowing"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "意識の正体はどこにある？",
       "subtitle_color": "yellow",
       "subtitle_position": "center",
       "screen_effect": "none"
     },
     {
-      "narration": "ある言葉の探求者が、私の正体である『然様ならば』の記録を紐解き、筆を止めました。",
+      "narration": "今夜鏡を見て考えてみてよ。もし全身が別の細胞に置き換わっても、君が君だと言い切れる証拠、探してみて。",
       "visual_search_queries": [
-        "scholar reading old book vintage library candlelight",
-        "thoughtful man writing desk"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "探求者が気づいた真実",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "『そうであるなら、潔く受け入れよう』という、運命への静かな祈りが宿っていたからです。",
-      "visual_search_queries": [
-        "sunset river cherry blossom silhouette",
-        "melancholy emotional peaceful landscape"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "運命を受け入れる祈り",
-      "subtitle_color": "cyan",
-      "subtitle_position": "center",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "今日去りゆく大切な背中へ、この受け止める優しさを、そっと手渡してみてください。",
-      "visual_search_queries": [
-        "walking away sunset gentle light friends",
-        "parting farewell emotional path"
+        "man staring into bathroom mirror",
+        "shadow reflections dark room identity"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "大切な背中へ手渡して",
-      "subtitle_color": "white",
+      "subtitle_text": "君が君である証拠を探せ",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "「さよなら」の日本語―日本人の心情と文化（竹内整一著・平凡社新書）",
-    "hook_comment": "あなたがこれまでで一番心に残っている「さようなら」は、どんな別れでしたか？"
+    "book_title": "理由と人格―非人格性の倫理に向けて（デレク・パーフィット著）",
+    "hook_comment": "もし自分と全く同じ記憶と意識を持つクローンが目の前に現れたら、どっちを「本物のあなた」と呼びますか？"
   },
-  "uncertain_facts": []
+  "uncertain_facts": [
+    "プラナリアの脳外記憶保存メカニズム（エピジェネティクスや体細胞シグナル等の仮説があるが完全な定説には至っていない）"
+  ]
 }
