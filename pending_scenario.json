@@ -1,75 +1,73 @@
 {
-  "title": "切断されたプラナリアが問いかける自己の謎 #Shorts",
-  "theme": "プラナリアの記憶再生と自己同一性の崩壊",
-  "angle": "自己同一性のパラドックス",
-  "opening_line": "もし君の体が真っ二つに切られたら、どっちが本物の君だと思う？",
+  "title": "黄色信号が命を削る3秒の最期の願い #Shorts",
+  "theme": "黄色信号の点灯時間「3秒」が決まる物理的理由",
+  "angle": "最期のメッセージ",
+  "opening_line": "ねえ、黄色信号の私に許された寿命が、なぜ「3秒」だけか知ってる？",
   "scenes": [
     {
-      "narration": "もし君の体が真っ二つに切られたら、どっちが本物の君だと思う？実はプラナリアって生き物は、両方とも完全な君になれるんだ。",
+      "narration": "ねえ、黄色信号の私に許された寿命が、なぜ「3秒」だけか知ってる？赤に変わる直前、私が命を削って届ける最期のメッセージなんだ。",
       "visual_search_queries": [
-        "microscope organism petri dish",
-        "planarian flatworm underwater"
+        "traffic light yellow changing red night cinematic",
+        "yellow traffic light close up dramatic"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "二つに切られたら君はどっち？",
+      "subtitle_text": "命を削る「3秒」の謎",
       "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "flash"
+      "subtitle_position": "bottom",
+      "screen_effect": null
     },
     {
-      "narration": "こいつ、頭と尻尾に分断すると、それぞれが脳や内臓を復元して二匹に増える。ここまではただの超再生。",
+      "narration": "なんで3秒か。それはね、時速50キロの車が交差点の手前で安全に止まれるよう、物理計算で導き出された奇跡の猶予時間だから。",
       "visual_search_queries": [
-        "laboratory microscope cell division",
-        "flatworm regeneration biology"
+        "car braking at intersection road physics",
+        "city traffic intersection twilight"
       ],
       "camera_motion": "static",
-      "subtitle_text": "切断されても二匹に再生",
+      "subtitle_text": "安全に止まる奇跡の猶予",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": "none"
+      "screen_effect": null
     },
     {
-      "narration": "ゾッとするのはここから。特定の記憶を学習させた後で頭を落としても、尻尾から生えた新しい体にその記憶が残ってたんだよ。",
+      "narration": "私が消えゆくまでの3秒間、君が無事に止まれるようにって、毎回命がけで祈りながらカウントしてるんだよ。",
       "visual_search_queries": [
-        "dark science laboratory brain scan",
-        "neuron synapses glowing microscope"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "頭を失っても残る記憶",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "脳を一から作り直したのに記憶があるなら、君の意識って本当はどこに宿ってるのか、説明つかないじゃん？",
-      "visual_search_queries": [
-        "person looking at mirror confused",
-        "silhouette human head mystery glowing"
+        "traffic signal amber glowing glowing rain cinematic",
+        "melancholy traffic lights night bokeh"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "意識の正体はどこにある？",
-      "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "今夜鏡を見て考えてみてよ。もし全身が別の細胞に置き換わっても、君が君だと言い切れる証拠、探してみて。",
-      "visual_search_queries": [
-        "man staring into bathroom mirror",
-        "shadow reflections dark room identity"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "君が君である証拠を探せ",
+      "subtitle_text": "命がけで祈る3秒間",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": "none"
+      "screen_effect": null
+    },
+    {
+      "narration": "なのにさ、黄色を見た君たち人間って、一体何してると思う？",
+      "visual_search_queries": [
+        "driver hand on steering wheel intense look",
+        "car interior driver night city lights"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "黄色を見た人間は何する？",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": null
+    },
+    {
+      "narration": "止まるどころか、猛加速して突っ込んでくるよね？私の命がけの3秒、ただのロケットスタートの合図になってて泣けてくるんだけど！",
+      "visual_search_queries": [
+        "car speeding through intersection fast motion",
+        "car accelerating fast night city"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "ロケットスタート合図！？",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": "flash"
     }
   ],
   "reference_book": {
-    "book_title": "理由と人格―非人格性の倫理に向けて（デレク・パーフィット著）",
-    "hook_comment": "もし自分と全く同じ記憶と意識を持つクローンが目の前に現れたら、どっちを「本物のあなた」と呼びますか？"
+    "book_title": "交通工学（土木学会編）",
+    "hook_comment": "黄色信号が見えた時、正直に言って止まりますか？それとも加速しちゃいますか？"
   },
-  "uncertain_facts": [
-    "プラナリアの脳外記憶保存メカニズム（エピジェネティクスや体細胞シグナル等の仮説があるが完全な定説には至っていない）"
-  ]
+  "uncertain_facts": []
 }
