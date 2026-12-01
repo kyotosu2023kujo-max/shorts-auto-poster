@@ -1,73 +1,73 @@
 {
-  "title": "黄色信号が命を削る3秒の最期の願い #Shorts",
-  "theme": "黄色信号の点灯時間「3秒」が決まる物理的理由",
-  "angle": "最期のメッセージ",
-  "opening_line": "ねえ、黄色信号の私に許された寿命が、なぜ「3秒」だけか知ってる？",
+  "title": "ヒッグス場が語る宇宙消滅の真実 #Shorts",
+  "theme": "偽の真空と真空崩壊の思考実験",
+  "angle": "思考実験の視覚化",
+  "opening_line": "「ヒッグス場さん、宇宙を滅ぼす準備は完了したと？」ええ、私たちはずっと偽の安定に腰掛けていただけです。",
   "scenes": [
     {
-      "narration": "ねえ、黄色信号の私に許された寿命が、なぜ「3秒」だけか知ってる？赤に変わる直前、私が命を削って届ける最期のメッセージなんだ。",
+      "narration": "「ヒッグス場さん、宇宙を滅ぼす準備は完了したと？」ええ、私たちはずっと偽の安定に腰掛けていただけです。",
       "visual_search_queries": [
-        "traffic light yellow changing red night cinematic",
-        "yellow traffic light close up dramatic"
+        "abstract energy field",
+        "quantum particle simulation"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "命を削る「3秒」の謎",
+      "subtitle_text": "宇宙を滅ぼす準備完了？",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
-      "screen_effect": null
+      "screen_effect": "none"
     },
     {
-      "narration": "なんで3秒か。それはね、時速50キロの車が交差点の手前で安全に止まれるよう、物理計算で導き出された奇跡の猶予時間だから。",
+      "narration": "「崩壊の引き金は何ですか？」ただの量子トンネル効果。ある日突然、泡が生まれ光速で膨張します。",
       "visual_search_queries": [
-        "car braking at intersection road physics",
-        "city traffic intersection twilight"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "安全に止まる奇跡の猶予",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": null
-    },
-    {
-      "narration": "私が消えゆくまでの3秒間、君が無事に止まれるようにって、毎回命がけで祈りながらカウントしてるんだよ。",
-      "visual_search_queries": [
-        "traffic signal amber glowing glowing rain cinematic",
-        "melancholy traffic lights night bokeh"
+        "glowing expanding sphere",
+        "cosmic bubble expanding"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "命がけで祈る3秒間",
+      "subtitle_text": "量子効果で光速膨張",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": null
+      "screen_effect": "flash"
     },
     {
-      "narration": "なのにさ、黄色を見た君たち人間って、一体何してると思う？",
+      "narration": "「物質も意識も消える恐怖ですね」いいえ、滅亡ではありません。物理法則が真の姿へ生まれ変わる祝祭です。",
       "visual_search_queries": [
-        "driver hand on steering wheel intense look",
-        "car interior driver night city lights"
+        "galaxy dissolving into light",
+        "universe rebirth abstract"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "黄色を見た人間は何する？",
-      "subtitle_color": "yellow",
+      "subtitle_text": "滅亡ではなく新法則の誕生",
+      "subtitle_color": "white",
       "subtitle_position": "center",
-      "screen_effect": null
+      "screen_effect": "none"
     },
     {
-      "narration": "止まるどころか、猛加速して突っ込んでくるよね？私の命がけの3秒、ただのロケットスタートの合図になってて泣けてくるんだけど！",
+      "narration": "「でも私たちは消滅しますよね？」実はその泡、もう何億年も前に生まれて、今あなたの隣を通過中かもしれません。",
       "visual_search_queries": [
-        "car speeding through intersection fast motion",
-        "car accelerating fast night city"
+        "person looking at night sky",
+        "light wall approaching earth"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "ロケットスタート合図！？",
+      "camera_motion": "static",
+      "subtitle_text": "すでに隣を通過中かも",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
-      "screen_effect": "flash"
+      "screen_effect": "none"
+    },
+    {
+      "narration": "「防ぐ方法は？」ありません。だからこそ今夜は、まだ原子が存在している奇跡を祝して贅沢な晩飯を食べてください。",
+      "visual_search_queries": [
+        "delicious feast dinner table",
+        "cheers toast celebration"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "今夜は奇跡に乾杯しよう",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "交通工学（土木学会編）",
-    "hook_comment": "黄色信号が見えた時、正直に言って止まりますか？それとも加速しちゃいますか？"
+    "book_title": "宇宙の終わりに何が起こるのか（ケイティ・マック著）",
+    "hook_comment": "光速で迫る真空崩壊は予知不能ですが、もし明日世界が終わるなら最後の晩餐は何を食べますか？"
   },
   "uncertain_facts": []
 }
