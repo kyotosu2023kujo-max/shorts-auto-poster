@@ -1,73 +1,65 @@
 {
-  "title": "ヒッグス場が語る宇宙消滅の真実 #Shorts",
-  "theme": "偽の真空と真空崩壊の思考実験",
-  "angle": "思考実験の視覚化",
-  "opening_line": "「ヒッグス場さん、宇宙を滅ぼす準備は完了したと？」ええ、私たちはずっと偽の安定に腰掛けていただけです。",
+  "title": "偽りの安定値が囁く宇宙消滅の詩 #Shorts",
+  "theme": "偽の真空と真空崩壊の恐怖",
+  "angle": "現在の宇宙の安定は完全なゼロではなく仮初めの数値にすぎないという常識の否定",
+  "opening_line": "問おう、現在の宇宙を満たすエネルギーは、本当に絶対の安定たるゼロだと思うかい？",
   "scenes": [
     {
-      "narration": "「ヒッグス場さん、宇宙を滅ぼす準備は完了したと？」ええ、私たちはずっと偽の安定に腰掛けていただけです。",
+      "narration": "問おう、現在の宇宙を満たすエネルギーは、本当に絶対の安定たるゼロだと思うかい？",
       "visual_search_queries": [
-        "abstract energy field",
-        "quantum particle simulation"
+        "deep space galaxy zoom",
+        "abstract glowing nebula",
+        "mysterious dark cosmos"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "宇宙を滅ぼす準備完了？",
+      "subtitle_text": "宇宙の安定は本物か？",
       "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
+      "subtitle_position": "center",
+      "screen_effect": null
     },
     {
-      "narration": "「崩壊の引き金は何ですか？」ただの量子トンネル効果。ある日突然、泡が生まれ光速で膨張します。",
+      "narration": "答えは否。私という数値は、より低い谷を知らないだけの偽の真空にすぎないのです。",
       "visual_search_queries": [
-        "glowing expanding sphere",
-        "cosmic bubble expanding"
+        "quantum particles glowing wave",
+        "energy field simulation abstract",
+        "abstract physics concept"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "量子効果で光速膨張",
+      "camera_motion": "static",
+      "subtitle_text": "私たちは偽りの谷にいる",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "flash"
     },
     {
-      "narration": "「物質も意識も消える恐怖ですね」いいえ、滅亡ではありません。物理法則が真の姿へ生まれ変わる祝祭です。",
+      "narration": "もし一度でも真の底へ滑落すれば、光速で広がる虚無の泡が、すべての原子を白紙に戻す。",
       "visual_search_queries": [
-        "galaxy dissolving into light",
-        "universe rebirth abstract"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "滅亡ではなく新法則の誕生",
-      "subtitle_color": "white",
-      "subtitle_position": "center",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "「でも私たちは消滅しますよね？」実はその泡、もう何億年も前に生まれて、今あなたの隣を通過中かもしれません。",
-      "visual_search_queries": [
-        "person looking at night sky",
-        "light wall approaching earth"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "すでに隣を通過中かも",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "「防ぐ方法は？」ありません。だからこそ今夜は、まだ原子が存在している奇跡を祝して贅沢な晩飯を食べてください。",
-      "visual_search_queries": [
-        "delicious feast dinner table",
-        "cheers toast celebration"
+        "expanding sphere explosion space",
+        "light shockwave universe 3d",
+        "stars disappearing cosmic void"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "今夜は奇跡に乾杯しよう",
-      "subtitle_color": "cyan",
+      "subtitle_text": "光速の泡が全てを消す",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": null
+    },
+    {
+      "narration": "滅びの予兆すら届かぬ今、あなたはまた問うのでしょう。宇宙の絶対の安定とは何か、と。",
+      "visual_search_queries": [
+        "infinite starry night loop",
+        "cosmic horizon dark quiet",
+        "deep universe peaceful stars"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "絶対の安定とは何か",
+      "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "宇宙の終わりに何が起こるのか（ケイティ・マック著）",
-    "hook_comment": "光速で迫る真空崩壊は予知不能ですが、もし明日世界が終わるなら最後の晩餐は何を食べますか？"
+    "book_title": "宇宙の終焉 何が始まり、どう終わるのか（ケイティ・マック著）",
+    "hook_comment": "もし真空崩壊が起きたら光速で迫るため気づくことすらできません。この静寂をどう感じますか？"
   },
   "uncertain_facts": []
 }
