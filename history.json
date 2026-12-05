@@ -1193,5 +1193,26 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "自然界の数字が1ばかり選ぶ不可解な法則 #Shorts",
+    "theme": "ベンフォードの法則（数値データの先頭桁の偏り）",
+    "angle": "直感と確率の相違",
+    "tone": "思考実験・挑発",
+    "opening_line": "緊急速報です。私、数字の1が、世界のあらゆるデータの先頭に居座る確率は30％を超えています。",
+    "style": {
+      "語り口": "ニュース速報風",
+      "構成": "結論先出し",
+      "視点": "数字の視点",
+      "結末": "行動提案",
+      "長さ": "20秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]

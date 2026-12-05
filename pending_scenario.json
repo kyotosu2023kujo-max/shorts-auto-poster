@@ -1,73 +1,52 @@
 {
-  "title": "光速の99.9％が証言する最悪の宇宙死 #Shorts",
-  "theme": "光速航行時における星間物質と光の相対論的脅威",
-  "angle": "最悪のシミュレーション",
-  "opening_line": "「光速の99.9％さん、人類があなたに追いついたらどうなります？」「私の領域では、最悪の処刑が待っています。」",
+  "title": "自然界の数字が1ばかり選ぶ不可解な法則 #Shorts",
+  "theme": "ベンフォードの法則（数値データの先頭桁の偏り）",
+  "angle": "直感と確率の相違",
+  "opening_line": "緊急速報です。私、数字の1が、世界のあらゆるデータの先頭に居座る確率は30％を超えています。",
   "scenes": [
     {
-      "narration": "「光速の99.9％さん、人類があなたに追いついたらどうなります？」「私の領域では、最悪の処刑が待っています。」",
+      "narration": "緊急速報です。私、数字の1が、世界のあらゆるデータの先頭に居座る確率は30％を超えています。",
       "visual_search_queries": [
-        "spaceship flying near light speed deep space",
-        "futuristic cockpit warning alarm dark"
+        "breaking news background",
+        "digital numbers glowing",
+        "number one abstract data"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "最悪の処刑が待つ",
+      "subtitle_text": "数字の1が先頭になる確率は3割",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash"
     },
     {
-      "narration": "事実その1、無害な真空が猛毒に変わります。漂う水素原子が、強烈な陽子ビームとなって船体を蜂の巣にするのです。",
+      "narration": "均等に現れるはずの数字の中で、私は9の約6倍も頻繁に発生しているのです。",
       "visual_search_queries": [
-        "particle accelerator proton collision beam",
-        "cosmic dust particles glow macro"
+        "mathematical data graph",
+        "flowing numbers code",
+        "financial chart analysis"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "宇宙の水素が陽子ビームに",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "事実その2、致死の被曝です。あらゆる遮蔽を貫く放射線が、乗組員のDNAをわずか数秒でズタズタに破壊します。",
-      "visual_search_queries": [
-        "dna strand damage radiation glow abstract",
-        "medical radiation silhouette danger"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "数秒でDNAが破壊される",
-      "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "flash"
-    },
-    {
-      "narration": "事実その3、星明かりの凶器化です。前方の光が極限まで青方偏移し、死を招くガンマ線の嵐となって焼き尽くします。",
-      "visual_search_queries": [
-        "blueshift star light tunnel hyperdrive",
-        "gamma ray burst blue flash cosmos"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "星明かりがガンマ線に激変",
+      "subtitle_text": "数字の9より6倍も出やすい事実",
       "subtitle_color": "white",
-      "subtitle_position": "bottom",
+      "subtitle_position": "center",
       "screen_effect": "none"
     },
     {
-      "narration": "ですから人類よ、光速を目指す前に、まずは分子の衝突から命を守る磁気シールドの開発に全力を注ぎなさい。",
+      "narration": "今すぐ手元のレシートの最初の数字を確認し、私の独裁を確かめてみてください。",
       "visual_search_queries": [
-        "magnetic field shield planet technology",
-        "futuristic laboratory scientist blueprint"
+        "receipt macro closeup",
+        "person checking receipt",
+        "supermarket counter receipt"
       ],
       "camera_motion": "static",
-      "subtitle_text": "防護シールドを開発せよ",
+      "subtitle_text": "手元のレシートで確かめよ",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "宇宙船と相対性理論（松田卓也／講談社ブルーバックス）",
-    "hook_comment": "光速に近づくと星明かりすら放射線兵器になります。人類が光速航行を達成できる日は来ると思いますか？"
+    "book_title": "統計学が最強の学問である（西内啓 著）",
+    "hook_comment": "財布にあるレシートの最初の数字、何でしたか？"
   },
   "uncertain_facts": []
 }
