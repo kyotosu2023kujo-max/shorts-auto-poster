@@ -1,52 +1,73 @@
 {
-  "title": "自然界の数字が1ばかり選ぶ不可解な法則 #Shorts",
-  "theme": "ベンフォードの法則（数値データの先頭桁の偏り）",
-  "angle": "直感と確率の相違",
-  "opening_line": "緊急速報です。私、数字の1が、世界のあらゆるデータの先頭に居座る確率は30％を超えています。",
+  "title": "1円玉の数字が教える原価3円の赤字対決 #Shorts",
+  "theme": "1円玉の額面と製造コストの乖離",
+  "angle": "理想と実態の乖離",
+  "opening_line": "はい静かに、数字の特別授業ですよ。私、1円玉に刻まれた「1」と、私を作る原価の「3」、勝つのはどちらでしょう。",
   "scenes": [
     {
-      "narration": "緊急速報です。私、数字の1が、世界のあらゆるデータの先頭に居座る確率は30％を超えています。",
+      "narration": "はい静かに、数字の特別授業ですよ。私、1円玉に刻まれた「1」と、私を作る原価の「3」、勝つのはどちらでしょう。",
       "visual_search_queries": [
-        "breaking news background",
-        "digital numbers glowing",
-        "number one abstract data"
+        "japanese yen coin macro",
+        "one yen shiny aluminum"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "数字の1が先頭になる確率は3割",
+      "subtitle_text": "数字の対決授業！",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
-      "screen_effect": "flash"
-    },
-    {
-      "narration": "均等に現れるはずの数字の中で、私は9の約6倍も頻繁に発生しているのです。",
-      "visual_search_queries": [
-        "mathematical data graph",
-        "flowing numbers code",
-        "financial chart analysis"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "数字の9より6倍も出やすい事実",
-      "subtitle_color": "white",
-      "subtitle_position": "center",
       "screen_effect": "none"
     },
     {
-      "narration": "今すぐ手元のレシートの最初の数字を確認し、私の独裁を確かめてみてください。",
+      "narration": "理想の私は、当然1円の価値を守る優等生ですが、実態のアルミ相場を背負った相棒の「3」は毎年暴れ回っています。",
       "visual_search_queries": [
-        "receipt macro closeup",
-        "person checking receipt",
-        "supermarket counter receipt"
+        "aluminum raw material metal",
+        "stock market charts fluctuating"
       ],
       "camera_motion": "static",
-      "subtitle_text": "手元のレシートで確かめよ",
+      "subtitle_text": "額面1対原価3",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
+    },
+    {
+      "narration": "対決させると、作れば作るほど国が2円ずつ大赤字になるという、なんともおバカな現実が露わになりますね。",
+      "visual_search_queries": [
+        "minting factory coins stamping",
+        "calculator showing loss numbers"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "作るほど大赤字？",
       "subtitle_color": "cyan",
+      "subtitle_position": "center",
+      "screen_effect": "flash"
+    },
+    {
+      "narration": "キャッシュレス化で私たち「1」の出番が減ると、皮肉なことに財務省は「3」の赤字が減って大喜びするのです。",
+      "visual_search_queries": [
+        "smartphone payment contactless",
+        "empty coin purse open"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "減ると喜ばれる謎",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
+    },
+    {
+      "narration": "使われないことで初めて感謝される私たち。皆さんの貯金箱の底で、今夜も静かに眠り続けますよ。",
+      "visual_search_queries": [
+        "piggy bank dusty coins darkness",
+        "one yen coin lying alone"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "貯金箱で眠る価値",
+      "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "統計学が最強の学問である（西内啓 著）",
-    "hook_comment": "財布にあるレシートの最初の数字、何でしたか？"
+    "book_title": "貨幣論（岩井克人・著、ちくま学芸文庫）",
+    "hook_comment": "あなたの家の貯金箱に眠っている1円玉、だいたい何枚くらいありますか？"
   },
   "uncertain_facts": []
 }
