@@ -1,73 +1,77 @@
 {
-  "title": "1円玉の数字が教える原価3円の赤字対決 #Shorts",
-  "theme": "1円玉の額面と製造コストの乖離",
-  "angle": "理想と実態の乖離",
-  "opening_line": "はい静かに、数字の特別授業ですよ。私、1円玉に刻まれた「1」と、私を作る原価の「3」、勝つのはどちらでしょう。",
+  "title": "イチジクに潜む死が暴く完全菜食の欺瞞 #Shorts",
+  "theme": "植物食に潜む動物の犠牲と食の倫理ジレンマ",
+  "angle": "倫理のジレンマ",
+  "opening_line": "席に着いてください。私、統計の数字が突きつける、罪なき食事のカウントダウン授業です。",
   "scenes": [
     {
-      "narration": "はい静かに、数字の特別授業ですよ。私、1円玉に刻まれた「1」と、私を作る原価の「3」、勝つのはどちらでしょう。",
+      "narration": "席に着いてください。私、統計の数字が突きつける、罪なき食事のカウントダウン授業です。まず3、アボカドを実らせるため酷使され命を落とすミツバチは毎年数百億匹。",
       "visual_search_queries": [
-        "japanese yen coin macro",
-        "one yen shiny aluminum"
+        "avocado farm beehive",
+        "honey bees pollinating flowers close up",
+        "macro bee flying"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "数字の対決授業！",
+      "subtitle_text": "犠牲者数・数百億",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "理想の私は、当然1円の価値を守る優等生ですが、実態のアルミ相場を背負った相棒の「3」は毎年暴れ回っています。",
+      "narration": "次に2、甘いイチジク1個の内部には、受粉のため自ら潜り込み酵素で分解された蜂の死骸が丸ごと溶けています。",
       "visual_search_queries": [
-        "aluminum raw material metal",
-        "stock market charts fluctuating"
+        "fresh ripe fig sliced open macro",
+        "wasp inside flower",
+        "tropical fig fruit detail"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "額面1対原価3",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "果実に溶けた蜂",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "対決させると、作れば作るほど国が2円ずつ大赤字になるという、なんともおバカな現実が露わになりますね。",
+      "narration": "そして1、命を奪わずに生きる完全な植物食など、この星の計算上はどこにも存在しないという事実。",
       "visual_search_queries": [
-        "minting factory coins stamping",
-        "calculator showing loss numbers"
+        "fresh vegan salad bowl dark background",
+        "nature cycle predator prey dramatic",
+        "food science lab"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "作るほど大赤字？",
+      "subtitle_text": "無傷の食事はゼロ",
       "subtitle_color": "cyan",
       "subtitle_position": "center",
       "screen_effect": "flash"
     },
     {
-      "narration": "キャッシュレス化で私たち「1」の出番が減ると、皮肉なことに財務省は「3」の赤字が減って大喜びするのです。",
+      "narration": "誰の命も奪いたくないなら、君は何を食べて明日を生きる？答えが見つからないなら、またここから、",
       "visual_search_queries": [
-        "smartphone payment contactless",
-        "empty coin purse open"
+        "person looking thoughtfully at plate of food",
+        "dark restaurant lonely dining",
+        "empty dining table dramatic lighting"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "減ると喜ばれる謎",
+      "subtitle_text": "何を食べて生きる？",
       "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
+      "subtitle_position": "center",
       "screen_effect": "none"
     },
     {
-      "narration": "使われないことで初めて感謝される私たち。皆さんの貯金箱の底で、今夜も静かに眠り続けますよ。",
+      "narration": "何度でも、席に着いてください。",
       "visual_search_queries": [
-        "piggy bank dusty coins darkness",
-        "one yen coin lying alone"
+        "empty classroom teacher desk chalk board",
+        "clock ticking countdown loop background"
       ],
       "camera_motion": "static",
-      "subtitle_text": "貯金箱で眠る価値",
+      "subtitle_text": "終わらない授業",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "貨幣論（岩井克人・著、ちくま学芸文庫）",
-    "hook_comment": "あなたの家の貯金箱に眠っている1円玉、だいたい何枚くらいありますか？"
+    "book_title": "雑食動物のジレンマ（マイケル・ポーラン著）",
+    "hook_comment": "イチジクに蜂の命が溶けていると知っても、あなたは美味しく食べられますか？"
   },
   "uncertain_facts": []
 }
