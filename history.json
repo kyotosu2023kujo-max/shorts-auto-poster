@@ -1256,5 +1256,26 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "預金残高が全員現金化を求めたら即死する罠 #Shorts",
+    "theme": "銀行預金と信用創造のカラクリ",
+    "angle": "構造のハッキング",
+    "tone": "実用・学び",
+    "opening_line": "もし口座の僕ら預金データ全員が「現金化して」と銀行に押し寄せたらどうなると思う？",
+    "style": {
+      "語り口": "軽いツッコミ",
+      "構成": "ifストーリー",
+      "視点": "モノや動物の視点",
+      "結末": "オチ（笑い・驚き）",
+      "長さ": "20秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]

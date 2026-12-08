@@ -1,77 +1,49 @@
 {
-  "title": "イチジクに潜む死が暴く完全菜食の欺瞞 #Shorts",
-  "theme": "植物食に潜む動物の犠牲と食の倫理ジレンマ",
-  "angle": "倫理のジレンマ",
-  "opening_line": "席に着いてください。私、統計の数字が突きつける、罪なき食事のカウントダウン授業です。",
+  "title": "預金残高が全員現金化を求めたら即死する罠 #Shorts",
+  "theme": "銀行預金と信用創造のカラクリ",
+  "angle": "構造のハッキング",
+  "opening_line": "もし口座の僕ら預金データ全員が「現金化して」と銀行に押し寄せたらどうなると思う？",
   "scenes": [
     {
-      "narration": "席に着いてください。私、統計の数字が突きつける、罪なき食事のカウントダウン授業です。まず3、アボカドを実らせるため酷使され命を落とすミツバチは毎年数百億匹。",
+      "narration": "もし口座の僕ら預金データ全員が「現金化して」と銀行に押し寄せたらどうなると思う？",
       "visual_search_queries": [
-        "avocado farm beehive",
-        "honey bees pollinating flowers close up",
-        "macro bee flying"
+        "bank account digital numbers",
+        "atm machine dispensing cash"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "犠牲者数・数百億",
+      "subtitle_text": "口座の数字が現金を求めたら",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "次に2、甘いイチジク1個の内部には、受粉のため自ら潜り込み酵素で分解された蜂の死骸が丸ごと溶けています。",
+      "narration": "実は世の中の現ナマって全体の約一割しかなくて、全員分のお札なんて最初からないのよ。",
       "visual_search_queries": [
-        "fresh ripe fig sliced open macro",
-        "wasp inside flower",
-        "tropical fig fruit detail"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "果実に溶けた蜂",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "そして1、命を奪わずに生きる完全な植物食など、この星の計算上はどこにも存在しないという事実。",
-      "visual_search_queries": [
-        "fresh vegan salad bowl dark background",
-        "nature cycle predator prey dramatic",
-        "food science lab"
+        "printing money paper cash",
+        "empty bank vault"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "無傷の食事はゼロ",
+      "subtitle_text": "現ナマは全体の約1割だけ",
       "subtitle_color": "cyan",
-      "subtitle_position": "center",
+      "subtitle_position": "bottom",
       "screen_effect": "flash"
     },
     {
-      "narration": "誰の命も奪いたくないなら、君は何を食べて明日を生きる？答えが見つからないなら、またここから、",
+      "narration": "だから一斉に引き出すと銀行は即終了。お願い、僕をただの数字のまま愛して！",
       "visual_search_queries": [
-        "person looking thoughtfully at plate of food",
-        "dark restaurant lonely dining",
-        "empty dining table dramatic lighting"
+        "crowd of people running panic",
+        "funny frustrated person smartphone"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "何を食べて生きる？",
-      "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "none"
-    },
-    {
-      "narration": "何度でも、席に着いてください。",
-      "visual_search_queries": [
-        "empty classroom teacher desk chalk board",
-        "clock ticking countdown loop background"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "終わらない授業",
+      "subtitle_text": "お願い数字のまま愛して！",
       "subtitle_color": "white",
-      "subtitle_position": "bottom",
+      "subtitle_position": "center",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "雑食動物のジレンマ（マイケル・ポーラン著）",
-    "hook_comment": "イチジクに蜂の命が溶けていると知っても、あなたは美味しく食べられますか？"
+    "book_title": "21世紀の貨幣論（フェリックス・マーティン著）",
+    "hook_comment": "もし明日、世の中から紙幣が完全消滅して数字だけになったら困りますか？"
   },
   "uncertain_facts": []
 }
