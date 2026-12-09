@@ -1,49 +1,78 @@
 {
-  "title": "預金残高が全員現金化を求めたら即死する罠 #Shorts",
-  "theme": "銀行預金と信用創造のカラクリ",
-  "angle": "構造のハッキング",
-  "opening_line": "もし口座の僕ら預金データ全員が「現金化して」と銀行に押し寄せたらどうなると思う？",
+  "title": "秒速30万の数字が暴露する宇宙崩壊の禁忌 #Shorts",
+  "theme": "光速の限界が破られた場合の宇宙消滅メカニズム",
+  "angle": "禁忌の暴露",
+  "opening_line": "僕、秒速30万キロの数字だけど、触れてはいけない宇宙の禁忌を暴露するね。",
   "scenes": [
     {
-      "narration": "もし口座の僕ら預金データ全員が「現金化して」と銀行に押し寄せたらどうなると思う？",
+      "narration": "僕、秒速30万キロの数字だけど、触れてはいけない宇宙の禁忌を暴露するね。事実その一。君が僕に到達した瞬間、質量が無限大になって宇宙の全エネルギーを喰い尽くすよ。",
       "visual_search_queries": [
-        "bank account digital numbers",
-        "atm machine dispensing cash"
+        "speed of light space tunnel",
+        "abstract glowing numbers universe",
+        "exploding particle energy"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "口座の数字が現金を求めたら",
+      "subtitle_text": "質量無限大の処刑",
       "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": "flash"
+    },
+    {
+      "narration": "事実その二。僕を少しでも超えると時間の矢が逆流して、君が生まれる前に死ぬ因果律崩壊が起きるんだ。",
+      "visual_search_queries": [
+        "reverse time clock abstract",
+        "shattering hourglass space",
+        "distorted spacetime tunnel"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "因果律の完全崩壊",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "実は世の中の現ナマって全体の約一割しかなくて、全員分のお札なんて最初からないのよ。",
+      "narration": "事実その三。僕の壁が消えると宇宙の情報が全て混ざり合い、全空間が一瞬でブラックホールに潰されるよ。",
       "visual_search_queries": [
-        "printing money paper cash",
-        "empty bank vault"
+        "massive black hole singularity",
+        "universe collapsing dark void",
+        "space destruction physics"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "現ナマは全体の約1割だけ",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "全宇宙のブラックホール化",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
       "screen_effect": "flash"
     },
     {
-      "narration": "だから一斉に引き出すと銀行は即終了。お願い、僕をただの数字のまま愛して！",
+      "narration": "つまり僕は、宇宙が即座に消滅しないように守っている絶対の封印なんだ。",
       "visual_search_queries": [
-        "crowd of people running panic",
-        "funny frustrated person smartphone"
+        "digital protective grid earth",
+        "cosmic barrier light field",
+        "abstract energy shield"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "お願い数字のまま愛して！",
+      "camera_motion": "static",
+      "subtitle_text": "宇宙を守る最後の封印",
       "subtitle_color": "white",
-      "subtitle_position": "center",
+      "subtitle_position": "bottom",
+      "screen_effect": "none"
+    },
+    {
+      "narration": "だから今夜空を見上げたら、僕の限界に感謝して「光速は超えません」って宇宙に誓ってみてね。",
+      "visual_search_queries": [
+        "person looking at starry night sky",
+        "milky way galaxy night outdoor",
+        "calm starry night universe"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "光速超えを誓わないで",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "21世紀の貨幣論（フェリックス・マーティン著）",
-    "hook_comment": "もし明日、世の中から紙幣が完全消滅して数字だけになったら困りますか？"
+    "book_title": "宇宙創成はじめの3分間（スティーヴン・ワインバーグ著）",
+    "hook_comment": "もし光速の壁が消えたら、あなたは過去と未来どちらに飛ばされたいですか？"
   },
   "uncertain_facts": []
 }
