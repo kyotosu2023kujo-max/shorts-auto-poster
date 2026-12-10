@@ -1,78 +1,49 @@
 {
-  "title": "秒速30万の数字が暴露する宇宙崩壊の禁忌 #Shorts",
-  "theme": "光速の限界が破られた場合の宇宙消滅メカニズム",
-  "angle": "禁忌の暴露",
-  "opening_line": "僕、秒速30万キロの数字だけど、触れてはいけない宇宙の禁忌を暴露するね。",
+  "title": "全てが入れ替わる神殿の自己同一性 #Shorts",
+  "theme": "伊勢神宮の式年遷宮とテセウスの船",
+  "angle": "自己同一性のパラドックス",
+  "opening_line": "数字の20より問います。木材が一つも残らぬ社殿を、人はなぜ同じ存在と呼ぶのでしょうか。",
   "scenes": [
     {
-      "narration": "僕、秒速30万キロの数字だけど、触れてはいけない宇宙の禁忌を暴露するね。事実その一。君が僕に到達した瞬間、質量が無限大になって宇宙の全エネルギーを喰い尽くすよ。",
+      "narration": "数字の20より問います。木材が一つも残らぬ社殿を、人はなぜ同じ存在と呼ぶのでしょうか。",
       "visual_search_queries": [
-        "speed of light space tunnel",
-        "abstract glowing numbers universe",
-        "exploding particle energy"
+        "japanese shrine forest mist",
+        "ancient wooden temple architecture"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "質量無限大の処刑",
+      "subtitle_text": "木材が消えた神殿は同じ物か",
       "subtitle_color": "yellow",
       "subtitle_position": "center",
-      "screen_effect": "flash"
-    },
-    {
-      "narration": "事実その二。僕を少しでも超えると時間の矢が逆流して、君が生まれる前に死ぬ因果律崩壊が起きるんだ。",
-      "visual_search_queries": [
-        "reverse time clock abstract",
-        "shattering hourglass space",
-        "distorted spacetime tunnel"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "因果律の完全崩壊",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "事実その三。僕の壁が消えると宇宙の情報が全て混ざり合い、全空間が一瞬でブラックホールに潰されるよ。",
+      "narration": "式年遷宮。20年ごとに全てが新調され、元の物質は完全に消え去ります。",
       "visual_search_queries": [
-        "massive black hole singularity",
-        "universe collapsing dark void",
-        "space destruction physics"
+        "shinto ritual shrine rebuilding",
+        "traditional japanese carpentry wood"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "全宇宙のブラックホール化",
-      "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "flash"
-    },
-    {
-      "narration": "つまり僕は、宇宙が即座に消滅しないように守っている絶対の封印なんだ。",
-      "visual_search_queries": [
-        "digital protective grid earth",
-        "cosmic barrier light field",
-        "abstract energy shield"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "宇宙を守る最後の封印",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "20年ごとに全てが新調される",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "だから今夜空を見上げたら、僕の限界に感謝して「光速は超えません」って宇宙に誓ってみてね。",
+      "narration": "物質なき連続性。形を捨てて繋がれた正統性だけが、静かにそこに佇んでいます。",
       "visual_search_queries": [
-        "person looking at starry night sky",
-        "milky way galaxy night outdoor",
-        "calm starry night universe"
+        "misty ancient forest shrine calm",
+        "shinto shrine night solemn light"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "光速超えを誓わないで",
+      "camera_motion": "static",
+      "subtitle_text": "物質なき正統性の余韻",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "宇宙創成はじめの3分間（スティーヴン・ワインバーグ著）",
-    "hook_comment": "もし光速の壁が消えたら、あなたは過去と未来どちらに飛ばされたいですか？"
+    "book_title": "伊勢神宮と式年遷宮の謎（新潮新書）",
+    "hook_comment": "全ての部品が入れ替わっても「同じ」と言える境界線はどこにあると思いますか？"
   },
   "uncertain_facts": []
 }
