@@ -1,49 +1,49 @@
 {
-  "title": "全てが入れ替わる神殿の自己同一性 #Shorts",
-  "theme": "伊勢神宮の式年遷宮とテセウスの船",
-  "angle": "自己同一性のパラドックス",
-  "opening_line": "数字の20より問います。木材が一つも残らぬ社殿を、人はなぜ同じ存在と呼ぶのでしょうか。",
+  "title": "後悔しない選択を導く37％の数学法則 #Shorts",
+  "theme": "最適停止問題（37%ルール）がもたらす合理的選択",
+  "angle": "心理的報酬",
+  "opening_line": "あなたが最良の選択肢に出会う秘訣ですか？それは最初の37％を全員見送ることです。",
   "scenes": [
     {
-      "narration": "数字の20より問います。木材が一つも残らぬ社殿を、人はなぜ同じ存在と呼ぶのでしょうか。",
+      "narration": "あなたが最良の選択肢に出会う秘訣ですか？それは最初の37％を全員見送ることです。",
       "visual_search_queries": [
-        "japanese shrine forest mist",
-        "ancient wooden temple architecture"
+        "thoughtful person interview",
+        "decision making concept"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "木材が消えた神殿は同じ物か",
+      "subtitle_text": "最初の37％を見送る理由",
       "subtitle_color": "yellow",
-      "subtitle_position": "center",
-      "screen_effect": "none"
+      "subtitle_position": "bottom",
+      "screen_effect": "flash"
     },
     {
-      "narration": "式年遷宮。20年ごとに全てが新調され、元の物質は完全に消え去ります。",
+      "narration": "部屋探しも転職も、候補全体の37％を見比べた後、過去最高を超えた瞬間を選ぶのが数学的最適解です。",
       "visual_search_queries": [
-        "shinto ritual shrine rebuilding",
-        "traditional japanese carpentry wood"
+        "mathematical formula on glass",
+        "person choosing apartment"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "20年ごとに全てが新調される",
-      "subtitle_color": "white",
+      "camera_motion": "static",
+      "subtitle_text": "過去最高を超えたら即決",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "物質なき連続性。形を捨てて繋がれた正統性だけが、静かにそこに佇んでいます。",
+      "narration": "焦って妥協しなくていい。確率の法則が、あなたを導いています。",
       "visual_search_queries": [
-        "misty ancient forest shrine calm",
-        "shinto shrine night solemn light"
+        "walking forward calmly",
+        "sunrise silhouette alone"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "物質なき正統性の余韻",
-      "subtitle_color": "cyan",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "数学があなたを導いている",
+      "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "伊勢神宮と式年遷宮の謎（新潮新書）",
-    "hook_comment": "全ての部品が入れ替わっても「同じ」と言える境界線はどこにあると思いますか？"
+    "book_title": "アルゴリズム思考術 問題解決の最もシンプルな方法（早川書房）",
+    "hook_comment": "人生の大きな決断をするとき、あなたは直感と計算のどちらを信じますか？"
   },
   "uncertain_facts": []
 }
