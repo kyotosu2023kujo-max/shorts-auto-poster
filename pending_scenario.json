@@ -1,49 +1,65 @@
 {
-  "title": "後悔しない選択を導く37％の数学法則 #Shorts",
-  "theme": "最適停止問題（37%ルール）がもたらす合理的選択",
-  "angle": "心理的報酬",
-  "opening_line": "あなたが最良の選択肢に出会う秘訣ですか？それは最初の37％を全員見送ることです。",
+  "title": "光速に挑んだ数字が伝える宇宙消滅の結末 #Shorts",
+  "theme": "特殊相対性理論における光速到達と無限大エネルギーのパラドックス",
+  "angle": "光速に到達しようとした瞬間に発生する宇宙規模の致命的リスク",
+  "opening_line": "臨時ニュースです。もしあなたが光速に挑んだ場合、必要エネルギーの数値である私が暴走します。",
   "scenes": [
     {
-      "narration": "あなたが最良の選択肢に出会う秘訣ですか？それは最初の37％を全員見送ることです。",
+      "narration": "臨時ニュースです。もしあなたが光速に挑んだ場合、必要エネルギーの数値である私が暴走します。",
       "visual_search_queries": [
-        "thoughtful person interview",
-        "decision making concept"
+        "breaking news abstract",
+        "speed of light particles",
+        "physics danger"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "最初の37％を見送る理由",
+      "subtitle_text": "光速突入で数値が暴走",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash"
     },
     {
-      "narration": "部屋探しも転職も、候補全体の37％を見比べた後、過去最高を超えた瞬間を選ぶのが数学的最適解です。",
+      "narration": "光速に迫るにつれ、私の桁数は地球どころか銀河全体の全エネルギーを呑み込んで膨張します。",
       "visual_search_queries": [
-        "mathematical formula on glass",
-        "person choosing apartment"
+        "galaxy explosion",
+        "huge energy numbers",
+        "deep space cosmic"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "過去最高を超えたら即決",
-      "subtitle_color": "cyan",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "全銀河のエネルギー消滅",
+      "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     },
     {
-      "narration": "焦って妥協しなくていい。確率の法則が、あなたを導いています。",
+      "narration": "そして到達の瞬間、私の値は無限大となり、宇宙の全物質を巻き込んだ特異点が生じます。",
       "visual_search_queries": [
-        "walking forward calmly",
-        "sunrise silhouette alone"
+        "black hole singularity",
+        "infinite universe collapse",
+        "dark cosmos vortex"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "数学があなたを導いている",
-      "subtitle_color": "white",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "無限大の特異点誕生",
+      "subtitle_color": "cyan",
+      "subtitle_position": "center",
+      "screen_effect": "flash"
+    },
+    {
+      "narration": "世界は即死しますが、光速の車内は時間が完全に止まるため、当の本人は驚くことすらできません。",
+      "visual_search_queries": [
+        "frozen clock time stop",
+        "speed of light tunnel",
+        "surreal space void"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "本人は時間が停止中",
+      "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "アルゴリズム思考術 問題解決の最もシンプルな方法（早川書房）",
-    "hook_comment": "人生の大きな決断をするとき、あなたは直感と計算のどちらを信じますか？"
+    "book_title": "眠れなくなるほど面白い 図解 相対性理論（佐藤勝彦）",
+    "hook_comment": "宇宙を吹き飛ばしてでも光速を体験してみたいと思いますか？コメントで教えてください！"
   },
   "uncertain_facts": []
 }

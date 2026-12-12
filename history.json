@@ -1340,5 +1340,26 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "光速に挑んだ数字が伝える宇宙消滅の結末 #Shorts",
+    "theme": "特殊相対性理論における光速到達と無限大エネルギーのパラドックス",
+    "angle": "光速に到達しようとした瞬間に発生する宇宙規模の致命的リスク",
+    "tone": "恐怖・警告",
+    "opening_line": "臨時ニュースです。もしあなたが光速に挑んだ場合、必要エネルギーの数値である私が暴走します。",
+    "style": {
+      "語り口": "ニュース速報風",
+      "構成": "ifストーリー",
+      "視点": "数字の視点",
+      "結末": "オチ（笑い・驚き）",
+      "長さ": "30秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
