@@ -1,65 +1,61 @@
 {
-  "title": "光速に挑んだ数字が伝える宇宙消滅の結末 #Shorts",
-  "theme": "特殊相対性理論における光速到達と無限大エネルギーのパラドックス",
-  "angle": "光速に到達しようとした瞬間に発生する宇宙規模の致命的リスク",
-  "opening_line": "臨時ニュースです。もしあなたが光速に挑んだ場合、必要エネルギーの数値である私が暴走します。",
+  "title": "3時間前の笑顔が遺言に変わる光速の罠 #Shorts",
+  "theme": "相対性理論の時間の遅れ（ウラシマ効果）",
+  "angle": "最期のメッセージ",
+  "opening_line": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
   "scenes": [
     {
-      "narration": "臨時ニュースです。もしあなたが光速に挑んだ場合、必要エネルギーの数値である私が暴走します。",
+      "narration": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
       "visual_search_queries": [
-        "breaking news abstract",
-        "speed of light particles",
-        "physics danger"
+        "astronaut crying looking at screen",
+        "spaceship interior cockpit"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "光速突入で数値が暴走",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "flash"
-    },
-    {
-      "narration": "光速に迫るにつれ、私の桁数は地球どころか銀河全体の全エネルギーを呑み込んで膨張します。",
-      "visual_search_queries": [
-        "galaxy explosion",
-        "huge energy numbers",
-        "deep space cosmic"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "全銀河のエネルギー消滅",
+      "subtitle_text": "届いた遺言に号泣するあなた",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": "none"
+      "screen_effect": null
     },
     {
-      "narration": "そして到達の瞬間、私の値は無限大となり、宇宙の全物質を巻き込んだ特異点が生じます。",
+      "narration": "でもちょっと待ってください。船内の時計、出発からまだ3時間しか進んでないんですよ。",
       "visual_search_queries": [
-        "black hole singularity",
-        "infinite universe collapse",
-        "dark cosmos vortex"
+        "digital clock glowing",
+        "confused astronaut looking at watch"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "無限大の特異点誕生",
-      "subtitle_color": "cyan",
+      "camera_motion": "static",
+      "subtitle_text": "まだ3時間しか経ってない",
+      "subtitle_color": "yellow",
       "subtitle_position": "center",
       "screen_effect": "flash"
     },
     {
-      "narration": "世界は即死しますが、光速の車内は時間が完全に止まるため、当の本人は驚くことすらできません。",
+      "narration": "相対性理論ではあなたの数時間が地球の80年。相手は一生をかけて待ち、最期の言葉を遺したんです。",
       "visual_search_queries": [
-        "frozen clock time stop",
-        "speed of light tunnel",
-        "surreal space void"
+        "aging hands holding letter",
+        "planet earth spinning space timelapse"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "本人は時間が停止中",
-      "subtitle_color": "yellow",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "あなたの数時間が地球の80年",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": "none"
+      "screen_effect": null
+    },
+    {
+      "narration": "数時間前の笑顔が永遠の別れに変わる宇宙で、あなたはそのメッセージを直視できますか？",
+      "visual_search_queries": [
+        "lonely astronaut looking into deep space",
+        "distant galaxies stars fading"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "このメッセージを直視できる？",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": null
     }
   ],
   "reference_book": {
-    "book_title": "眠れなくなるほど面白い 図解 相対性理論（佐藤勝彦）",
-    "hook_comment": "宇宙を吹き飛ばしてでも光速を体験してみたいと思いますか？コメントで教えてください！"
+    "book_title": "時間は逆戻りするのか 宇宙から量子まで、可能性のすべて",
+    "hook_comment": "ほんの数時間前に見送ってくれた人の最期の手紙、あなたなら開けますか？"
   },
   "uncertain_facts": []
 }
