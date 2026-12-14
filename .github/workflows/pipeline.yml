@@ -11,9 +11,7 @@ on:
         options:
           - generate
           - build_and_upload
-  schedule:
-    # 毎日決まった時間に自動で台本生成を行いたい場合に有効化 (UTC基準: 毎朝9時JSTなら0:00 UTC)
-    - cron: '0 0 * * *'
+
 
 jobs:
   process:
