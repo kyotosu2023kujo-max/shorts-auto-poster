@@ -38,12 +38,12 @@ jobs:
 #        run: |
 #          python feedback_loop.py
 
-      - name: AIスクリプトの実行と動画生成
-        run: python build_video.py
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+#      - name: AIスクリプトの実行と動画生成
+#        run: python build_video.py
+#        env:
+#          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+#          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+#          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: YouTubeへの自動投稿
         continue-on-error: true
