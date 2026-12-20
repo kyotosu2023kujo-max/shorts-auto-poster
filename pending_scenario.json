@@ -1,61 +1,61 @@
 {
-  "title": "3時間前の笑顔が遺言に変わる光速の罠 #Shorts",
-  "theme": "相対性理論の時間の遅れ（ウラシマ効果）",
-  "angle": "最期のメッセージ",
-  "opening_line": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
+  "title": "美しい湖畔で1700人が即死した湖水爆発の恐怖 #Shorts",
+  "theme": "カメルーン・ニオス湖水爆発事故",
+  "angle": "致命的リスク",
+  "opening_line": "なぜ澄み切った美しい湖の畔で眠った人々は、二度と目覚めなかったのでしょうか。",
   "scenes": [
     {
-      "narration": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
+      "narration": "なぜ澄み切った美しい湖の畔で眠った人々は、二度と目覚めなかったのでしょうか。",
       "visual_search_queries": [
-        "astronaut crying looking at screen",
-        "spaceship interior cockpit"
+        "peaceful crater lake morning mist",
+        "calm blue mountain lake aerial"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "届いた遺言に号泣するあなた",
+      "subtitle_text": "美しい湖で起きた悲劇",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": null
+      "screen_effect": "none"
     },
     {
-      "narration": "でもちょっと待ってください。船内の時計、出発からまだ3時間しか進んでないんですよ。",
+      "narration": "1986年、カメルーンのニオス湖深くから、100万トンを超える二酸化炭素が一気に噴出しました。",
       "visual_search_queries": [
-        "digital clock glowing",
-        "confused astronaut looking at watch"
+        "lake water eruption dark",
+        "mysterious bubbling lake water"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "まだ3時間しか経ってない",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "湖底から噴出するガス",
       "subtitle_color": "yellow",
       "subtitle_position": "center",
       "screen_effect": "flash"
     },
     {
-      "narration": "相対性理論ではあなたの数時間が地球の80年。相手は一生をかけて待ち、最期の言葉を遺したんです。",
+      "narration": "無色無臭の気体は音もなく谷間を飲み込み、眠る村人千七百人の呼吸を奪いました。",
       "visual_search_queries": [
-        "aging hands holding letter",
-        "planet earth spinning space timelapse"
+        "silent mist creeping valley night",
+        "abandoned village heavy fog"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "あなたの数時間が地球の80年",
+      "camera_motion": "static",
+      "subtitle_text": "無色無臭のまま即死",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": null
+      "screen_effect": "none"
     },
     {
-      "narration": "数時間前の笑顔が永遠の別れに変わる宇宙で、あなたはそのメッセージを直視できますか？",
+      "narration": "今あなたの足元深く眠るガスがもし静かに溢れ出したら、誰が異変を知らせてくれるのでしょうか。",
       "visual_search_queries": [
-        "lonely astronaut looking into deep space",
-        "distant galaxies stars fading"
+        "person looking at ground dark night",
+        "creeping dense smoke low ground"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "このメッセージを直視できる？",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": null
+      "subtitle_text": "あなたの足元は安全か",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": "none"
     }
   ],
   "reference_book": {
-    "book_title": "時間は逆戻りするのか 宇宙から量子まで、可能性のすべて",
-    "hook_comment": "ほんの数時間前に見送ってくれた人の最期の手紙、あなたなら開けますか？"
+    "book_title": "マグマの地球科学 火山噴火のシステムを解く（中公新書）",
+    "hook_comment": "音も匂いもなく忍び寄るガス災害、もし夜中に発生したらあなたはどう逃げますか？"
   },
   "uncertain_facts": []
 }
