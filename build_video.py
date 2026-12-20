@@ -19,6 +19,7 @@ from moviepy.editor import (
     concatenate_videoclips,
     vfx,
 )
+from moviepy.audio.AudioClip import AudioClip
 from PIL import Image, ImageDraw, ImageFont
 
 from scenario import DetailedScript, Scene, generate_script
@@ -62,6 +63,11 @@ DEFAULT_CONFIG = {
     "spectrum_y_offset": 450,
     "opening_flash_enabled": True,
     "default_subtitle_color": "yellow",
+    # --- バズり演出 ---
+    "hook_font_size": 88,              # フックシーンのテロップ文字サイズ
+    "hook_subtitle_color": "red",      # フックシーンのテロップ色
+    "opening_flash_duration": 0.25,    # 冒頭フラッシュの長さ（秒）
+    "ending_clip_duration": 2.0,       # ループ結末クリップの長さ（秒）
 }
 
 
@@ -275,6 +281,56 @@ def create_text_image(text: str, font: ImageFont.FreeTypeFont, text_color="yello
     return img
 
 
+def build_loop_ending_clip(first_bg_clip, hook_text: str, comment_prompt: str, duration: float, temp_files: list):
+    """ループ結末クリップを作る。冒頭の背景＋フック文＋コメント誘発文を重ね、無音で返す。
+
+    戻り値: (video_clip, silent_audio_clip)。first_bg_clip が None の場合は None を返す。
+    """
+    if first_bg_clip is None:
+        return None
+
+    end_dur = min(duration, first_bg_clip.duration)
+    if end_dur <= 0:
+        return None
+
+    end_bg = first_bg_clip.subclip(0, end_dur)
+
+    layers = [end_bg]
+
+    # フック文を大きく表示
+    hook_font = get_available_font(CONFIG["hook_font_size"])
+    hook_img = create_text_image(
+        hook_text, hook_font,
+        text_color=CONFIG["hook_subtitle_color"],
+        bg_box=CONFIG["subtitle_bg_box"],
+    )
+    hook_path = "temp_end_hook.png"
+    temp_files.append(hook_path)
+    hook_img.save(hook_path)
+    hook_clip = ImageClip(hook_path).set_duration(end_dur)
+    hook_clip = hook_clip.set_position(("center", CONFIG["subtitle_y_offset"]))
+    layers.append(hook_clip)
+
+    # コメント誘発文を小さめに下部へ表示
+    if comment_prompt:
+        comment_font = get_available_font(56)
+        comment_img = create_text_image(
+            comment_prompt, comment_font,
+            text_color="white",
+            bg_box=CONFIG["subtitle_bg_box"],
+        )
+        comment_path = "temp_end_comment.png"
+        temp_files.append(comment_path)
+        comment_img.save(comment_path)
+        comment_clip = ImageClip(comment_path).set_duration(end_dur)
+        comment_clip = comment_clip.set_position(("center", CONFIG["subtitle_y_offset"] + 260))
+        layers.append(comment_clip)
+
+    end_clip = CompositeVideoClip(layers).set_duration(end_dur)
+    silent_audio = AudioClip(make_frame=lambda t: 0 * t, duration=end_dur, fps=44100)
+    return end_clip, silent_audio
+
+
 async def build_main():
     print("🎬 ショート動画の自動生成を開始します...")
     
@@ -294,6 +350,7 @@ async def build_main():
         script = generate_script()
 
     print(f"📝 タイトル: {script.title}")
+    print(f"🪝 フック: {getattr(script, 'hook', script.opening_line)}")
     print(f"📝 シーン数: {len(script.scenes)}")
     
     selected_voice = random.choice(AVAILABLE_VOICES)
@@ -303,6 +360,7 @@ async def build_main():
     audio_clips = []
     
     temp_files = []
+    first_bg_clip = None
     
     try:
         for i, scene in enumerate(script.scenes):
@@ -349,22 +407,58 @@ async def build_main():
                 
                 bg_clip = v_clip
             
+            if i == 0:
+                first_bg_clip = bg_clip
+            
             a_clip = AudioFileClip(audio_path)
             
-            font = get_available_font(CONFIG["font_size"])
-            text_img = create_text_image(scene.subtitle_text, font, text_color=CONFIG["default_subtitle_color"], bg_box=CONFIG["subtitle_bg_box"])
+            # フックシーンは大きく・強い色のテロップで目を引く
+            is_hook_scene = getattr(scene, "is_hook", i == 0)
+            if is_hook_scene:
+                font = get_available_font(CONFIG["hook_font_size"])
+                text_color = CONFIG["hook_subtitle_color"]
+            else:
+                font = get_available_font(CONFIG["font_size"])
+                text_color = CONFIG["default_subtitle_color"]
+
+            text_img = create_text_image(scene.subtitle_text, font, text_color=text_color, bg_box=CONFIG["subtitle_bg_box"])
             
             img_path = f"temp_sub_{i}.png"
             temp_files.append(img_path)
             text_img.save(img_path)
-            
+
             txt_clip = ImageClip(img_path).set_duration(duration)
             txt_clip = txt_clip.set_position(("center", CONFIG["subtitle_y_offset"]))
-            
-            video_with_text = CompositeVideoClip([bg_clip, txt_clip]).set_duration(duration)
+
+            layers = [bg_clip, txt_clip]
+
+            # 冒頭フラッシュ: フックシーンの最初に白フラッシュを重ねる
+            if is_hook_scene and CONFIG.get("opening_flash_enabled"):
+                flash_dur = min(CONFIG.get("opening_flash_duration", 0.25), duration)
+                flash = ColorClip(
+                    size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(255, 255, 255), duration=flash_dur
+                ).set_opacity(0.6)
+                layers.append(flash)
+
+            video_with_text = CompositeVideoClip(layers).set_duration(duration)
             scene_clips.append(video_with_text)
             audio_clips.append(a_clip)
             
+        # ループ結末: 冒頭フックを繰り返すエンディングクリップを追加する
+        ending_type = getattr(script, "ending_type", "comment")
+        if ending_type == "loop":
+            hook_text = getattr(script, "hook", "") or script.opening_line
+            comment_prompt = getattr(script, "comment_prompt", "")
+            ending = build_loop_ending_clip(
+                first_bg_clip, hook_text, comment_prompt,
+                CONFIG.get("ending_clip_duration", 2.0), temp_files,
+            )
+            if ending is not None:
+                end_clip, silent_audio = ending
+                scene_clips.append(end_clip)
+                audio_clips.append(silent_audio)
+                print("🔁 ループ結末クリップを追加しました。")
+
         print("🔗 すべてのシーンを結合中...")
         final_video = concatenate_videoclips(scene_clips, method="compose")
         

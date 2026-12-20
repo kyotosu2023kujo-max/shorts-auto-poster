@@ -11,5 +11,9 @@
   "spectrum_icon_size": 135,
   "spectrum_y_offset": 450,
   "opening_flash_enabled": true,
-  "default_subtitle_color": "yellow"
+  "default_subtitle_color": "yellow",
+  "hook_font_size": 88,
+  "hook_subtitle_color": "red",
+  "opening_flash_duration": 0.25,
+  "ending_clip_duration": 2.0
 }
