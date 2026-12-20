@@ -1,6 +1,9 @@
 name: Shorts Production Pipeline with Human Review
 
 on:
+  schedule:
+    # 毎日 UTC 22:00 = 日本時間 7:00 に台本生成フェーズを自動実行
+    - cron: '0 22 * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -58,18 +61,37 @@ jobs:
           git commit -m "Auto: Update scenario and artifacts" || exit 0
           git push
 
-      # --- 4. 【フェーズ2】動画構築 & YouTube自動投稿 ---
-      - name: Build Video & Upload
+      # --- 4. 【フェーズ2】動画構築 & ストック & YouTube投稿 ---
+      - name: Build Video
         if: "${{ github.event.inputs.action == 'build_and_upload' }}"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python build_video.py
+
+      # --- 4b. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
+      # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
+      # ストックはアーティファクトのみにする。
+      - name: Stock Video as Artifact
+        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-video-${{ github.run_id }}
+          path: output_shorts.mp4
+          retention-days: 90
+
+      # --- 4c. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
+      - name: Upload to YouTube
+        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          python build_video.py
           python upload_youtube.py
