@@ -36,7 +36,7 @@ def format_discord_message(script_data: dict) -> str:
     total_chars = sum(len(s.get("narration", "")) for s in script_data.get("scenes", []))
 
     msg = (
-        f"🚨 **【台本確認リクエスト】Shorts新フレーバー生成完了** 🚨\n"
+        f"✅ **【台本生成完了】このまま自動で動画構築に進みます** ✅\n"
         f"----------------------------------------\n"
         f"📌 **タイトル**: {script_data.get('title')}\n"
         f"📚 **分野**: {script_data.get('field', '—')}\n"
@@ -54,16 +54,12 @@ def format_discord_message(script_data: dict) -> str:
         f"📖 **紹介予定の書籍**: 『{ref_book.get('book_title')}』\n"
         f"💬 **固定コメント**: {ref_book.get('hook_comment')}\n"
         f"----------------------------------------\n"
-        f"⚠️ **【人間の手による微修正ガイド】**\n"
-        f"1. AI特有の語尾（〜と考えられる）を語り口調（〜なんだよね）に修正\n"
-        f"2. 冒頭か結末に直感的な感情表現を1言足す\n\n"
         f"🔥 **【圧縮チェック】**\n"
         f"1. 驚きの事実が3〜4個詰め込まれているか（key_facts）\n"
         f"2. 長さは55秒前後か（ナレーション280〜330字目安）\n"
         f"3. タイトルはテーマ+驚きが分かる具体的なものか（汎用タイトルでないか）\n"
         f"4. 分野は大衆心理・経済・数学などが中心か（生物中心になっていないか）\n"
-        f"5. フックは1〜2秒で「続きが見たい」と思わせるか\n\n"
-        f"✅ **修正・承認方法**: `pending_scenario.json` を編集して承認実行、またはメッセージに 👍 を付与"
+        f"5. フックは1〜2秒で「続きが見たい」と思わせるか\n"
     )
     return msg
 
@@ -75,12 +71,12 @@ def send_to_discord(script_data: dict):
 
     payload = {
         "content": format_discord_message(script_data),
-        "username": "台本検品AIディレクター"
+        "username": "ショート自動生成"
     }
 
     res = requests.post(DISCORD_WEBHOOK_URL, json=payload)
     if res.status_code in [200, 204]:
-        print("📲 Discordへ確認リクエストを送信しました。")
+        print("📲 Discordへ通知を送信しました。")
     else:
         print(f"❌ Discord送信失敗: {res.status_code} - {res.text}")
 
