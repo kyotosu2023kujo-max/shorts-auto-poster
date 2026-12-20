@@ -19,7 +19,7 @@ from moviepy.editor import (
     concatenate_videoclips,
     vfx,
 )
-from moviepy.audio.AudioClip import AudioClip
+from moviepy.audio.AudioClip import AudioClip, CompositeAudioClip
 from PIL import Image, ImageDraw, ImageFont
 
 from scenario import DetailedScript, Scene, generate_script
@@ -50,9 +50,9 @@ FALLBACK_QUERIES = [
 
 # --- 演出設定の読み込み（デフォルト値フォールバック付き） ---
 DEFAULT_CONFIG = {
-    "voice_rate": "+38%",
+    "voice_rate": "+45%",          # 圧縮雑学風：テンポの速い読み上げ
     "voice_volume_boost": 1.5,
-    "max_cut_duration": 3.0,
+    "max_cut_duration": 1.5,       # 圧縮雑学風：短めのカットでテンポアップ
     "zoom_ratio": 0.15,
     "font_size": 68,
     "subtitle_y_offset": 680,
@@ -68,6 +68,27 @@ DEFAULT_CONFIG = {
     "hook_subtitle_color": "red",      # フックシーンのテロップ色
     "opening_flash_duration": 0.25,    # 冒頭フラッシュの長さ（秒）
     "ending_clip_duration": 2.0,       # ループ結末クリップの長さ（秒）
+    # --- 圧縮雑学風 ---
+    "target_duration_seconds": 55,     # 目標の長さ（秒）。55秒前後
+    "transition_flash_enabled": True,  # シーン切替時の短いフラッシュ
+    "transition_flash_duration": 0.12, # 切替フラッシュの長さ（秒）
+    "transition_flash_opacity": 0.35,  # 切替フラッシュの不透明度
+    # --- 圧縮雑学風：MoviePyテンプレート強化 ---
+    "cut_interval_seconds": 3.0,       # シーン内カットの間隔（秒）。2〜4秒が目安
+    "zoom_punch_ratio": 0.12,          # 強調語でのズームパンチの倍率
+    "zoom_punch_duration": 0.7,        # ズームパンチの長さ（秒）
+    "subtitle_pop_in_duration": 0.15,  # 字幕のポップイン（フェードイン）の長さ（秒）
+    "subtitle_highlight_color": "cyan",# 字幕の強調語ハイライト色
+    "title_card_enabled": True,        # 冒頭タイトルカードの表示
+    "title_card_duration": 1.2,        # タイトルカードの長さ（秒）
+    "brand_bg_color": [16, 24, 48],    # ハウススタイルの背景色（紺）
+    "brand_accent_color": [255, 210, 0],# ハウススタイルのアクセント色（黄）
+    "channel_name": "好奇心の集まるところ",
+    "closing_card_enabled": True,      # 締めカードの表示（loop結末以外）
+    "closing_card_duration": 2.0,      # 締めカードの長さ（秒）
+    "transition_sfx_path": "",         # 切替時の効果音ファイル（空なら無音）
+    "hook_sfx_path": "",               # 冒頭フックの効果音ファイル（空なら無音）
+    "sfx_volume": 0.5,                 # 効果音の音量
 }
 
 
@@ -230,19 +251,22 @@ async def generate_voice(text: str, output_path: str, voice: str) -> float:
     return duration
 
 
-def create_text_image(text: str, font: ImageFont.FreeTypeFont, text_color="yellow", bg_box=True) -> Image.Image:
-    """字幕用のテキスト画像を生成する"""
+def create_text_image(text: str, font: ImageFont.FreeTypeFont, text_color="yellow", bg_box=True,
+                      highlight_word: str = "", highlight_color: str = "cyan") -> Image.Image:
+    """字幕用のテキスト画像を生成する。
+    highlight_word が text に含まれる場合、その語だけ highlight_color で描く（キネティック字幕風）。
+    """
     padding_x = 30
     padding_y = 20
-    
+
     dummy_img = Image.new("RGBA", (1080, 300), (0, 0, 0, 0))
     draw = ImageDraw.Draw(dummy_img)
-    
+
     lines = text.split("\n")
     max_w = 0
     total_h = 0
     line_heights = []
-    
+
     for line in lines:
         bbox = draw.textbbox((0, 0), line, font=font)
         w = bbox[2] - bbox[0]
@@ -253,10 +277,10 @@ def create_text_image(text: str, font: ImageFont.FreeTypeFont, text_color="yello
 
     img_w = max_w + padding_x * 2
     img_h = total_h + padding_y * 2
-    
+
     img = Image.new("RGBA", (img_w, img_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    
+
     if bg_box:
         opacity = CONFIG["subtitle_bg_opacity"]
         draw.rounded_rectangle(
@@ -264,21 +288,204 @@ def create_text_image(text: str, font: ImageFont.FreeTypeFont, text_color="yello
             radius=15,
             fill=(0, 0, 0, opacity)
         )
-        
+
+    def draw_outlined(x: int, y: int, s: str, fill):
+        for adj_x in [-3, 0, 3]:
+            for adj_y in [-3, 0, 3]:
+                draw.text((x + adj_x, y + adj_y), s, font=font, fill=(0, 0, 0, 255))
+        draw.text((x, y), s, font=font, fill=fill)
+
     y_text = padding_y
     for i, line in enumerate(lines):
         bbox = draw.textbbox((0, 0), line, font=font)
         w = bbox[2] - bbox[0]
         x_text = (img_w - w) // 2
-        
-        for adj_x in [-3, 0, 3]:
-            for adj_y in [-3, 0, 3]:
-                draw.text((x_text + adj_x, y_text + adj_y), line, font=font, fill=(0, 0, 0, 255))
-        
-        draw.text((x_text, y_text), line, font=font, fill=text_color)
+
+        draw_outlined(x_text, y_text, line, text_color)
+
+        # 強調語がこの行にあれば、その部分だけ別色で上書きする
+        if highlight_word and highlight_word in line:
+            prefix = line.split(highlight_word)[0]
+            offset_x = draw.textlength(prefix, font=font) if prefix else 0
+            draw_outlined(x_text + int(offset_x), y_text, highlight_word, highlight_color)
+
         y_text += line_heights[i] + 10
-        
+
     return img
+
+
+def find_emphasis_times(narration: str, words: list, duration: float,
+                        punch_duration: float) -> list:
+    """強調語の出現位置（文字位置の割合）から、ズームパンチの中心時刻を推定する。"""
+    times = []
+    if not narration or duration <= 0:
+        return times
+    for w in words or []:
+        if not w:
+            continue
+        pos = narration.find(w)
+        if pos < 0:
+            continue
+        center = (pos + len(w) / 2) / len(narration) * duration
+        half = punch_duration / 2
+        if duration > punch_duration:
+            center = max(half, min(duration - half, center))
+        else:
+            center = duration / 2
+        times.append(round(center, 2))
+    return sorted(set(times))
+
+
+def _zoomed_segment(clip, ratio: float):
+    """クリップを ratio だけズームし、元のサイズに中央クロップして返す。"""
+    if ratio <= 0:
+        return clip
+    zoomed = clip.resize(1 + ratio)
+    w, h = zoomed.size
+    x1 = max(0, (w - VIDEO_WIDTH) // 2)
+    y1 = max(0, (h - VIDEO_HEIGHT) // 2)
+    return zoomed.crop(x1=x1, y1=y1, x2=x1 + VIDEO_WIDTH, y2=y1 + VIDEO_HEIGHT)
+
+
+def build_scene_video(bg_clip, duration: float, narration: str, emphasis_words: list):
+    """シーンの背景映像を作る。MoviePyの範囲でのテンプレート強化：
+    - 2〜4秒ごとの細かいカット（交互にわずかにズームを変えてカット感を出す）
+    - 強調語のタイミングで軽くズームインするズームパンチ
+    """
+    cut_interval = CONFIG.get("cut_interval_seconds", CONFIG.get("max_cut_duration", 3.0))
+    punch_ratio = CONFIG.get("zoom_punch_ratio", 0.12)
+    punch_duration = CONFIG.get("zoom_punch_duration", 0.7)
+    punch_times = find_emphasis_times(narration, emphasis_words, duration, punch_duration)
+
+    # カット境界とパンチ区間の境界を集める
+    bounds = {0.0, float(duration)}
+    t = cut_interval
+    while t < duration:
+        bounds.add(round(t, 2))
+        t += cut_interval
+    for c in punch_times:
+        bounds.add(round(max(0.0, c - punch_duration / 2), 2))
+        bounds.add(round(min(duration, c + punch_duration / 2), 2))
+    points = sorted(b for b in bounds if 0 <= b <= duration)
+
+    segments = []
+    for idx in range(len(points) - 1):
+        a, b = points[idx], points[idx + 1]
+        if b - a < 0.05:
+            continue
+        seg = bg_clip.subclip(a, b)
+        mid = (a + b) / 2
+        in_punch = any(abs(mid - c) <= punch_duration / 2 + 0.01 for c in punch_times)
+        if in_punch:
+            seg = _zoomed_segment(seg, punch_ratio)
+        elif idx % 2 == 1:
+            # カット感を出すためのわずかなズーム（交互）
+            seg = _zoomed_segment(seg, 0.04)
+        segments.append(seg)
+
+    if not segments:
+        return bg_clip
+    if len(segments) == 1:
+        return segments[0]
+    return concatenate_videoclips(segments, method="compose")
+
+
+def _wrap_text(text: str, width: int) -> str:
+    """指定文字数で折り返す。"""
+    lines = []
+    for i in range(0, len(text), width):
+        lines.append(text[i:i + width])
+    return "\n".join(lines) or text
+
+
+def build_title_card(title: str, duration: float, temp_files: list):
+    """ハウススタイルの冒頭タイトルカード。ブランド背景＋アクセントバー＋タイトル＋チャンネル名。"""
+    bg_color = tuple(CONFIG.get("brand_bg_color", [16, 24, 48]))
+    accent_color = tuple(CONFIG.get("brand_accent_color", [255, 210, 0]))
+    card = ColorClip(size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=bg_color, duration=duration)
+    layers = [card]
+
+    accent = ColorClip(size=(VIDEO_WIDTH, 16), color=accent_color, duration=duration)
+    accent = accent.set_position(("center", 400))
+    layers.append(accent)
+
+    display_title = title.replace(" #Shorts", "").replace("#Shorts", "").strip()
+    title_img = create_text_image(
+        _wrap_text(display_title, 10), get_available_font(84),
+        text_color="white", bg_box=False,
+    )
+    title_path = "temp_title_card.png"
+    temp_files.append(title_path)
+    title_img.save(title_path)
+    title_clip = ImageClip(title_path).set_duration(duration)
+    title_clip = title_clip.set_position(("center", 620))
+    layers.append(title_clip)
+
+    channel_name = CONFIG.get("channel_name", "")
+    if channel_name:
+        ch_img = create_text_image(
+            channel_name, get_available_font(48),
+            text_color="yellow", bg_box=False,
+        )
+        ch_path = "temp_title_channel.png"
+        temp_files.append(ch_path)
+        ch_img.save(ch_path)
+        ch_clip = ImageClip(ch_path).set_duration(duration)
+        ch_clip = ch_clip.set_position(("center", 1400))
+        layers.append(ch_clip)
+
+    return CompositeVideoClip(layers).set_duration(duration)
+
+
+def build_closing_card(comment_prompt: str, duration: float, temp_files: list):
+    """ハウススタイルの締めカード。コメント誘発文＋チャンネル名。loop結末以外で使う。"""
+    bg_color = tuple(CONFIG.get("brand_bg_color", [16, 24, 48]))
+    accent_color = tuple(CONFIG.get("brand_accent_color", [255, 210, 0]))
+    card = ColorClip(size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=bg_color, duration=duration)
+    layers = [card]
+
+    accent = ColorClip(size=(VIDEO_WIDTH, 16), color=accent_color, duration=duration)
+    accent = accent.set_position(("center", 400))
+    layers.append(accent)
+
+    prompt_text = comment_prompt or "あなたはどう思う？"
+    prompt_img = create_text_image(
+        _wrap_text(prompt_text, 12), get_available_font(72),
+        text_color="white", bg_box=False,
+    )
+    prompt_path = "temp_closing_prompt.png"
+    temp_files.append(prompt_path)
+    prompt_img.save(prompt_path)
+    prompt_clip = ImageClip(prompt_path).set_duration(duration)
+    prompt_clip = prompt_clip.set_position(("center", 700))
+    layers.append(prompt_clip)
+
+    channel_name = CONFIG.get("channel_name", "")
+    if channel_name:
+        ch_img = create_text_image(
+            channel_name + " ／ チャンネル登録お願いします",
+            get_available_font(44), text_color="yellow", bg_box=False,
+        )
+        ch_path = "temp_closing_channel.png"
+        temp_files.append(ch_path)
+        ch_img.save(ch_path)
+        ch_clip = ImageClip(ch_path).set_duration(duration)
+        ch_clip = ch_clip.set_position(("center", 1400))
+        layers.append(ch_clip)
+
+    return CompositeVideoClip(layers).set_duration(duration)
+
+
+def load_sfx_clip(path: str, volume: float):
+    """効果音ファイルを読み込む。パスが空・ファイル無し・読み込み失敗なら None（無音で動く）。"""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        clip = AudioFileClip(path)
+        return clip.volumex(volume)
+    except Exception as e:
+        print(f"⚠️ 効果音の読み込みに失敗 ({path}): {e}")
+        return None
 
 
 def build_loop_ending_clip(first_bg_clip, hook_text: str, comment_prompt: str, duration: float, temp_files: list):
@@ -350,8 +557,11 @@ async def build_main():
         script = generate_script()
 
     print(f"📝 タイトル: {script.title}")
+    print(f"📚 分野: {getattr(script, 'field', '') or '—'} / テーマ: {script.theme}")
     print(f"🪝 フック: {getattr(script, 'hook', script.opening_line)}")
     print(f"📝 シーン数: {len(script.scenes)}")
+    if getattr(script, 'key_facts', None):
+        print(f"📦 詰め込んだ事実: {len(script.key_facts)}個")
     
     selected_voice = random.choice(AVAILABLE_VOICES)
     print(f"🗣️ 使用音声: {selected_voice}")
@@ -363,6 +573,14 @@ async def build_main():
     first_bg_clip = None
     
     try:
+        # 冒頭タイトルカード（ハウススタイル）
+        if CONFIG.get("title_card_enabled"):
+            card_dur = CONFIG.get("title_card_duration", 1.2)
+            title_card = build_title_card(script.title, card_dur, temp_files)
+            scene_clips.append(title_card)
+            audio_clips.append(AudioClip(make_frame=lambda t: 0 * t, duration=card_dur, fps=44100))
+            print(f"🪧 タイトルカードを追加しました（{card_dur}秒）。")
+
         for i, scene in enumerate(script.scenes):
             print(f"--- シーン {i+1}/{len(script.scenes)} 処理中 ---")
             
@@ -421,16 +639,37 @@ async def build_main():
                 font = get_available_font(CONFIG["font_size"])
                 text_color = CONFIG["default_subtitle_color"]
 
-            text_img = create_text_image(scene.subtitle_text, font, text_color=text_color, bg_box=CONFIG["subtitle_bg_box"])
-            
+            # 強調語がテロップに含まれていればハイライト表示（キネティック字幕風）
+            highlight_word = ""
+            for w in getattr(scene, "emphasis_words", []) or []:
+                if w and w in scene.subtitle_text:
+                    highlight_word = w
+                    break
+
+            text_img = create_text_image(
+                scene.subtitle_text, font, text_color=text_color,
+                bg_box=CONFIG["subtitle_bg_box"],
+                highlight_word=highlight_word,
+                highlight_color=CONFIG.get("subtitle_highlight_color", "cyan"),
+            )
+
             img_path = f"temp_sub_{i}.png"
             temp_files.append(img_path)
             text_img.save(img_path)
 
             txt_clip = ImageClip(img_path).set_duration(duration)
             txt_clip = txt_clip.set_position(("center", CONFIG["subtitle_y_offset"]))
+            # 字幕のポップイン（フェードイン）
+            pop_in = CONFIG.get("subtitle_pop_in_duration", 0.15)
+            if pop_in and pop_in > 0:
+                txt_clip = txt_clip.crossfadein(pop_in)
 
-            layers = [bg_clip, txt_clip]
+            # 細かいカット＋ズームパンチ（MoviePyテンプレート強化）
+            scene_video = build_scene_video(
+                bg_clip, duration, scene.narration,
+                getattr(scene, "emphasis_words", []) or [],
+            )
+            layers = [scene_video, txt_clip]
 
             # 冒頭フラッシュ: フックシーンの最初に白フラッシュを重ねる
             if is_hook_scene and CONFIG.get("opening_flash_enabled"):
@@ -439,6 +678,14 @@ async def build_main():
                     size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(255, 255, 255), duration=flash_dur
                 ).set_opacity(0.6)
                 layers.append(flash)
+
+            # シーン切替のテンポアップ: 2シーン目以降の冒頭に短い白フラッシュ
+            if i > 0 and CONFIG.get("transition_flash_enabled"):
+                trans_dur = min(CONFIG.get("transition_flash_duration", 0.12), duration)
+                trans_flash = ColorClip(
+                    size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(255, 255, 255), duration=trans_dur
+                ).set_opacity(CONFIG.get("transition_flash_opacity", 0.35))
+                layers.append(trans_flash)
 
             video_with_text = CompositeVideoClip(layers).set_duration(duration)
             scene_clips.append(video_with_text)
@@ -458,15 +705,52 @@ async def build_main():
                 scene_clips.append(end_clip)
                 audio_clips.append(silent_audio)
                 print("🔁 ループ結末クリップを追加しました。")
+        elif CONFIG.get("closing_card_enabled"):
+            # 締めカード: loop結末以外はハウススタイルの締めカードで統一する
+            closing_dur = CONFIG.get("closing_card_duration", 2.0)
+            closing = build_closing_card(
+                getattr(script, "comment_prompt", ""), closing_dur, temp_files,
+            )
+            scene_clips.append(closing)
+            audio_clips.append(AudioClip(make_frame=lambda t: 0 * t, duration=closing_dur, fps=44100))
+            print("🪧 締めカードを追加しました。")
 
         print("🔗 すべてのシーンを結合中...")
         final_video = concatenate_videoclips(scene_clips, method="compose")
         
         from moviepy.editor import concatenate_audioclips
         final_audio = concatenate_audioclips(audio_clips)
-        
+
+        # 効果音フック（設定がある場合のみ。無ければ無音のまま）
+        sfx_clips = []
+        hook_sfx = load_sfx_clip(CONFIG.get("hook_sfx_path", ""), CONFIG.get("sfx_volume", 0.5))
+        if hook_sfx is not None:
+            sfx_clips.append(hook_sfx.subclip(0, min(1.0, hook_sfx.duration)).set_start(0))
+        trans_sfx_path = CONFIG.get("transition_sfx_path", "")
+        trans_sfx_base = load_sfx_clip(trans_sfx_path, CONFIG.get("sfx_volume", 0.5)) if trans_sfx_path else None
+        if trans_sfx_base is not None:
+            # シーン境界の時刻を計算して、各境界に切替音を重ねる
+            boundary = 0.0
+            for ac in audio_clips[:-1]:
+                boundary += ac.duration
+                sfx_clips.append(
+                    trans_sfx_base.subclip(0, min(0.8, trans_sfx_base.duration)).set_start(boundary)
+                )
+        if sfx_clips:
+            final_audio = CompositeAudioClip([final_audio] + sfx_clips)
+            print(f"🔊 効果音を {len(sfx_clips)} 箇所に重ねました。")
+        else:
+            print("🔇 効果音は未設定のため無音で進行します。")
+
         final_video = final_video.set_audio(final_audio)
-        
+
+        # 長さチェック: 圧縮雑学風の目標（55秒前後）に合っているか確認
+        total_duration = final_video.duration
+        target = CONFIG.get("target_duration_seconds", 55)
+        print(f"⏱️ 合計 {total_duration:.1f}秒（目標 {target}秒前後）")
+        if total_duration < target - 5 or total_duration > target + 7:
+            print("⚠️ 目標の長さから外れています。台本の文字数（55秒=280〜330字目安）を確認してください。")
+
         print(f"💾 動画を書き出し中: {OUTPUT_VIDEO_PATH}")
         final_video.write_videofile(
             OUTPUT_VIDEO_PATH,

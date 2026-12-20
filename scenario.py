@@ -19,22 +19,60 @@ EXPLORE_RATIO = 0.7          # 探索の比率（活用は残り）
 MIN_SAMPLES_TO_LEARN = 5     # この本数たまるまでフィードバックを使わない
 RECENT_N_FOR_AVOID = 3       # 直近何本と型の組み合わせを被らせないか
 
-# --- 変数1: ジャンル（既存THEMESはそのまま使用可。ここでは構造のみ示す） ---
-THEMES = [
-    # 既存の100テーマをそのまま残し、恐怖系以外も追加する
-    "相対性理論のパラドックス", "光速の限界", "真空崩壊",
-    # ...（既存テーマ）...
-    # --- 追加: 恐怖系以外 ---
-    "言葉の由来の意外な変遷", "動物の不思議な生態", "食べ物の科学",
-    "日常のなぜ（信号・ボタン・色）", "数学・確率の直感に反する話",
-    "世界の珍しい地理・風習", "仕事・人間関係の心理", "お金の仕組みの意外な事実",
-    "睡眠と体内時計", "記憶と学習のコツ",
-    # --- 追加: バズり狙い（トレンド・共感・感情） ---
-    "SNSで話題の新常識", "学校では教えてくれない話", "お金・節約の裏技",
-    "恋愛・人間関係の本音", "健康・ダイエットの新常識", "仕事の裏側・暴露",
-    "みんなが勘違いしている話", "知らないと損する日常の仕組み",
-    "思わず誰かに話したくなる雑学", "共感しかないあるある話",
-]
+# --- 変数1: ジャンル（圧縮雑学風。大衆心理・経済・数学を中心に。生物・動物の生態は扱わない） ---
+FIELD_THEMES: Dict[str, List[str]] = {
+    "大衆心理": [
+        "バンドワゴン効果", "同調圧力の実験", "損失回避の心理",
+        "アンカリング効果", "確証バイアス", "デマが広がる仕組み",
+        "プラシーボ効果", "選択肢が多すぎると選べない話",
+        "行列に並びたくなる心理", "口コミが広がる仕組み",
+        "権威への服従（ミルグラム実験）", "傍観者効果",
+        "ハロー効果", "サンクコストの罠", "フレーミング効果",
+        "社会的証明", "希少性の心理", "デフォルト効果",
+        "ピークエンドの法則", "ザイガルニク効果",
+    ],
+    "経済": [
+        "デフレと価格の硬直性", "需要と供給の逆説", "公共財のジレンマ",
+        "オークションの勝者の呪い", "インフレの仕組み",
+        "金利とお金の価値", "行動経済学のナッジ",
+        "ジニ係数と格差", "外部性と環境税",
+        "囚人のジレンマ", "ナッシュ均衡",
+        "情報の非対称性（レモン市場）", "バブルと群集心理",
+        "サブスクリプションの罠", "価格差別の仕組み",
+        "機会費用の話", "限界効用逓減", "共有地の悲劇",
+    ],
+    "数学": [
+        "モンティ・ホール問題", "誕生日のパラドックス",
+        "ベンフォードの法則", "ゼノンのパラドックス",
+        "無限ホテルのパラドックス", "確率の直感に反する話",
+        "黄金比の誤解", "フェルマーの最終定理",
+        "素数の不思議", "パスカルの賭け", "期待値の罠",
+        "条件付き確率の罠", "大数の法則",
+        "正規分布と中心極限定理", "フラクタル",
+        "四色問題", "鳩の巣原理",
+    ],
+    "物理": [
+        "相対性理論のパラドックス", "光速の限界", "真空崩壊",
+        "シュレーディンガーの猫", "時間の遅れ",
+    ],
+    "歴史": [
+        "歴史の裏側の意外な話", "お金の歴史の意外な話",
+        "世界の珍しい地理・風習", "暦と時間の意外な話",
+        "単位の由来の意外な話",
+    ],
+    "言語学": [
+        "言葉の由来の意外な変遷", "数字の読み方の意外な話",
+        "敬語の仕組みの意外な話", "方言に残る古い日本語",
+    ],
+    "統計": [
+        "シンプソンのパラドックス", "平均への回帰",
+        "生存者バイアス", "相関と因果の違い",
+        "標本の罠", "ベイズの定理",
+    ],
+}
+
+THEMES = [t for themes in FIELD_THEMES.values() for t in themes]
+FIELD_OF_THEME = {t: f for f, themes in FIELD_THEMES.items() for t in themes}
 
 # --- バズり軸1: フックの型（冒頭1〜2秒で引き込む） ---
 HOOK_TYPES = [
@@ -59,7 +97,7 @@ ENDING_TYPES = ["loop", "comment", "question", "twist"]
 
 # --- 変数2: アングル（感情トーン別に分類） ---
 ANGLES_BY_EMOTION: Dict[str, List[str]] = {
-    "驚き": ["常識の否定", "日常からの抽象化", "構造の合致", "生化学的トリック", "物理的解析"],
+    "驚き": ["常識の否定", "日常からの抽象化", "構造の合致", "統計・確率のトリック", "物理的解析"],
     "怒り・モヤモヤ": ["禁忌の暴露", "致命的リスク", "監視の恐怖", "最悪のシミュレーション"],
     "感動": ["危機からの生還", "戦時下の異例の交歓", "最期のメッセージ", "探求者の異変"],
     "共感": ["理想と実態の乖離", "予想外の回答", "不条理のゲーム理論"],
@@ -72,17 +110,17 @@ ANGLES_BY_TONE = ANGLES_BY_EMOTION
 
 # --- 変数3〜7: 型の軸 ---
 STYLE_AXES: Dict[str, List[str]] = {
-    "語り口": ["淡々としたドキュメンタリー", "友人に話す口調", "インタビュー形式",
+    "語り口": ["圧縮雑学風（くだけた・テンポの速い解説）", "淡々としたドキュメンタリー", "友人に話す口調", "インタビュー形式",
               "軽いツッコミ", "詩的", "ニュース速報風", "先生が教える口調"],
     "構成": ["結論先出し", "問いかけ始まり", "カウントダウン", "ifストーリー",
-            "反転オチ", "3つの事実", "Q&A", "比較対決"],
+            "反転オチ", "3つの事実", "Q&A", "比較対決", "事実の連打（3〜4個の事実をテンポよく）"],
     "視点": ["個人の体験", "視聴者本人", "第三者の観察", "モノや動物の視点", "数字の視点"],
     "結末": ["ループ", "オチ（笑い・驚き）", "問いを残す", "行動提案", "余韻"],
-    "長さ": ["20秒", "30秒", "45秒"],
+    "長さ": ["50秒", "55秒", "60秒"],
 }
 
-LENGTH_TO_CHARS = {"20秒": "100〜120字", "30秒": "150〜180字", "45秒": "230〜270字"}
-LENGTH_TO_SCENES = {"20秒": "3シーン", "30秒": "4シーン", "45秒": "5シーン"}
+LENGTH_TO_CHARS = {"50秒": "260〜300字", "55秒": "280〜330字", "60秒": "300〜360字"}
+LENGTH_TO_SCENES = {"50秒": "5シーン", "55秒": "6シーン", "60秒": "7シーン"}
 
 
 class ReferenceBook(BaseModel):
@@ -99,11 +137,14 @@ class Scene(BaseModel):
     subtitle_position: Literal["bottom", "center", "top"] = Field(description="テロップの画面配置位置")
     screen_effect: Optional[Literal["flash", "none"]] = Field(default="none", description="シーン切替時の画面効果")
     is_hook: bool = Field(default=False, description="冒頭フックのシーンかどうか（最初のシーンのみTrue）")
+    emphasis_words: List[str] = Field(default_factory=list, description="強調したい語（ズームパンチ・字幕ハイライト用）。ナレーション中の語を1〜3個")
 
 
 class DetailedScript(BaseModel):
-    title: str = Field(description="動画タイトル（#Shorts を含める）")
+    title: str = Field(description="動画タイトル（#Shorts を含める）。圧縮雑学風の具体的なタイトル。テーマと驚きがひと目で分かるもの。「自動生成雑学ショート」のような汎用タイトルは禁止")
     theme: str = Field(description="選定されたテーマ")
+    field: str = Field(default="", description="題材の分野（大衆心理／経済／数学／物理／歴史／言語学／統計など）")
+    key_facts: List[str] = Field(default_factory=list, description="台本に詰め込んだ驚きの事実（3〜4個）。圧縮チェック用")
     angle: str = Field(description="選定された構成アングル")
     hook: str = Field(description="冒頭1〜2秒で読む強いフック文（20文字以内、挨拶・前置きなし）")
     hook_type: str = Field(description="フックの型（HOOK_TYPES のいずれか）")
@@ -136,6 +177,8 @@ def save_history_record(script: DetailedScript, style: Dict[str, str], tone: str
     records.append({
         "title": script.title,
         "theme": script.theme,
+        "field": script.field,
+        "key_facts": script.key_facts,
         "angle": script.angle,
         "tone": tone,
         "hook": script.hook,
@@ -193,15 +236,24 @@ def pick_hook_and_emotion(history: List[dict]):
 def pick_theme_and_angle(history: List[dict], emotion: str = ""):
     recent_themes = {r.get("theme") for r in history[-15:]}
     recent_tones = [r.get("tone") for r in history[-3:]]
+    recent_fields = [r.get("field") for r in history[-2:] if r.get("field")]
 
     candidates = [t for t in THEMES if t not in recent_themes] or THEMES
     theme = random.choice(candidates)
+    # 同じ分野が3本続かないよう、直近2本と同分野なら選び直す
+    for _ in range(10):
+        if len(recent_fields) == 2 and len(set(recent_fields)) == 1 \
+                and FIELD_OF_THEME.get(theme) == recent_fields[0]:
+            theme = random.choice(candidates)
+        else:
+            break
+    field = FIELD_OF_THEME.get(theme, "")
 
     # 同じ感情トーンを3本連続で使わない
     tones = [t for t in ANGLES_BY_EMOTION if not (len(recent_tones) == 3 and all(x == t for x in recent_tones))]
     tone = emotion if emotion in tones else random.choice(tones)
     angle = random.choice(ANGLES_BY_EMOTION[tone])
-    return theme, tone, angle
+    return theme, field, tone, angle
 
 
 # ------------------------------------------------------------
@@ -288,14 +340,21 @@ def save_reference_book(ref: ReferenceBook):
 # プロンプト（探索モード既定）
 # ------------------------------------------------------------
 DEFAULT_PROMPT = """あなたはYouTube Shortsの制作ディレクターです。
-目的は「バズる動画」を作ることです。冒頭1〜2秒で視聴者を引き込み、
-最後まで見せて、コメントしたくなる台本を作ることです。
+目的は「圧縮雑学」スタイルの動画を作ることです。
+1テーマに驚きの事実を3〜4個ぎゅっと詰め込み、55秒前後でテンポよく解説します。
 過去の成功例を法則として固定してはいけません。指定された型（フック・感情・語り口・構成・視点・結末・長さ）に忠実に作ってください。
+
+【圧縮雑学の型】
+- 分野は大衆心理・経済・数学を中心にする（物理・歴史・言語学・統計・ゲーム理論も可）。生物・動物の生態は扱わない。
+- 1動画1テーマ。テーマごとに具体的なタイトルを付ける。「自動生成雑学ショート」のような汎用タイトルは禁止。
+- タイトルはテーマと驚きがひと目で分かるものにする（例：「ドアを変えたら当たる確率が2倍になる話」「行列に並ぶ人ほど損をしている理由」）。
+- 事実は3〜4個。「へえ」で終わらせず、数字・実験・仕組みで裏づける。
+- 語り口はくだけた・テンポの速い解説。視聴者に話しかけるように、1文は短く。
+- 各シーンに1つの驚きの事実を入れる。事実の連打で最後まで見せる。
 
 【共通ルール】
 - 冒頭1〜2秒のフック文でテーマの核心（驚き・結論・違和感・疑問）を提示する。挨拶や前置きは入れない。
 - 1文は短く、聞いて意味が取れる文にする。
-- 恐怖や戦慄を煽るのは、指定のトーンが恐怖系の場合のみ。それ以外では無理に怖くしない。
 - テロップ（subtitle_text）は14文字以内。フックのシーンのテロップは特に短く・強くする。
 - 数字・固有名詞・年代は確かなものだけ使う。不確かな点は断定せず「とされる」「説がある」と書く。
 - 脚色した個人のストーリーは、再現やたとえ話だと分かる表現にする。
@@ -303,7 +362,8 @@ DEFAULT_PROMPT = """あなたはYouTube Shortsの制作ディレクターです�
 - reference_book は確実に実在する書籍のみ。確信がなければ、定番の入門書・新書を選ぶ。
 - 結末は指定の ending_type に従う。loop なら最後の1文が冒頭フックに戻る文にする。
   comment なら視聴者に問いかける一言で締める。question なら問いを残す。twist なら反転オチにする。
-- 視聴者がコメントしたくなる問いかけ（comment_prompt）を必ず1つ作る。"""
+- 視聴者がコメントしたくなる問いかけ（comment_prompt）を必ず1つ作る。
+- key_facts には台本に詰め込んだ驚きの事実を3〜4個列挙する。"""
 
 
 def get_base_system_prompt() -> str:
@@ -330,7 +390,9 @@ def build_prompt(theme: str, tone: str, angle: str, style: Dict[str, str],
 
 【今回の指定】
 ■ 題材ジャンル: {theme}
-  （このジャンルの中から、「知っているつもりで知らない」具体的な話を自分で1つ選ぶこと）
+■ 分野: {FIELD_OF_THEME.get(theme, '')}
+  （このジャンルの中から、「知っているつもりで知らない」具体的な話を自分で1つ選ぶこと。
+   生物・動物の生態は扱わない）
 ■ フックの型: {hook_type}
 ■ 感情トーン: {emotion}
 ■ アングル: {angle}
@@ -347,10 +409,14 @@ def build_prompt(theme: str, tone: str, angle: str, style: Dict[str, str],
 {forbidden_openings}
 
 【出力要件】
-- title: 35文字以内、末尾に #Shorts。定型タグ（【暴露】【警告】など）は使用禁止。
+- title: 35文字以内、末尾に #Shorts。圧縮雑学風の具体的なタイトル（テーマ+驚きが分かるもの）。
+  タイトル案は3つ考え、最も「え、どういうこと？」と思わせるものを採用する。
+  「自動生成雑学ショート」「雑学ショート」などの汎用タイトルは禁止。定型タグ（【暴露】【警告】など）は使用禁止。
+- field: 題材の分野（上記の分野）。
+- key_facts: 台本に詰め込んだ驚きの事実を3〜4個列挙する。
 - hook: 冒頭1〜2秒で読む強いフック文。20文字以内。挨拶・前置きなし。
 - opening_line: 第1シーンのナレーション冒頭の一文と一致させる（フック文と同じか、フック文から自然につながる文）。
-- scenes: 指定の長さと構成に合わせる。第1シーンの is_hook は true にする。
+- scenes: 指定の長さと構成に合わせる。各シーンに1つの驚きの事実を入れ、事実の連打になるようにする。第1シーンの is_hook は true にする。各シーンの emphasis_words に、そのシーンで強調したい語（ナレーション中の語）を1〜3個入れる。
 - comment_prompt: 視聴者が思わず答えたくなる問いかけを1つ。
 - ending_type: loop / comment / question / twist のいずれか。結末の型に合わせて最後の1文を作る。
 - 指定された語り口・構成・視点・結末を、全シーンで一貫して守ること。
@@ -385,7 +451,7 @@ def generate_script() -> DetailedScript:
     history = load_history()
 
     hook_type, emotion = pick_hook_and_emotion(history)
-    theme, tone, angle = pick_theme_and_angle(history, emotion)
+    theme, field, tone, angle = pick_theme_and_angle(history, emotion)
     style = pick_style(history)
 
     adopted = analyze_feedback(history)
@@ -396,7 +462,7 @@ def generate_script() -> DetailedScript:
 
     print("🎲 選定結果:")
     print(f"   モード: {mode}")
-    print(f"   ジャンル: {theme} / トーン: {tone} / アングル: {angle}")
+    print(f"   ジャンル: {theme} / 分野: {field} / トーン: {tone} / アングル: {angle}")
     print(f"   フック: {hook_type} / 感情: {emotion}")
     print(f"   型: {style}")
     if adopted:
@@ -412,6 +478,8 @@ def generate_script() -> DetailedScript:
         script.hook_type = hook_type
     if not script.emotion:
         script.emotion = emotion
+    if not script.field:
+        script.field = field
 
     print(f"\n✅ 台本生成完了: {script.title}")
     if script.uncertain_facts:
