@@ -126,6 +126,7 @@ LENGTH_TO_SCENES = {"50秒": "5シーン", "55秒": "6シーン", "60秒": "7シ
 class ReferenceBook(BaseModel):
     book_title: str = Field(description="動画テーマをさらに深く知るための実在する名著・学術書・新書・ノンフィクション。確実に実在するもののみ。")
     hook_comment: str = Field(description="固定コメント用の一言。視聴者が答えたくなる問いかけでもよい")
+    amazon_url: str = Field(default="", description="書籍のAmazon検索URL（アフィリエイトタグ付き）。Geminiは返さないので、生成後にコード側で付与する")
 
 
 class Scene(BaseModel):
@@ -322,9 +323,14 @@ def apply_exploit_viral(hook_type: str, emotion: str, adopted: Dict[str, List[st
 # ------------------------------------------------------------
 # 書籍リンク
 # ------------------------------------------------------------
+def build_amazon_url(book_title: str) -> str:
+    """書籍タイトルからアフィリエイトタグ付きのAmazon検索URLを作る。"""
+    encoded_query = urllib.parse.quote(book_title)
+    return f"https://www.amazon.co.jp/s?k={encoded_query}&tag={AMAZON_TRACKING_ID}"
+
+
 def save_reference_book(ref: ReferenceBook):
-    encoded_query = urllib.parse.quote(ref.book_title)
-    url = f"https://www.amazon.co.jp/s?k={encoded_query}&tag={AMAZON_TRACKING_ID}"
+    url = ref.amazon_url or build_amazon_url(ref.book_title)
     content = (
         f"【参考文献】\n"
         f"📖 『{ref.book_title}』\n"
@@ -480,6 +486,10 @@ def generate_script() -> DetailedScript:
         script.emotion = emotion
     if not script.field:
         script.field = field
+
+    # 参考文献のAmazonリンクを付与（pending_scenario.json にも残る）
+    if script.reference_book:
+        script.reference_book.amazon_url = build_amazon_url(script.reference_book.book_title)
 
     print(f"\n✅ 台本生成完了: {script.title}")
     if script.uncertain_facts:
