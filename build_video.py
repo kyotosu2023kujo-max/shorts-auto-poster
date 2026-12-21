@@ -347,6 +347,110 @@ def _zoomed_segment(clip, ratio: float):
     return zoomed.crop(x1=x1, y1=y1, x2=x1 + VIDEO_WIDTH, y2=y1 + VIDEO_HEIGHT)
 
 
+def generate_spectrum_overlay(
+    audio_path: str, duration: float, box_size: int, icon_diameter: int, fps: int = 30
+) -> ImageSequenceClip:
+    """スペクトラムアナライザーを動的生成。アイコンの周りに音声連動の円形バーを描く。
+
+    旧実装はRMS（全体の音量ひとつ）で40本すべてのバーを同じ長さにしていたが、
+    ここではメルスペクトログラム（n_mels=40、バー40本に対応）で周波数帯域ごとに
+    エネルギーを取り、バー1本1本が別々に動くようにする。
+    バーの動きがガタつかないよう、バーごとに速いアタック・遅いリリースの
+    指数平滑をかけている。アイコンが無い場合はシアンの円、音声が読めない・
+    無音の場合はバーを最小長で描くフォールバックで動き続ける。
+    """
+    icon_size = (icon_diameter, icon_diameter)
+
+    if os.path.exists(ICON_PATH):
+        icon_raw = Image.open(ICON_PATH).convert("RGBA")
+    else:
+        icon_raw = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        draw_ico = ImageDraw.Draw(icon_raw)
+        draw_ico.ellipse((5, 5, 155, 155), fill=(0, 200, 255, 255))
+
+    icon_raw = icon_raw.resize(icon_size, Image.Resampling.LANCZOS)
+
+    mask = Image.new("L", icon_size, 0)
+    draw_mask = ImageDraw.Draw(mask)
+    draw_mask.ellipse((0, 0, icon_size[0], icon_size[1]), fill=255)
+
+    icon_img = Image.new("RGBA", icon_size, (0, 0, 0, 0))
+    icon_img.paste(icon_raw, (0, 0), mask)
+
+    num_bars = 40
+    total_frames = max(1, int(duration * fps))
+
+    # バンドごとのエネルギー [num_bars, total_frames]（0〜1）。各バンド独立の値。
+    band_energy = np.zeros((num_bars, total_frames))
+    try:
+        y, sr = librosa.load(audio_path)
+        hop_length = max(1, int(sr / fps))
+        mel = librosa.feature.melspectrogram(y=y, sr=sr, n_mels=num_bars, hop_length=hop_length)
+        mel_max = float(np.max(mel)) if mel.size else 0.0
+        if mel_max > 0:
+            mel_db = librosa.power_to_db(mel, ref=mel_max)
+            # dBを0〜1に変換（-80dB以下を0、0dBを1）。バンド間で共通の尺度なので
+            # 低い帯域と高い帯域でバーの長さも動きも変わる。
+            mel_norm = np.clip((mel_db + 80.0) / 80.0, 0.0, 1.0)
+            n = min(mel_norm.shape[1], total_frames)
+            if n > 0:
+                band_energy[:, :n] = mel_norm[:, :n]
+        # 無音（mel_max == 0）の場合はゼロのまま。ref=0 で power_to_db を呼ぶと
+        # 0dB扱いになって全バーが最大長になるため、ここでは呼ばない。
+    except Exception as e:
+        print(f"⚠️ スペクトラム解析に失敗しました ({e})。無音として描画します。")
+
+    # バーごとの平滑化：速いアタック・遅いリリースの指数平滑。
+    # 立ち上がりはすぐ追従し、減衰はゆっくりにしてガタつきを抑える。
+    smoothed = np.zeros_like(band_energy)
+    attack = 0.6    # 立ち上がりの追従率
+    release = 0.15  # 減衰の追従率
+    prev = np.zeros(num_bars)
+    for t in range(total_frames):
+        cur = band_energy[:, t]
+        coef = np.where(cur >= prev, attack, release)
+        prev = coef * cur + (1.0 - coef) * prev
+        smoothed[:, t] = prev
+    # 0.4乗でブースト（小さい音も見えるように）
+    smoothed = np.power(smoothed, 0.4)
+
+    radius_base = int(icon_diameter * 0.58)
+    max_bar_length = int(box_size * 0.16)
+    center_x = box_size / 2
+    center_y = box_size / 2
+
+    frames = []
+    for i in range(total_frames):
+        frame_img = Image.new("RGBA", (box_size, box_size), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(frame_img)
+
+        for b in range(num_bars):
+            angle = (360 / num_bars) * b
+            rad = np.deg2rad(angle)
+
+            volume = float(smoothed[b, i])
+            bar_len = max(6, int(volume * max_bar_length))
+
+            start_r = radius_base
+            end_r = radius_base + bar_len
+
+            start_x = center_x + start_r * np.cos(rad)
+            start_y = center_y + start_r * np.sin(rad)
+            end_x = center_x + end_r * np.cos(rad)
+            end_y = center_y + end_r * np.sin(rad)
+
+            draw.line([(start_x, start_y), (end_x, end_y)], fill=(0, 240, 255, 235), width=4)
+
+        icon_x = center_x - icon_size[0] / 2
+        icon_y = center_y - icon_size[1] / 2
+        frame_img.paste(icon_img, (int(icon_x), int(icon_y)), icon_img)
+
+        frames.append(np.array(frame_img))
+
+    clip = ImageSequenceClip(frames, fps=fps)
+    return clip.set_duration(duration)
+
+
 def build_scene_video(bg_clip, duration: float, narration: str, emphasis_words: list):
     """シーンの背景映像を作る。MoviePyの範囲でのテンプレート強化：
     - 2〜4秒ごとの細かいカット（交互にわずかにズームを変えてカット感を出す）
@@ -669,7 +773,24 @@ async def build_main():
                 bg_clip, duration, scene.narration,
                 getattr(scene, "emphasis_words", []) or [],
             )
-            layers = [scene_video, txt_clip]
+            layers = [scene_video]
+
+            # スペクトラム表示（復活）：左下に固定。背景のカット／ズームとは別レイヤー
+            # なので背景と一緒に動かない。ナレーションのあるシーンにだけ付ける
+            # （タイトルカード・締めカード・ループ結末クリップには付けない）。
+            try:
+                spectrum_clip = generate_spectrum_overlay(
+                    audio_path, duration,
+                    box_size=CONFIG.get("spectrum_box_size", 340),
+                    icon_diameter=CONFIG.get("spectrum_icon_size", 135),
+                )
+                spec_y = VIDEO_HEIGHT - CONFIG.get("spectrum_y_offset", 450)
+                spectrum_clip = spectrum_clip.set_position((40, spec_y))
+                layers.append(spectrum_clip)
+            except Exception as e:
+                print(f"⚠️ スペクトラム生成をスキップします ({e})")
+
+            layers.append(txt_clip)
 
             # 冒頭フラッシュ: フックシーンの最初に白フラッシュを重ねる
             if is_hook_scene and CONFIG.get("opening_flash_enabled"):
