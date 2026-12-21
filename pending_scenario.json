@@ -1,61 +1,130 @@
 {
-  "title": "3時間前の笑顔が遺言に変わる光速の罠 #Shorts",
-  "theme": "相対性理論の時間の遅れ（ウラシマ効果）",
-  "angle": "最期のメッセージ",
-  "opening_line": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
+  "title": "黄金比は美しいという大嘘を暴きます #Shorts",
+  "theme": "黄金比の誤解",
+  "field": "数学",
+  "key_facts": [
+    "パルテノン神殿やモナリザに黄金比が使われたという記録や設計図は存在しない",
+    "心理実験において人間が最も美しいと感じる長方形の比率は黄金比ではなく個人差でバラバラ",
+    "アップルのリンゴロゴに黄金比が使われているという説は第三者の完全なこじつけ",
+    "黄金比至上主義は19世紀の心理学者ツァイジングの主観的な思い込みから広まった"
+  ],
+  "angle": "構造のハッキング",
+  "hook": "嘘でしょ！黄金比の美は全部妄想か？",
+  "hook_type": "感情の爆発",
+  "emotion": "好奇心",
+  "comment_prompt": "あなたの身の回りにある長方形、測ってみてどうでしたか？直感と数式、どっちを信じますか？",
+  "ending_type": "comment",
+  "opening_line": "嘘でしょ！黄金比の美は全部妄想か？",
   "scenes": [
     {
-      "narration": "地球を飛び立ったあなた、さっき届いた大切な人の遺言メッセージに号泣してますね。",
+      "narration": "嘘でしょ！黄金比の美は全部妄想か？緊急報道です。あなたが最も美しいと信じる比率、実は根拠ゼロのデタラメでした。",
       "visual_search_queries": [
-        "astronaut crying looking at screen",
-        "spaceship interior cockpit"
+        "breaking news studio golden ratio",
+        "shocked person looking at screen"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "届いた遺言に号泣するあなた",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": null
-    },
-    {
-      "narration": "でもちょっと待ってください。船内の時計、出発からまだ3時間しか進んでないんですよ。",
-      "visual_search_queries": [
-        "digital clock glowing",
-        "confused astronaut looking at watch"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "まだ3時間しか経ってない",
+      "subtitle_text": "黄金比の美は全部妄想？",
       "subtitle_color": "yellow",
       "subtitle_position": "center",
-      "screen_effect": "flash"
+      "screen_effect": "flash",
+      "is_hook": true,
+      "emphasis_words": [
+        "嘘でしょ",
+        "妄想",
+        "デタラメ"
+      ]
     },
     {
-      "narration": "相対性理論ではあなたの数時間が地球の80年。相手は一生をかけて待ち、最期の言葉を遺したんです。",
+      "narration": "パルテノン神殿やモナリザの黄金比。実は当時の設計図にも文献にも、黄金比の記録は一文字もありません。",
       "visual_search_queries": [
-        "aging hands holding letter",
-        "planet earth spinning space timelapse"
+        "parthenon greece ancient architecture",
+        "mona lisa painting close up"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "あなたの数時間が地球の80年",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": null
-    },
-    {
-      "narration": "数時間前の笑顔が永遠の別れに変わる宇宙で、あなたはそのメッセージを直視できますか？",
-      "visual_search_queries": [
-        "lonely astronaut looking into deep space",
-        "distant galaxies stars fading"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "このメッセージを直視できる？",
+      "subtitle_text": "当時の設計図に記録ゼロ！",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": null
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "パルテノン神殿",
+        "一文字もありません"
+      ]
+    },
+    {
+      "narration": "心理実験でも、人が美しいと感じる長方形に黄金比を選んだ割合はごく一部で、好みは完全にバラバラでした。",
+      "visual_search_queries": [
+        "psychology experiment measuring rectangles",
+        "abstract geometric shapes survey"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "人の好みは完全にバラバラ",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "心理実験",
+        "完全にバラバラ"
+      ]
+    },
+    {
+      "narration": "有名なアップルのロゴに潜む黄金比の図も、実は第三者が勝手に円を描き足した完全なこじつけです。",
+      "visual_search_queries": [
+        "apple logo tech design spiral",
+        "geometric circle overlay blueprint"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "有名ロゴも勝手なこじつけ",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "アップルのロゴ",
+        "完全なこじつけ"
+      ]
+    },
+    {
+      "narration": "発端は19世紀の学者が、自然界の美は全て黄金比だと思い込み、都合よく当てはめたことでした。",
+      "visual_search_queries": [
+        "19th century scientist vintage portrait",
+        "vintage mathematics diagram drawing"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "発端は19世紀の思い込み",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "19世紀",
+        "思い込み"
+      ]
+    },
+    {
+      "narration": "今すぐ手元のクレカや本を測ってみてください。美しいと感じる自分の直感と、どっちを信じるかコメントで教えて！",
+      "visual_search_queries": [
+        "measuring credit card with ruler",
+        "hands holding smartphone typing comment"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "手元のカードを測ってみて！",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "今すぐ",
+        "自分の直感",
+        "コメント"
+      ]
     }
   ],
   "reference_book": {
-    "book_title": "時間は逆戻りするのか 宇宙から量子まで、可能性のすべて",
-    "hook_comment": "ほんの数時間前に見送ってくれた人の最期の手紙、あなたなら開けますか？"
+    "book_title": "黄金比はすべてを美しくするか？（マリオ・リヴィオ著）",
+    "hook_comment": "あなたが一番美しいと感じる比率はどれ？身の回りのものを測った結果をコメントで教えて！",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E9%BB%84%E9%87%91%E6%AF%94%E3%81%AF%E3%81%99%E3%81%B9%E3%81%A6%E3%82%92%E7%BE%8E%E3%81%97%E3%81%8F%E3%81%99%E3%82%8B%E3%81%8B%EF%BC%9F%EF%BC%88%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%BB%E3%83%AA%E3%83%B4%E3%82%A3%E3%82%AA%E8%91%97%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }

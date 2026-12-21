@@ -1382,5 +1382,38 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "黄金比は美しいという大嘘を暴きます #Shorts",
+    "theme": "黄金比の誤解",
+    "field": "数学",
+    "key_facts": [
+      "パルテノン神殿やモナリザに黄金比が使われたという記録や設計図は存在しない",
+      "心理実験において人間が最も美しいと感じる長方形の比率は黄金比ではなく個人差でバラバラ",
+      "アップルのリンゴロゴに黄金比が使われているという説は第三者の完全なこじつけ",
+      "黄金比至上主義は19世紀の心理学者ツァイジングの主観的な思い込みから広まった"
+    ],
+    "angle": "構造のハッキング",
+    "tone": "好奇心",
+    "hook": "嘘でしょ！黄金比の美は全部妄想か？",
+    "hook_type": "感情の爆発",
+    "emotion": "好奇心",
+    "comment_prompt": "あなたの身の回りにある長方形、測ってみてどうでしたか？直感と数式、どっちを信じますか？",
+    "ending_type": "comment",
+    "opening_line": "嘘でしょ！黄金比の美は全部妄想か？",
+    "style": {
+      "語り口": "ニュース速報風",
+      "構成": "問いかけ始まり",
+      "視点": "視聴者本人",
+      "結末": "行動提案",
+      "長さ": "55秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
