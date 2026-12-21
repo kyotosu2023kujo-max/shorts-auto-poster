@@ -10,6 +10,8 @@ from googleapiclient.http import MediaFileUpload
 AMAZON_TRACKING_ID = os.environ.get("AMAZON_TRACKING_ID", "yourtrackingid-22")
 PENDING_SCENARIO_FILE = "pending_scenario.json"
 REFERENCE_BOOK_FILE = "reference_book.txt"
+TITLE_FILE = "title.txt"
+DEFAULT_TITLE = "自動生成雑学ショート"
 BASE_DESCRIPTION = "AIが自動生成した雑学ショート動画です。\n#Shorts #雑学 #豆知識"
 AFFILIATE_DISCLOSURE = "※この説明欄のAmazonリンクはアフィリエイトリンクを含みます。"
 
@@ -94,18 +96,52 @@ def post_reference_comment(youtube, video_id: str, text: str):
     return youtube.commentThreads().insert(part="snippet", body=body).execute()
 
 
+def normalize_title(raw: str) -> str:
+    """タイトル末尾の "#Shorts" を落とす（呼び出し側で " #Shorts #雑学" を付けるため）。"""
+    title = (raw or "").strip()
+    title = re.sub(r"\s*#Shorts\s*$", "", title).strip()
+    return title
+
+
+def load_title() -> str:
+    """動画タイトルを決める。優先順位は次の通り。
+
+    1. pending_scenario.json の "title"（台本の固有タイトル。末尾に #Shorts を含む）
+    2. title.txt があればその内容
+    3. デフォルト「自動生成雑学ショート」
+
+    旧形式のJSON（title なし）や読み込み失敗時もデフォルトに落ちる。
+    戻り値はハッシュタグを付けていない素のタイトル。
+    """
+    if os.path.exists(PENDING_SCENARIO_FILE):
+        try:
+            with open(PENDING_SCENARIO_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            raw = data.get("title") if isinstance(data, dict) else None
+            if isinstance(raw, str) and raw.strip():
+                title = normalize_title(raw)
+                if title:
+                    return title
+        except Exception as e:
+            print(f"⚠️ pending_scenario.json のタイトル読み込みに失敗しました ({e})。title.txt を試します。")
+
+    if os.path.exists(TITLE_FILE):
+        try:
+            with open(TITLE_FILE, "r", encoding="utf-8") as f:
+                raw = f.read().strip()
+            if raw:
+                title = normalize_title(raw)
+                if title:
+                    return title
+        except Exception as e:
+            print(f"⚠️ title.txt の読み込みに失敗しました ({e})。デフォルトタイトルを使います。")
+
+    return DEFAULT_TITLE
+
+
 def upload_to_youtube(video_path: str):
-    # ======== 追加 ========
-
-    # title.txt から生成されたタイトルを読み込む（ファイルが無ければデフォルト値）
-
-    title = "自動生成雑学ショート"
-
-    if os.path.exists("title.txt"):
-        with open("title.txt", "r", encoding="utf-8") as f:
-            title = f.read().strip()
-
-    # ======================
+    # 動画タイトルを決める（台本の固有タイトル > title.txt > デフォルト）
+    title = load_title()
 
     # 参考文献（説明文とコメントに載せる）
     ref = load_reference()
