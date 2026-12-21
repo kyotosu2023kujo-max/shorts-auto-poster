@@ -1415,5 +1415,37 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "赤い二重線に騙され大損する数字の罠 #Shorts",
+    "theme": "アンカリング効果による価格錯覚と消費行動",
+    "field": "大衆心理",
+    "key_facts": [
+      "最初に提示された架空の元値（アンカー）によって脳内の妥当価格が歪められる",
+      "無関係な下2桁の数字を意識しただけでオークションの入札額が最大3倍に跳ね上がる",
+      "「お一人様12個まで」と上限の数字を提示されるだけで平均購入数が約2倍に倍増する"
+    ],
+    "angle": "理想と実態の乖離",
+    "tone": "共感",
+    "hook": "割引札を信じると君大損するよ！",
+    "hook_type": "損得の警告",
+    "emotion": "共感",
+    "comment_prompt": "割引シールが付いてると、予定にないのに買っちゃうことない？",
+    "ending_type": "loop",
+    "opening_line": "割引札を信じると君大損するよ！",
+    "style": {
+      "語り口": "友人に話す口調",
+      "構成": "カウントダウン",
+      "視点": "モノや動物の視点",
+      "結末": "ループ",
+      "長さ": "60秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]

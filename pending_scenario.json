@@ -1,130 +1,144 @@
 {
-  "title": "黄金比は美しいという大嘘を暴きます #Shorts",
-  "theme": "黄金比の誤解",
-  "field": "数学",
+  "title": "赤い二重線に騙され大損する数字の罠 #Shorts",
+  "theme": "アンカリング効果による価格錯覚と消費行動",
+  "field": "大衆心理",
   "key_facts": [
-    "パルテノン神殿やモナリザに黄金比が使われたという記録や設計図は存在しない",
-    "心理実験において人間が最も美しいと感じる長方形の比率は黄金比ではなく個人差でバラバラ",
-    "アップルのリンゴロゴに黄金比が使われているという説は第三者の完全なこじつけ",
-    "黄金比至上主義は19世紀の心理学者ツァイジングの主観的な思い込みから広まった"
+    "最初に提示された架空の元値（アンカー）によって脳内の妥当価格が歪められる",
+    "無関係な下2桁の数字を意識しただけでオークションの入札額が最大3倍に跳ね上がる",
+    "「お一人様12個まで」と上限の数字を提示されるだけで平均購入数が約2倍に倍増する"
   ],
-  "angle": "構造のハッキング",
-  "hook": "嘘でしょ！黄金比の美は全部妄想か？",
-  "hook_type": "感情の爆発",
-  "emotion": "好奇心",
-  "comment_prompt": "あなたの身の回りにある長方形、測ってみてどうでしたか？直感と数式、どっちを信じますか？",
-  "ending_type": "comment",
-  "opening_line": "嘘でしょ！黄金比の美は全部妄想か？",
+  "angle": "理想と実態の乖離",
+  "hook": "割引札を信じると君大損するよ！",
+  "hook_type": "損得の警告",
+  "emotion": "共感",
+  "comment_prompt": "割引シールが付いてると、予定にないのに買っちゃうことない？",
+  "ending_type": "loop",
+  "opening_line": "割引札を信じると君大損するよ！",
   "scenes": [
     {
-      "narration": "嘘でしょ！黄金比の美は全部妄想か？緊急報道です。あなたが最も美しいと信じる比率、実は根拠ゼロのデタラメでした。",
+      "narration": "割引札を信じると君大損するよ！僕、赤線引かれた定価の値札だけど、君を操る罠をカウントダウンするね。",
       "visual_search_queries": [
-        "breaking news studio golden ratio",
-        "shocked person looking at screen"
+        "price tag sale discount",
+        "shopping mall retail price"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "黄金比の美は全部妄想？",
+      "subtitle_text": "割引を信じると大損する！",
       "subtitle_color": "yellow",
-      "subtitle_position": "center",
+      "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "嘘でしょ",
-        "妄想",
-        "デタラメ"
+        "大損するよ",
+        "定価の値札"
       ]
     },
     {
-      "narration": "パルテノン神殿やモナリザの黄金比。実は当時の設計図にも文献にも、黄金比の記録は一文字もありません。",
+      "narration": "第3位、架空の元値。1万円に斜線引いて「今なら3千円」って見せられると、お得に感じて買っちゃうよね。",
       "visual_search_queries": [
-        "parthenon greece ancient architecture",
-        "mona lisa painting close up"
+        "clothing store discount tag",
+        "red sale sign 50 percent"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "当時の設計図に記録ゼロ！",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "第3位：架空の元値の罠",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "パルテノン神殿",
-        "一文字もありません"
+        "第3位",
+        "1万円"
       ]
     },
     {
-      "narration": "心理実験でも、人が美しいと感じる長方形に黄金比を選んだ割合はごく一部で、好みは完全にバラバラでした。",
+      "narration": "でも僕たち値札の実態は、最初から3千円で売る設定。脳に1万円の基準を焼き付けてるだけなんだ。",
       "visual_search_queries": [
-        "psychology experiment measuring rectangles",
-        "abstract geometric shapes survey"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "人の好みは完全にバラバラ",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "心理実験",
-        "完全にバラバラ"
-      ]
-    },
-    {
-      "narration": "有名なアップルのロゴに潜む黄金比の図も、実は第三者が勝手に円を描き足した完全なこじつけです。",
-      "visual_search_queries": [
-        "apple logo tech design spiral",
-        "geometric circle overlay blueprint"
+        "brain thinking psychological trick",
+        "retail store marketing"
       ],
       "camera_motion": "static",
-      "subtitle_text": "有名ロゴも勝手なこじつけ",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
+      "subtitle_text": "実態は最初から3千円設定",
+      "subtitle_color": "cyan",
+      "subtitle_position": "center",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "アップルのロゴ",
-        "完全なこじつけ"
+        "実態",
+        "基準"
       ]
     },
     {
-      "narration": "発端は19世紀の学者が、自然界の美は全て黄金比だと思い込み、都合よく当てはめたことでした。",
+      "narration": "第2位、無関係な数字の洗脳。MITの実験じゃ、自分の番号の下2桁を紙に書かされただけで、",
       "visual_search_queries": [
-        "19th century scientist vintage portrait",
-        "vintage mathematics diagram drawing"
+        "person writing numbers on paper",
+        "university experiment psychology"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "発端は19世紀の思い込み",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "第2位：無関係な数字の洗脳",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "19世紀",
-        "思い込み"
+        "第2位",
+        "MITの実験"
       ]
     },
     {
-      "narration": "今すぐ手元のクレカや本を測ってみてください。美しいと感じる自分の直感と、どっちを信じるかコメントで教えて！",
+      "narration": "その後のオークション入札額が最大3倍も跳ね上がったんだよ。数字なら何でも基準になっちゃうの。",
       "visual_search_queries": [
-        "measuring credit card with ruler",
-        "hands holding smartphone typing comment"
+        "auction gavel bidding money",
+        "shocked person looking at price"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "手元のカードを測ってみて！",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "入札額が最大3倍に暴騰！",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "今すぐ",
-        "自分の直感",
-        "コメント"
+        "最大3倍",
+        "基準"
+      ]
+    },
+    {
+      "narration": "そして第1位、「12個まで」の罠！数量制限の数字を見せられると、平均購入数が2倍に跳ね上がるんだ。",
+      "visual_search_queries": [
+        "supermarket canned food shelf",
+        "shopping cart full of groceries"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "第1位：個数制限で2倍購入",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "第1位",
+        "2倍"
+      ]
+    },
+    {
+      "narration": "理想のお得感に踊らされて損したくないなら、僕みたいな、",
+      "visual_search_queries": [
+        "price tag close up hanging",
+        "supermarket aisle discount signs"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "僕みたいな値札に注意！",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "お得感",
+        "僕みたいな"
       ]
     }
   ],
   "reference_book": {
-    "book_title": "黄金比はすべてを美しくするか？（マリオ・リヴィオ著）",
-    "hook_comment": "あなたが一番美しいと感じる比率はどれ？身の回りのものを測った結果をコメントで教えて！",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E9%BB%84%E9%87%91%E6%AF%94%E3%81%AF%E3%81%99%E3%81%B9%E3%81%A6%E3%82%92%E7%BE%8E%E3%81%97%E3%81%8F%E3%81%99%E3%82%8B%E3%81%8B%EF%BC%9F%EF%BC%88%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%BB%E3%83%AA%E3%83%B4%E3%82%A3%E3%82%AA%E8%91%97%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "ファスト&スロー あなたの意思はどのように決まるか？（ダニエル・カーネマン著）",
+    "hook_comment": "割引シールが付いてると「買わなきゃ損」って思っちゃうことない？みんなの経験教えて！",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E3%83%95%E3%82%A1%E3%82%B9%E3%83%88%26%E3%82%B9%E3%83%AD%E3%83%BC%20%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E6%84%8F%E6%80%9D%E3%81%AF%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AB%E6%B1%BA%E3%81%BE%E3%82%8B%E3%81%8B%EF%BC%9F%EF%BC%88%E3%83%80%E3%83%8B%E3%82%A8%E3%83%AB%E3%83%BB%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%9E%E3%83%B3%E8%91%97%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }
