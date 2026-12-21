@@ -61,6 +61,14 @@ DEFAULT_CONFIG = {
     "spectrum_box_size": 340,
     "spectrum_icon_size": 135,
     "spectrum_y_offset": 450,
+    # --- スペクトラムのダイナミズム（2026-12-21強化） ---
+    "spectrum_bar_power": 0.7,          # バー長のカーブ（小さいほど静かな音も見える。1.0で線形）
+    "spectrum_max_bar_ratio": 0.28,     # バー最大長／ボックスサイズ（0.16→0.28でレンジ拡大）
+    "spectrum_attack": 0.85,            # 立ち上がりの追従率（速いほど音に鋭く反応）
+    "spectrum_release": 0.10,           # 減衰の追従率
+    "spectrum_pulse_amount": 0.07,      # ビートパルス：音量に合わせたアイコン拡大率（最大+7%）
+    "spectrum_color_heat": True,        # 強いバーほどシアン→黄→白に色が変わる
+    "spectrum_rotation_deg_per_sec": 6.0,  # バーリングの回転速度（度／秒。0で回転なし）
     "opening_flash_enabled": True,
     "default_subtitle_color": "yellow",
     # --- バズり演出 ---
@@ -347,17 +355,37 @@ def _zoomed_segment(clip, ratio: float):
     return zoomed.crop(x1=x1, y1=y1, x2=x1 + VIDEO_WIDTH, y2=y1 + VIDEO_HEIGHT)
 
 
+def _spectrum_bar_color(volume: float):
+    """バーの強さによる色。シアン→黄→白へ（ブランドカラーの範囲内）。
+
+    volume: 0〜1。0.55未満はシアン、0.55〜0.8でシアン→黄、0.8超で黄→白。
+    """
+    if volume < 0.55:
+        return (0, 240, 255, 235)
+    if volume < 0.8:
+        f = (volume - 0.55) / 0.25
+        return (int(255 * f), int(240 + (210 - 240) * f), int(255 - 255 * f), 235)
+    f = (volume - 0.8) / 0.2
+    return (255, int(210 + 45 * f), int(255 * f), 235)
+
+
 def generate_spectrum_overlay(
-    audio_path: str, duration: float, box_size: int, icon_diameter: int, fps: int = 30
+    audio_path: str, duration: float, box_size: int, icon_diameter: int, fps: int = 30,
+    bar_power: float = 0.7, max_bar_ratio: float = 0.28,
+    attack: float = 0.85, release: float = 0.10,
+    pulse_amount: float = 0.07, color_heat: bool = True,
+    rotation_deg_per_sec: float = 6.0,
 ) -> ImageSequenceClip:
     """スペクトラムアナライザーを動的生成。アイコンの周りに音声連動の円形バーを描く。
 
     旧実装はRMS（全体の音量ひとつ）で40本すべてのバーを同じ長さにしていたが、
     ここではメルスペクトログラム（n_mels=40、バー40本に対応）で周波数帯域ごとに
     エネルギーを取り、バー1本1本が別々に動くようにする。
-    バーの動きがガタつかないよう、バーごとに速いアタック・遅いリリースの
-    指数平滑をかけている。アイコンが無い場合はシアンの円、音声が読めない・
-    無音の場合はバーを最小長で描くフォールバックで動き続ける。
+    ダイナミズム強化（2026-12-21）：バーの最大長を伸ばしてレンジを拡大し、
+    アタックを速くして音の立ち上がりに鋭く反応させる。さらに全体の音量に
+    合わせてアイコンがわずかに脈打ち、強いバーほどシアン→黄→白に色が変わり、
+    バーリング全体がゆっくり回転する。アイコンが無い場合はシアンの円、音声が
+    読めない・無音の場合はバーを最小長で描くフォールバックで動き続ける。
     """
     icon_size = (icon_diameter, icon_diameter)
 
@@ -403,19 +431,20 @@ def generate_spectrum_overlay(
     # バーごとの平滑化：速いアタック・遅いリリースの指数平滑。
     # 立ち上がりはすぐ追従し、減衰はゆっくりにしてガタつきを抑える。
     smoothed = np.zeros_like(band_energy)
-    attack = 0.6    # 立ち上がりの追従率
-    release = 0.15  # 減衰の追従率
     prev = np.zeros(num_bars)
     for t in range(total_frames):
         cur = band_energy[:, t]
         coef = np.where(cur >= prev, attack, release)
         prev = coef * cur + (1.0 - coef) * prev
         smoothed[:, t] = prev
-    # 0.4乗でブースト（小さい音も見えるように）
-    smoothed = np.power(smoothed, 0.4)
+    # べき乗でカーブを付ける（0.7乗：静かな音も見えつつ、大きい音との差が付く）
+    smoothed = np.power(smoothed, bar_power)
+
+    # ビートパルス用：全バンドの平均エネルギー（0〜1）。アイコンの拡大率に使う。
+    overall = smoothed.mean(axis=0) if total_frames else np.zeros(1)
 
     radius_base = int(icon_diameter * 0.58)
-    max_bar_length = int(box_size * 0.16)
+    max_bar_length = int(box_size * max_bar_ratio)
     center_x = box_size / 2
     center_y = box_size / 2
 
@@ -424,9 +453,12 @@ def generate_spectrum_overlay(
         frame_img = Image.new("RGBA", (box_size, box_size), (0, 0, 0, 0))
         draw = ImageDraw.Draw(frame_img)
 
+        # バーリング全体の緩やかな回転（シーン内で0から始まる）
+        rot = np.deg2rad(rotation_deg_per_sec * (i / fps))
+
         for b in range(num_bars):
             angle = (360 / num_bars) * b
-            rad = np.deg2rad(angle)
+            rad = np.deg2rad(angle) + rot
 
             volume = float(smoothed[b, i])
             bar_len = max(6, int(volume * max_bar_length))
@@ -439,11 +471,19 @@ def generate_spectrum_overlay(
             end_x = center_x + end_r * np.cos(rad)
             end_y = center_y + end_r * np.sin(rad)
 
-            draw.line([(start_x, start_y), (end_x, end_y)], fill=(0, 240, 255, 235), width=4)
+            color = _spectrum_bar_color(volume) if color_heat else (0, 240, 255, 235)
+            draw.line([(start_x, start_y), (end_x, end_y)], fill=color, width=4)
 
-        icon_x = center_x - icon_size[0] / 2
-        icon_y = center_y - icon_size[1] / 2
-        frame_img.paste(icon_img, (int(icon_x), int(icon_y)), icon_img)
+        # アイコンのビートパルス：全体の音量に合わせてわずかに拡大縮小
+        pulse_scale = 1.0 + pulse_amount * float(overall[i])
+        if pulse_scale > 1.0:
+            ps = max(1, int(icon_diameter * pulse_scale))
+            icon_frame = icon_img.resize((ps, ps), Image.Resampling.LANCZOS)
+        else:
+            icon_frame = icon_img
+        icon_x = center_x - icon_frame.size[0] / 2
+        icon_y = center_y - icon_frame.size[1] / 2
+        frame_img.paste(icon_frame, (int(icon_x), int(icon_y)), icon_frame)
 
         frames.append(np.array(frame_img))
 
@@ -796,6 +836,13 @@ async def build_main():
                     audio_path, duration,
                     box_size=CONFIG.get("spectrum_box_size", 340),
                     icon_diameter=CONFIG.get("spectrum_icon_size", 135),
+                    bar_power=CONFIG.get("spectrum_bar_power", 0.7),
+                    max_bar_ratio=CONFIG.get("spectrum_max_bar_ratio", 0.28),
+                    attack=CONFIG.get("spectrum_attack", 0.85),
+                    release=CONFIG.get("spectrum_release", 0.10),
+                    pulse_amount=CONFIG.get("spectrum_pulse_amount", 0.07),
+                    color_heat=CONFIG.get("spectrum_color_heat", True),
+                    rotation_deg_per_sec=CONFIG.get("spectrum_rotation_deg_per_sec", 6.0),
                 )
                 spec_y = VIDEO_HEIGHT - CONFIG.get("spectrum_y_offset", 450)
                 spectrum_clip = spectrum_clip.set_position((40, spec_y))
