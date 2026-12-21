@@ -592,6 +592,19 @@ def load_sfx_clip(path: str, volume: float):
         return None
 
 
+def _silent_stereo_frame(t):
+    """無音クリップ用のフレーム関数（ステレオ）。
+
+    ナレーション（edge-tts の mp3）はステレオ (n, 2) なので、無音も (n, 2) を
+    返さないと CompositeAudioClip の合成でブロードキャストエラーになる
+    （モノラル (n,) に再生マスク (n, 1) を掛けると (n, n) の行列になる）。
+    t が配列なら (len(t), 2) のゼロ配列、スカラーなら (2,) のゼロ配列を返す。
+    """
+    if isinstance(t, np.ndarray):
+        return np.zeros((len(t), 2))
+    return np.zeros(2)
+
+
 def build_loop_ending_clip(first_bg_clip, hook_text: str, comment_prompt: str, duration: float, temp_files: list):
     """ループ結末クリップを作る。冒頭の背景＋フック文＋コメント誘発文を重ね、無音で返す。
 
@@ -638,7 +651,7 @@ def build_loop_ending_clip(first_bg_clip, hook_text: str, comment_prompt: str, d
         layers.append(comment_clip)
 
     end_clip = CompositeVideoClip(layers).set_duration(end_dur)
-    silent_audio = AudioClip(make_frame=lambda t: 0 * t, duration=end_dur, fps=44100)
+    silent_audio = AudioClip(make_frame=_silent_stereo_frame, duration=end_dur, fps=44100)
     return end_clip, silent_audio
 
 
@@ -682,7 +695,7 @@ async def build_main():
             card_dur = CONFIG.get("title_card_duration", 1.2)
             title_card = build_title_card(script.title, card_dur, temp_files)
             scene_clips.append(title_card)
-            audio_clips.append(AudioClip(make_frame=lambda t: 0 * t, duration=card_dur, fps=44100))
+            audio_clips.append(AudioClip(make_frame=_silent_stereo_frame, duration=card_dur, fps=44100))
             print(f"🪧 タイトルカードを追加しました（{card_dur}秒）。")
 
         for i, scene in enumerate(script.scenes):
@@ -833,7 +846,7 @@ async def build_main():
                 getattr(script, "comment_prompt", ""), closing_dur, temp_files,
             )
             scene_clips.append(closing)
-            audio_clips.append(AudioClip(make_frame=lambda t: 0 * t, duration=closing_dur, fps=44100))
+            audio_clips.append(AudioClip(make_frame=_silent_stereo_frame, duration=closing_dur, fps=44100))
             print("🪧 締めカードを追加しました。")
 
         print("🔗 すべてのシーンを結合中...")
