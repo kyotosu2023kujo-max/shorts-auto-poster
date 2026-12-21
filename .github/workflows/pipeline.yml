@@ -1,4 +1,4 @@
-name: Shorts Production Pipeline with Human Review
+name: Shorts Production Pipeline
 
 on:
   schedule:
@@ -47,13 +47,14 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          AMAZON_TRACKING_ID: ${{ secrets.AMAZON_TRACKING_ID }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
-          # スクリプト実行前に最新の変更を安全に取り込む
-          git pull origin main --rebase || true
-          
+          # ※ mainの取り込み（git pull origin main --rebase）は、viral-modeとmainの
+          # 両方で同じファイルが変わっているとコンフリクトして台本生成が壊れるため削除。
+          # チェックアウト時点のブランチの内容でそのまま実行する。
           python generate_and_notify.py
           
           # 生成・更新された成果物をコミットしてプッシュ
@@ -63,7 +64,7 @@ jobs:
 
       # --- 4. 【フェーズ2】動画構築 & ストック & YouTube投稿 ---
       - name: Build Video
-        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -75,7 +76,7 @@ jobs:
       # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
       # ストックはアーティファクトのみにする。
       - name: Stock Video as Artifact
-        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         uses: actions/upload-artifact@v4
         with:
           name: shorts-video-${{ github.run_id }}
@@ -84,14 +85,15 @@ jobs:
 
       # --- 4c. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
       - name: Upload to YouTube
-        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_TRACKING_ID: ${{ secrets.AMAZON_TRACKING_ID }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          python upload_youtube.py
+          python upload_youtube.py        python upload_youtube.py
