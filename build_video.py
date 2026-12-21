@@ -74,9 +74,16 @@ DEFAULT_CONFIG = {
     "spectrum_freq_min": 100.0,         # メル帯域の下端（Hz）
     "spectrum_freq_max": 8000.0,        # メル帯域の上端（Hz）
     # 配色は単色（圧縮雑学の通常動画の円形バーはチャコールの単色）。
-    # こちらは背景が紺のため白系の単色にする。黄色は使わない。
-    "spectrum_bar_color": [235, 240, 245],  # バーの色（白に近い淡いグレー）
+    # 白系は骨みたいに見えるため、明るいシアンの単色にする。黄色は使わない。
+    "spectrum_bar_color": [0, 225, 255],  # バーの色（明るいシアンの単色）
     "spectrum_idle_sway": 2.0,         # 無音区間のアイドリングの揺れ（px。0で無効）
+    # --- スペクトラムの偏在（2026-12-22） ---
+    # 40本全部が上がると変に見えるため、最もエネルギーの強い方向を中心に
+    # 幅 focus_width_deg のなだらかな山型の窓を掛け、長いバーが一部の
+    # 扇形だけに出るようにする。中心は音に合わせてゆっくり移動する。
+    "spectrum_focus_width_deg": 150.0,  # フォーカス窓の幅（度）
+    "spectrum_focus_floor": 0.2,        # 窓の外のバーの重みの下限（0で完全に消える）
+    "spectrum_focus_smooth": 0.08,      # 中心の移動の平滑化（1フレームあたりの追従率）
     "opening_flash_enabled": True,
     "default_subtitle_color": "yellow",
     # --- バズり演出 ---
@@ -367,10 +374,12 @@ def generate_spectrum_overlay(
     audio_path: str, duration: float, box_size: int, icon_diameter: int, fps: int = 30,
     bar_power: float = 0.7, max_bar_ratio: float = 0.28,
     attack: float = 0.85, release: float = 0.10,
-    pulse_amount: float = 0.07, bar_color=(235, 240, 245),
+    pulse_amount: float = 0.07, bar_color=(0, 225, 255),
     rotation_deg_per_sec: float = 0.0,
     freq_min: float = 100.0, freq_max: float = 8000.0,
     idle_sway: float = 2.0,
+    focus_width_deg: float = 150.0, focus_floor: float = 0.2,
+    focus_smooth: float = 0.08,
 ) -> ImageSequenceClip:
     """スペクトラムアナライザーを動的生成。アイコンの周りに音声連動の円形バーを描く。
 
@@ -388,11 +397,13 @@ def generate_spectrum_overlay(
     最小長に小さなアイドリングの揺れを加える。
     圧縮雑学風（2026-12-22）：通常動画「海中に両生類が一匹も存在しない理由」
     0:35付近の円形バーに似せる。色は単色（参考映像は淡いグレー背景に
-    チャコールの単色。こちらは背景が紺のため白系の単色にする）。バーは
-    1本の長い棒ではなく放射方向に区切られた短い四角の断片で、長いほど
-    断片の数が増える（最大3個）。リングの回転はしない（参考映像にもない）。
-    音声エネルギーのある帯域だけバーが伸びるため、長いバーが出る方向が
-    偏って「不完全な弧」に見えるのも自然に再現される。
+    チャコールの単色）。白系は骨みたいに見えるため、明るいシアンの単色に
+    する。バーは1本の連続した棒（断片にはしない）。リングの回転はしない
+    （参考映像にもない）。音声エネルギーのある帯域だけバーが伸びる。
+    偏在（2026-12-22）：40本全部が上がると変に見えるため、最もエネルギー
+    の強い方向を中心に幅120度程度のなだらかな山型の窓を掛け、長いバーが
+    一部の扇形だけに出るようにする。中心は音に合わせてゆっくり移動する。
+    窓の外のバーも重みの下限とアイドリングの揺れで短く動き続ける。
     """
     icon_size = (icon_diameter, icon_diameter)
 
@@ -455,6 +466,29 @@ def generate_spectrum_overlay(
     # ビートパルス用：全バンドの平均エネルギー（0〜1）。アイコンの拡大率に使う。
     overall = smoothed.mean(axis=0) if total_frames else np.zeros(1)
 
+    # 偏在フォーカス：各フレームで最もエネルギーの強い方向を中心とする。
+    # エネルギー二乗重みの円周平均で中心を求め、指数平滑でゆっくり追従させる
+    # （フレームごとに跳ばないようにする）。無音時は中心を維持する。
+    bar_angles = np.deg2rad(np.arange(num_bars) * (360.0 / num_bars))
+    focus_centers = np.zeros(total_frames)
+    _center = 0.0
+    for t in range(total_frames):
+        e = smoothed[:, t]
+        w = np.power(e, 2.0)
+        s = float(w.sum())
+        if s > 1e-9:
+            target = math.atan2(float(np.sum(w * np.sin(bar_angles))),
+                                float(np.sum(w * np.cos(bar_angles))))
+        else:
+            target = _center
+        if t == 0:
+            _center = target
+        else:
+            d = (target - _center + math.pi) % (2 * math.pi) - math.pi
+            _center = _center + focus_smooth * d
+        focus_centers[t] = _center
+    half_focus = np.deg2rad(focus_width_deg / 2.0)
+
     radius_base = int(icon_diameter * 0.58)
     center_x = box_size / 2
     center_y = box_size / 2
@@ -468,12 +502,24 @@ def generate_spectrum_overlay(
 
         # バーリング全体の緩やかな回転（シーン内で0から始まる）
         rot = np.deg2rad(rotation_deg_per_sec * (i / fps))
+        focus_center = float(focus_centers[i])
 
         for b in range(num_bars):
             angle = (360 / num_bars) * b
             rad = np.deg2rad(angle) + rot
 
-            volume = float(smoothed[b, i])
+            # 偏在：フォーカス中心からの角距離でなだらかな山型の窓を掛ける。
+            # 中心付近だけ重みが1に近く、離れるほど下限（focus_floor）に近づく。
+            # これで長いバーが一部の扇形だけに出る。
+            d_ang = (rad - focus_center + math.pi) % (2 * math.pi) - math.pi
+            ad = abs(d_ang)
+            if ad < half_focus:
+                win = 0.5 * (1.0 + math.cos(math.pi * ad / half_focus))
+            else:
+                win = 0.0
+            weight = focus_floor + (1.0 - focus_floor) * win
+
+            volume = float(smoothed[b, i]) * weight
             # アイドリングの揺れ：無音区間でもバーが完全に止まって見えないよう、
             # 最小長にバーごとの位相をずらした小さなサイン波を加える（控えめに）。
             if idle_sway > 0:
@@ -484,27 +530,20 @@ def generate_spectrum_overlay(
 
             start_r = radius_base
 
-            # 圧縮雑学風：バーを1本の長い棒ではなく、放射方向に区切られた
-            # 短い四角の断片にする。長いほど断片の数が増える（最大3個）。
-            # 断片の長さはバー長を断片数で割ったもの（隙間を引いた残り）。
-            frag_gap = 6
-            frag_width = 7
-            n_frag = min(3, max(1, math.ceil(bar_len / 34)))
-            seg_len = (bar_len - (n_frag - 1) * frag_gap) / n_frag
+            # バーは1本の連続した棒（断片にはしない）。
+            bar_width = 7
+            end_r = start_r + bar_len
             dir_x, dir_y = float(np.cos(rad)), float(np.sin(rad))
             perp_x, perp_y = -dir_y, dir_x
-            hw = frag_width / 2
+            hw = bar_width / 2
             color = (int(bar_color[0]), int(bar_color[1]), int(bar_color[2]), 235)
-            for k in range(n_frag):
-                r0 = start_r + k * (seg_len + frag_gap)
-                r1 = r0 + seg_len
-                corners = [
-                    (center_x + r0 * dir_x - hw * perp_x, center_y + r0 * dir_y - hw * perp_y),
-                    (center_x + r1 * dir_x - hw * perp_x, center_y + r1 * dir_y - hw * perp_y),
-                    (center_x + r1 * dir_x + hw * perp_x, center_y + r1 * dir_y + hw * perp_y),
-                    (center_x + r0 * dir_x + hw * perp_x, center_y + r0 * dir_y + hw * perp_y),
-                ]
-                draw.polygon(corners, fill=color)
+            corners = [
+                (center_x + start_r * dir_x - hw * perp_x, center_y + start_r * dir_y - hw * perp_y),
+                (center_x + end_r * dir_x - hw * perp_x, center_y + end_r * dir_y - hw * perp_y),
+                (center_x + end_r * dir_x + hw * perp_x, center_y + end_r * dir_y + hw * perp_y),
+                (center_x + start_r * dir_x + hw * perp_x, center_y + start_r * dir_y + hw * perp_y),
+            ]
+            draw.polygon(corners, fill=color)
 
         # アイコンのビートパルス：全体の音量に合わせてわずかに拡大縮小
         pulse_scale = 1.0 + pulse_amount * float(overall[i])
@@ -873,11 +912,14 @@ async def build_main():
                     attack=CONFIG.get("spectrum_attack", 0.85),
                     release=CONFIG.get("spectrum_release", 0.10),
                     pulse_amount=CONFIG.get("spectrum_pulse_amount", 0.07),
-                    bar_color=tuple(CONFIG.get("spectrum_bar_color", [235, 240, 245])),
+                    bar_color=tuple(CONFIG.get("spectrum_bar_color", [0, 225, 255])),
                     rotation_deg_per_sec=CONFIG.get("spectrum_rotation_deg_per_sec", 0.0),
                     freq_min=CONFIG.get("spectrum_freq_min", 100.0),
                     freq_max=CONFIG.get("spectrum_freq_max", 8000.0),
                     idle_sway=CONFIG.get("spectrum_idle_sway", 2.0),
+                    focus_width_deg=CONFIG.get("spectrum_focus_width_deg", 120.0),
+                    focus_floor=CONFIG.get("spectrum_focus_floor", 0.2),
+                    focus_smooth=CONFIG.get("spectrum_focus_smooth", 0.08),
                 )
                 spec_y = VIDEO_HEIGHT - CONFIG.get("spectrum_y_offset", 450)
                 spectrum_clip = spectrum_clip.set_position((40, spec_y))
