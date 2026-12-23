@@ -94,14 +94,25 @@ jobs:
         run: |
           python build_video.py
 
-      # --- 4a. サムネイル生成（失敗しても動画投稿は止めない） ---
+      # --- 4a. 動画審査（却下でも再描画はしない。人の判断を促す） ---
+      - name: Judge Video
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python judge_video.py output_shorts.mp4 --output judge_result.json || true
+          cat judge_result.json
+
+      # --- 4b. サムネイル生成（失敗しても動画投稿は止めない） ---
       - name: Generate Thumbnail
         if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
         run: |
           python build_thumbnail.py
 
-      # --- 4b. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
+      # --- 4c. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
       # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
       # ストックはアーティファクトのみにする。
       - name: Stock Video as Artifact
@@ -112,9 +123,10 @@ jobs:
           path: |
             output_shorts.mp4
             thumbnail.png
+            judge_result.json
           retention-days: 90
 
-      # --- 4c. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
+      # --- 4d. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
       - name: Upload to YouTube
         if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
