@@ -1,24 +1,9 @@
 {
   "schema_version": 1,
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T15:46:11+09:00",
-  "credits_used": 15,
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T06:27:27+09:00",
+  "credits_used": 0,
   "sources": {
-    "vidiq_trending": {
-      "ok": true,
-      "count": 20,
-      "from": "input"
-    },
-    "vidiq_assyuku": {
-      "ok": true,
-      "count": 50,
-      "from": "input"
-    },
-    "vidiq_own": {
-      "ok": true,
-      "count": 50,
-      "from": "input"
-    },
     "buncho": {
       "ok": true,
       "count": 50,
@@ -26,535 +11,49 @@
     }
   },
   "summary": {
-    "median_vph_trending": 73098,
-    "median_duration_trending_s": 31.5,
-    "median_duration_buncho_s": 31.0,
-    "median_duration_assyuku_s": 59.0,
-    "median_views_buncho": 3890000,
+    "median_vph_trending": null,
+    "median_duration_trending_s": null,
+    "median_duration_buncho_s": 28.5,
+    "median_duration_assyuku_s": null,
+    "median_views_buncho": 3770000,
     "top_velocity": {
       "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-      "channel": "デスケバース",
-      "vph": 129493,
-      "views": 5788324,
-      "url": "https://www.youtube.com/shorts/pnAnzoILm20"
+      "vph": 235128
     }
   },
-  "top_trending": [
-    {
-      "rank": 1,
-      "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-      "channel": "デスケバース",
-      "channel_country": "JP",
-      "video_id": "pnAnzoILm20",
-      "url": "https://www.youtube.com/shorts/pnAnzoILm20",
-      "views": 5788324,
-      "vph": 129493,
-      "duration_s": 23,
-      "published_at": "2026-12-21T08:00:28.000Z",
-      "engagement_rate": 0.013,
-      "title_patterns": [
-        "hidden_answer"
-      ],
-      "hook_type": "衝撃の事実",
-      "genre": "アニメ・ゲーム"
-    },
-    {
-      "rank": 2,
-      "title": "劇団ひとりが欲しがった仲直り券を使った結果ｗｗ",
-      "channel": "ただ見ろ",
-      "channel_country": "JP",
-      "video_id": "5nONk6f4XlY",
-      "url": "https://www.youtube.com/shorts/5nONk6f4XlY",
-      "views": 664547,
-      "vph": 101716,
-      "duration_s": 24,
-      "published_at": "2026-12-22T22:00:11.000Z",
-      "engagement_rate": 0.019,
-      "title_patterns": [
-        "story_arc"
-      ],
-      "hook_type": "感情の爆発",
-      "genre": "その他"
-    },
-    {
-      "rank": 3,
-      "title": "#instalike #core",
-      "channel": "Bell_Fresh ",
-      "channel_country": "IN",
-      "video_id": "qCkO_WR_w1Y",
-      "url": "https://www.youtube.com/shorts/qCkO_WR_w1Y",
-      "views": 2650611,
-      "vph": 164464,
-      "duration_s": 16,
-      "published_at": "2026-12-22T12:29:30.000Z",
-      "engagement_rate": 0.005,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 4,
-      "title": "넘 귀욥다!흥칫뿡!#춤추는곰돌 #춤추는곰돌의랜덤댄스 #댄스 #dance #music #fyp #afstarz #kpop #이거가능 #챌린지 #cute #challenge #춤",
-      "channel": "춤추는곰돌의 랜덤댄스",
-      "channel_country": "KR",
-      "video_id": "04tM_eJqFXM",
-      "url": "https://www.youtube.com/shorts/04tM_eJqFXM",
-      "views": 1555230,
-      "vph": 54347,
-      "duration_s": 12,
-      "published_at": "2026-12-22T00:00:21.000Z",
-      "engagement_rate": 0.004,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 5,
-      "title": "#instrumental",
-      "channel": "Filmy Twists",
-      "channel_country": "IN",
-      "video_id": "hRLihHzxtC4",
-      "url": "https://www.youtube.com/shorts/hRLihHzxtC4",
-      "views": 650141,
-      "vph": 43781,
-      "duration_s": 118,
-      "published_at": "2026-12-22T13:46:14.000Z",
-      "engagement_rate": 0.02,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 6,
-      "title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
-      "channel": "世界のひとコマ",
-      "channel_country": "KR",
-      "video_id": "Ff39fY7a-0k",
-      "url": "https://www.youtube.com/shorts/Ff39fY7a-0k",
-      "views": 1936840,
-      "vph": 99240,
-      "duration_s": 29,
-      "published_at": "2026-12-22T09:00:31.000Z",
-      "engagement_rate": 0.029,
-      "title_patterns": [
-        "hidden_answer"
-      ],
-      "hook_type": "衝撃の事実",
-      "genre": "その他"
-    },
-    {
-      "rank": 7,
-      "title": "離婚！←おもろい爆笑WWW #しゃべくり007 #しゃべくりセブン #しゃべくり #ネプチューン",
-      "channel": "SCARY GMOD ",
-      "channel_country": "JP",
-      "video_id": "lHeZCQeLku8",
-      "url": "https://www.youtube.com/shorts/lHeZCQeLku8",
-      "views": 2725579,
-      "vph": 63981,
-      "duration_s": 59,
-      "published_at": "2026-12-21T10:00:38.000Z",
-      "engagement_rate": 0.009,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "お笑い・コント"
-    },
-    {
-      "rank": 8,
-      "title": "全力の正拳突きを米袋に喰らわせる猫 #猫 #米 #shorts",
-      "channel": "PanoL",
-      "channel_country": "JP",
-      "video_id": "Gb5z_vYa16E",
-      "url": "https://www.youtube.com/shorts/Gb5z_vYa16E",
-      "views": 1342476,
-      "vph": 80710,
-      "duration_s": 17,
-      "published_at": "2026-12-22T12:00:28.000Z",
-      "engagement_rate": 0.029,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "動物"
-    },
-    {
-      "rank": 9,
-      "title": "日本の学生の余計な一言でハイチュウを警戒するスピード",
-      "channel": "スピードジャパン【ishowspeed日本語】",
-      "channel_country": "JP",
-      "video_id": "bHByipId4xE",
-      "url": "https://www.youtube.com/shorts/bHByipId4xE",
-      "views": 832061,
-      "vph": 49774,
-      "duration_s": 46,
-      "published_at": "2026-12-22T11:49:33.000Z",
-      "engagement_rate": 0.026,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "お笑い・コント"
-    },
-    {
-      "rank": 10,
-      "title": "まさかの展開！バスとトラックの衝撃映像 TOP6【ドラレコ】",
-      "channel": "アニメの魔導書",
-      "channel_country": null,
-      "video_id": "5QbjnKphTgk",
-      "url": "https://www.youtube.com/shorts/5QbjnKphTgk",
-      "views": 201438,
-      "vph": 103302,
-      "duration_s": 84,
-      "published_at": "2026-12-23T02:45:32.000Z",
-      "engagement_rate": 0.008,
-      "title_patterns": [
-        "decisive_moment",
-        "ranking"
-      ],
-      "hook_type": "衝撃の事実",
-      "genre": "その他"
-    },
-    {
-      "rank": 11,
-      "title": "【トランペット×サボテン×100円トランペット】ジングルベル演奏 #trumpet #トランペット",
-      "channel": "新山トランペットLabo_ratory",
-      "channel_country": "JP",
-      "video_id": "DMF3ju_aFLc",
-      "url": "https://www.youtube.com/shorts/DMF3ju_aFLc",
-      "views": 1467221,
-      "vph": 75178,
-      "duration_s": 18,
-      "published_at": "2026-12-22T09:00:02.000Z",
-      "engagement_rate": 0.005,
-      "title_patterns": [
-        "number_shock"
-      ],
-      "hook_type": "数字の衝撃",
-      "genre": "音楽"
-    },
-    {
-      "rank": 12,
-      "title": "天才的な戦い方をするドラえもん/#shorts #art #drawing #cat #ドラえもん #イラスト",
-      "channel": "Calf art",
-      "channel_country": "JP",
-      "video_id": "AIWxl_L51NA",
-      "url": "https://www.youtube.com/shorts/AIWxl_L51NA",
-      "views": 1351586,
-      "vph": 70395,
-      "duration_s": 34,
-      "published_at": "2026-12-22T09:23:32.000Z",
-      "engagement_rate": 0.021,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "アニメ・ゲーム"
-    },
-    {
-      "rank": 13,
-      "title": "ルーレットで進化先を決めるイーブイの反応の違い",
-      "channel": "中村劇場",
-      "channel_country": "JP",
-      "video_id": "NyKUDNv5lsA",
-      "url": "https://www.youtube.com/shorts/NyKUDNv5lsA",
-      "views": 120878,
-      "vph": 100732,
-      "duration_s": 61,
-      "published_at": "2026-12-23T02:55:30.000Z",
-      "engagement_rate": 0.04,
-      "title_patterns": [
-        "compare"
-      ],
-      "hook_type": "常識の否定",
-      "genre": "アニメ・ゲーム"
-    },
-    {
-      "rank": 14,
-      "title": "これでも次期アベンジャーズ…Z？",
-      "channel": "キツネシネマ",
-      "channel_country": "JP",
-      "video_id": "_l_3A-igImw",
-      "url": "https://www.youtube.com/shorts/_l_3A-igImw",
-      "views": 1102589,
-      "vph": 70982,
-      "duration_s": 87,
-      "published_at": "2026-12-22T13:04:00.000Z",
-      "engagement_rate": 0.014,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 15,
-      "title": "キャラクリが上手すぎる配信者 #葉 #進撃の巨人3",
-      "channel": "葉ちゅべ",
-      "channel_country": null,
-      "video_id": "Vr5uCacP3v4",
-      "url": "https://www.youtube.com/shorts/Vr5uCacP3v4",
-      "views": 1386055,
-      "vph": 71019,
-      "duration_s": 57,
-      "published_at": "2026-12-22T09:00:17.000Z",
-      "engagement_rate": 0.029,
-      "title_patterns": [
-        "expose"
-      ],
-      "hook_type": "損得の警告",
-      "genre": "その他"
-    },
-    {
-      "rank": 16,
-      "title": "#music",
-      "channel": "Ravi",
-      "channel_country": null,
-      "video_id": "PNMpjUCLeZE",
-      "url": "https://www.youtube.com/shorts/PNMpjUCLeZE",
-      "views": 946904,
-      "vph": 77828,
-      "duration_s": 8,
-      "published_at": "2026-12-22T16:27:34.000Z",
-      "engagement_rate": 0.019,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 17,
-      "title": "アイスティーしかないけどいいかな",
-      "channel": "トンキンジャップTV",
-      "channel_country": null,
-      "video_id": "SqU4d2pPzAo",
-      "url": "https://www.youtube.com/shorts/SqU4d2pPzAo",
-      "views": 383873,
-      "vph": 42417,
-      "duration_s": 8,
-      "published_at": "2026-12-22T07:30:23.000Z",
-      "engagement_rate": 0.026,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 18,
-      "title": "誰も使わない技で勝ち抜いたポケモンプレイヤー",
-      "channel": "ゲーム雑学の勇者",
-      "channel_country": "JP",
-      "video_id": "M-bHaFX3eVI",
-      "url": "https://www.youtube.com/shorts/M-bHaFX3eVI",
-      "views": 1572347,
-      "vph": 69165,
-      "duration_s": 52,
-      "published_at": "2026-12-22T06:00:09.000Z",
-      "engagement_rate": 0.012,
-      "title_patterns": [
-        "number_shock"
-      ],
-      "hook_type": "数字の衝撃",
-      "genre": "アニメ・ゲーム"
-    },
-    {
-      "rank": 19,
-      "title": "Kelinci tanah liat mau masak‼️ ピンキークレイハブ",
-      "channel": "Yola Erlianda",
-      "channel_country": "ID",
-      "video_id": "N_V0K2b0Mo8",
-      "url": "https://www.youtube.com/shorts/N_V0K2b0Mo8",
-      "views": 3624137,
-      "vph": 39884,
-      "duration_s": 22,
-      "published_at": "2026-12-19T09:47:38.000Z",
-      "engagement_rate": 0.005,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    },
-    {
-      "rank": 20,
-      "title": "マツコおもろいよな #月曜から夜ふかし #マツコ・デラックス#マツコ #デラックス",
-      "channel": "BALLE Gmod",
-      "channel_country": "JP",
-      "video_id": "NjcXf6dMj3E",
-      "url": "https://www.youtube.com/shorts/NjcXf6dMj3E",
-      "views": 5625785,
-      "vph": 79106,
-      "duration_s": 60,
-      "published_at": "2026-12-20T05:33:41.000Z",
-      "engagement_rate": 0.008,
-      "title_patterns": [],
-      "hook_type": null,
-      "genre": "その他"
-    }
-  ],
+  "top_trending": [],
   "buncho": {
-    "updated_at": "2026年12月23日 12:25 JST",
-    "pool_size": 376,
-    "median_views": 3890000,
+    "updated_at": "2026年12月24日 06:25 JST",
+    "pool_size": 372,
+    "median_views": 3770000,
     "top_velocity": {
-      "title": "㊗️610万再生🧑🏿‍🦱ハイチュウを食べたスピード",
-      "vph": 218763
+      "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
+      "vph": 235128
     },
     "genre_counts": {
-      "スポーツ": 10,
-      "お笑い・コント": 5,
-      "恋愛・修羅場": 2,
+      "スポーツ": 9,
+      "お笑い・コント": 7,
+      "恋愛・修羅場": 3,
+      "映画紹介・解説": 2,
+      "ホラー・都市伝説": 1,
       "料理・グルメ": 1,
-      "その他": 32
+      "その他": 27
     },
     "hook_type_counts": {
-      "セリフ先出し型": 2,
+      "セリフ先出し型": 4,
       "決定的瞬間の切り取り型": 2,
-      "答えを伏せる型": 1
+      "答えを伏せる型": 1,
+      "対決型": 1,
+      "やってみた・結果予告型": 1,
+      "数字・ランキング先出し型": 1
     },
     "top": [
       {
         "rank": 1,
-        "title": "告げ口かと思いきや 相手選手の気遣い",
-        "channel": "タイムアタック",
-        "views": 7773720,
-        "vph": 46159,
-        "duration_s": 24,
-        "published_at": "2026年12月16日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 2,
-        "title": "嵐の大野が振り付けた京セラドーム演出が凄い",
-        "channel": "海外ごちゃまぜ",
-        "views": 7475436,
-        "vph": 65386,
-        "duration_s": 28,
-        "published_at": "2026年12月18日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 3,
-        "title": "スポーツ",
-        "channel": "奇跡の瞬間",
-        "views": 6916625,
-        "vph": 42586,
-        "duration_s": 16,
-        "published_at": "2026年12月16日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 4,
-        "title": "恋愛・修羅場",
-        "channel": "Itz Rumi Verse",
-        "views": 6744903,
-        "vph": 50615,
-        "duration_s": 50,
-        "published_at": "2026年12月17日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 5,
-        "title": "スポーツ",
-        "channel": "フットボール99",
-        "views": 6332935,
-        "vph": 67172,
-        "duration_s": 15,
-        "published_at": "2026年12月19日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 6,
-        "title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
-        "channel": "スピードジャパン【ishowspeed日本語】",
-        "views": 6216103,
-        "vph": 120223,
-        "duration_s": 50,
-        "published_at": "2026年12月21日",
-        "title_patterns": [
-          "decisive_moment"
-        ],
-        "hook_type": "衝撃の事実"
-      },
-      {
-        "rank": 7,
-        "title": "新着ランクイン",
-        "channel": "スピード海外まとめch【日本語字幕】",
-        "views": 6141705,
-        "vph": 218763,
-        "duration_s": 41,
-        "published_at": "2026年12月22日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 8,
-        "title": "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん",
-        "channel": "クレしんライフ",
-        "views": 6058166,
-        "vph": 153712,
-        "duration_s": 60,
-        "published_at": "2026年12月21日",
-        "title_patterns": [
-          "story_arc"
-        ],
-        "hook_type": "感情の爆発"
-      },
-      {
-        "rank": 9,
-        "title": "墓場にバカしかいない理由",
-        "channel": "1分カット",
-        "views": 5925442,
-        "vph": 31787,
-        "duration_s": 44,
-        "published_at": "2026年12月15日",
-        "title_patterns": [
-          "question_why",
-          "expose"
-        ],
-        "hook_type": "常識の否定"
-      },
-      {
-        "rank": 10,
-        "title": "ウォンヒの勢いを抑えきれない山田涼介",
-        "channel": "アイドル観測所",
-        "views": 5854037,
-        "vph": 52074,
-        "duration_s": 34,
-        "published_at": "2026年12月18日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 11,
-        "title": "警備員を傷つけたロナウド",
-        "channel": "家で見る世界",
-        "views": 5836559,
-        "vph": 40472,
-        "duration_s": 23,
-        "published_at": "2026年12月17日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 12,
-        "title": "料理・グルメ",
-        "channel": "せかいひろい",
-        "views": 5553183,
-        "vph": 39658,
-        "duration_s": 33,
-        "published_at": "2026年12月17日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 13,
-        "title": "大学の体操選手があっさり塗り替えた世界記録",
-        "channel": "暇でしょ",
-        "views": 5448016,
-        "vph": 29204,
-        "duration_s": 36,
-        "published_at": "2026年12月15日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 14,
         "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
         "channel": "デスケバース",
-        "views": 5253506,
-        "vph": 121020,
+        "views": 14439239,
+        "vph": 235128,
         "duration_s": 23,
         "published_at": "2026年12月21日",
         "title_patterns": [
@@ -563,22 +62,147 @@
         "hook_type": "衝撃の事実"
       },
       {
-        "rank": 15,
+        "rank": 2,
+        "title": "告げ口かと思いきや 相手選手の気遣い",
+        "channel": "タイムアタック",
+        "views": 7968660,
+        "vph": 42747,
+        "duration_s": 24,
+        "published_at": "2026年12月16日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 3,
+        "title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
+        "channel": "スピードジャパン【ishowspeed日本語】",
+        "views": 7832053,
+        "vph": 112361,
+        "duration_s": 50,
+        "published_at": "2026年12月21日",
+        "title_patterns": [
+          "decisive_moment"
+        ],
+        "hook_type": "衝撃の事実"
+      },
+      {
+        "rank": 4,
+        "title": "嵐の大野が振り付けた京セラドーム演出が凄い",
+        "channel": "海外ごちゃまぜ",
+        "views": 7660182,
+        "vph": 57888,
+        "duration_s": 28,
+        "published_at": "2026年12月18日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 5,
+        "title": "恋愛・修羅場",
+        "channel": "Itz Rumi Verse",
+        "views": 7508085,
+        "vph": 49637,
+        "duration_s": 50,
+        "published_at": "2026年12月17日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 6,
+        "title": "スポーツ",
+        "channel": "奇跡の瞬間",
+        "views": 7435769,
+        "vph": 41214,
+        "duration_s": 16,
+        "published_at": "2026年12月16日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 7,
+        "title": "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん",
+        "channel": "クレしんライフ",
+        "views": 7412947,
+        "vph": 129117,
+        "duration_s": 60,
+        "published_at": "2026年12月21日",
+        "title_patterns": [
+          "story_arc"
+        ],
+        "hook_type": "感情の爆発"
+      },
+      {
+        "rank": 8,
+        "title": "スポーツ",
+        "channel": "フットボール99",
+        "views": 6953622,
+        "vph": 61931,
+        "duration_s": 15,
+        "published_at": "2026年12月19日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 9,
+        "title": "ウォンヒの勢いを抑えきれない山田涼介",
+        "channel": "アイドル観測所",
+        "views": 6079864,
+        "vph": 46618,
+        "duration_s": 34,
+        "published_at": "2026年12月18日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 10,
+        "title": "警備員を傷つけたロナウド",
+        "channel": "家で見る世界",
+        "views": 6014526,
+        "vph": 37078,
+        "duration_s": 23,
+        "published_at": "2026年12月17日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 11,
+        "title": "料理・グルメ",
+        "channel": "せかいひろい",
+        "views": 5766767,
+        "vph": 36492,
+        "duration_s": 33,
+        "published_at": "2026年12月17日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 12,
+        "title": "お笑い・コント",
+        "channel": "あやしいでっかいじゃがいも",
+        "views": 5359225,
+        "vph": 56156,
+        "duration_s": 43,
+        "published_at": "2026年12月20日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 13,
         "title": "スポーツ",
         "channel": "YASU道",
-        "views": 5148583,
-        "vph": 37198,
+        "views": 5290865,
+        "vph": 33827,
         "duration_s": 18,
         "published_at": "2026年12月17日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 16,
+        "rank": 14,
         "title": "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？",
         "channel": "ニヤけ順",
-        "views": 5021079,
-        "vph": 29814,
+        "views": 5276673,
+        "vph": 28307,
         "duration_s": 35,
         "published_at": "2026年12月16日",
         "title_patterns": [
@@ -588,46 +212,70 @@
         "hook_type": "共感の問いかけ"
       },
       {
-        "rank": 17,
-        "title": "お笑い・コント",
-        "channel": "あやしいでっかいじゃがいも",
-        "views": 4495457,
-        "vph": 58055,
-        "duration_s": 43,
-        "published_at": "2026年12月20日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 18,
-        "title": "スポーツ",
-        "channel": "ファヤファヤ",
-        "views": 4323732,
-        "vph": 31014,
-        "duration_s": 19,
-        "published_at": "2026年12月17日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 19,
+        "rank": 15,
         "title": "これぞ流れるような接客www",
         "channel": "スポログ",
-        "views": 4292637,
-        "vph": 37850,
+        "views": 4647537,
+        "vph": 35366,
         "duration_s": 18,
         "published_at": "2026年12月18日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 20,
-        "title": "アシアナ最後のフライトで日本の管制官が伝えた言葉",
-        "channel": "感動から涙へ",
-        "views": 4119472,
-        "vph": 34937,
-        "duration_s": 29,
+        "rank": 16,
+        "title": "スポーツ",
+        "channel": "ファヤファヤ",
+        "views": 4602446,
+        "vph": 29238,
+        "duration_s": 19,
+        "published_at": "2026年12月17日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 17,
+        "title": "ゾ。ゾンビ観覧車について #shorts",
+        "channel": "みつにいch",
+        "views": 4394640,
+        "vph": 32940,
+        "duration_s": 30,
         "published_at": "2026年12月18日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 18,
+        "title": "お笑い・コント",
+        "channel": "ABEMA バラエティ【公式】",
+        "views": 4220529,
+        "vph": 36890,
+        "duration_s": 50,
+        "published_at": "2026年12月19日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 19,
+        "title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
+        "channel": "世界のひとコマ",
+        "views": 4195976,
+        "vph": 115244,
+        "duration_s": 29,
+        "published_at": "2026年12月22日",
+        "title_patterns": [
+          "hidden_answer"
+        ],
+        "hook_type": "衝撃の事実"
+      },
+      {
+        "rank": 20,
+        "title": "恋愛・修羅場",
+        "channel": "Hitthejackpot",
+        "views": 4181192,
+        "vph": 36787,
+        "duration_s": 20,
+        "published_at": "2026年12月19日",
         "title_patterns": [],
         "hook_type": null
       }
@@ -635,398 +283,129 @@
   },
   "assyuku": {
     "channel_id": "UC7_B1Zw6Cq5YjJRbykSXclw",
-    "median_duration_s": 59.0,
-    "title_patterns": {
-      "expose": 3,
-      "number_shock": 2,
-      "ranking": 1,
-      "question_why": 1,
-      "hidden_answer": 1
-    },
-    "top": [
-      {
-        "title": "ダイナマイトツリーの異名を持つ木がすぎる #shorts",
-        "video_id": "Xv7JTnEYvEM",
-        "url": "https://www.youtube.com/shorts/Xv7JTnEYvEM",
-        "views": 4985225,
-        "duration_s": 59,
-        "published_at": "2022-09-17T11:00:16Z",
-        "title_patterns": [
-          "expose"
-        ]
-      },
-      {
-        "title": "バチクソにアホなダチョウの話　#shorts",
-        "video_id": "9Igy3DvjG0Q",
-        "url": "https://www.youtube.com/shorts/9Igy3DvjG0Q",
-        "views": 4932732,
-        "duration_s": 52,
-        "published_at": "2022-09-03T11:00:04Z",
-        "title_patterns": [
-          "expose"
-        ]
-      },
-      {
-        "title": "【雑談】イケアの男子トイレ事件 #shorts",
-        "video_id": "6w5M26zkH_8",
-        "url": "https://www.youtube.com/shorts/6w5M26zkH_8",
-        "views": 4313118,
-        "duration_s": 59,
-        "published_at": "2023-02-22T23:49:04Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】いろいろ魂売ってる猛禽類のはなし #shorts",
-        "video_id": "mcDXatf-DwU",
-        "url": "https://www.youtube.com/shorts/mcDXatf-DwU",
-        "views": 3795757,
-        "duration_s": 56,
-        "published_at": "2022-12-17T01:48:42Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】アニメ星のカービィでヤバかったこと3選 #shorts",
-        "video_id": "tmryTGNc9nc",
-        "url": "https://www.youtube.com/shorts/tmryTGNc9nc",
-        "views": 3671168,
-        "duration_s": 58,
-        "published_at": "2022-11-12T10:14:15Z",
-        "title_patterns": [
-          "number_shock",
-          "expose",
-          "ranking"
-        ]
-      },
-      {
-        "title": "【雑学】牛さん、虫対策でストライプ #shorts",
-        "video_id": "eTvLuG99Eb8",
-        "url": "https://www.youtube.com/shorts/eTvLuG99Eb8",
-        "views": 3631676,
-        "duration_s": 60,
-        "published_at": "2023-05-21T05:19:44Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】江戸時代にある理由から避けられてた野菜 #shorts",
-        "video_id": "R0kwW3SsUlA",
-        "url": "https://www.youtube.com/shorts/R0kwW3SsUlA",
-        "views": 3430958,
-        "duration_s": 56,
-        "published_at": "2022-12-03T00:23:57Z",
-        "title_patterns": [
-          "question_why"
-        ]
-      },
-      {
-        "title": "【雑学】逃げろ蜂さん、壁は壊された #shorts",
-        "video_id": "pnGGaGtwH2Y",
-        "url": "https://www.youtube.com/shorts/pnGGaGtwH2Y",
-        "views": 3408640,
-        "duration_s": 58,
-        "published_at": "2023-09-03T02:00:30Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】糖分に全てを捧げた、鳥　#shorts",
-        "video_id": "A-ZKFzrCiKA",
-        "url": "https://www.youtube.com/shorts/A-ZKFzrCiKA",
-        "views": 3349073,
-        "duration_s": 60,
-        "published_at": "2023-06-24T01:00:49Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑談】ひねり出せ、ゲームで遊びたい社会人",
-        "video_id": "0SO9bA4I-Rw",
-        "url": "https://www.youtube.com/shorts/0SO9bA4I-Rw",
-        "views": 3159693,
-        "duration_s": 60,
-        "published_at": "2026-08-08T09:00:29Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】カブトムシ、しゃーなく夜行性していた #shorts",
-        "video_id": "sJbVzGy7bVA",
-        "url": "https://www.youtube.com/shorts/sJbVzGy7bVA",
-        "views": 3123313,
-        "duration_s": 57,
-        "published_at": "2023-01-27T23:29:09Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】哀れカニさん、強制トランス #shorts",
-        "video_id": "s3CzLFHfWZ0",
-        "url": "https://www.youtube.com/shorts/s3CzLFHfWZ0",
-        "views": 3115552,
-        "duration_s": 60,
-        "published_at": "2023-05-18T10:57:32Z",
-        "title_patterns": []
-      },
-      {
-        "title": "【雑学】生きる為に生茹でになる魚 #shorts",
-        "video_id": "aY2mWJQNtR0",
-        "url": "https://www.youtube.com/shorts/aY2mWJQNtR0",
-        "views": 2933113,
-        "duration_s": 57,
-        "published_at": "2023-04-19T13:12:57Z",
-        "title_patterns": []
-      },
-      {
-        "title": "99％の人が知らねぇハムスターの知られざる能力 #shorts",
-        "video_id": "NW_u9oc0k1I",
-        "url": "https://www.youtube.com/shorts/NW_u9oc0k1I",
-        "views": 2868706,
-        "duration_s": 54,
-        "published_at": "2022-10-03T12:13:32Z",
-        "title_patterns": [
-          "number_shock",
-          "hidden_answer"
-        ]
-      },
-      {
-        "title": "【雑学】砂漠のアリさん、超次元 #shorts",
-        "video_id": "8qCxE_ZXr1g",
-        "url": "https://www.youtube.com/shorts/8qCxE_ZXr1g",
-        "views": 2722003,
-        "duration_s": 60,
-        "published_at": "2023-09-16T07:06:48Z",
-        "title_patterns": []
-      }
-    ]
+    "median_duration_s": null,
+    "title_patterns": {},
+    "top": []
   },
   "own_channel": {
     "channel_id": "UCeAvg2RoNO46JHJpE6D-RNA",
-    "median_views_recent": 708,
-    "median_vph_recent": 2.7,
-    "best_recent": {
-      "title": "自動生成雑学ショート #Shorts #雑学",
-      "video_id": "s4EHTyXIE24",
-      "views": 1260,
-      "published_at": "2026-12-20T12:41:05Z",
-      "duration_s": 23,
-      "vph": 19
-    },
-    "gap_notes": [
-      "流行Shortsの中央VPHは約73,098回/時で、自チャンネル直近10本の中央VPH 約3回/時 とは桁が違う。冒頭3秒のフックと具体的なタイトルが差の主因とみられる。",
-      "自チャンネルで最も速い直近動画は「自動生成雑学ショート #Shorts #雑学」で約19回/時。流行の中央値に届くには、まずこの2〜3倍の初速を目指すのが現実的な目標。",
-      "圧縮雑学の人気動画の長さ中央値は 59.0秒 (52〜60秒中心)。自チャンネルの直近は短めの動画が多く、55秒前後・事実3〜4個の圧縮構成が差別化になる。",
-      "自チャンネルの直近動画は汎用タイトル「自動生成雑学ショート」のままのものが多い。固有タイトル化の修正は viral-mode に入っているため、次回以降の投稿から反映される。"
-    ],
-    "baseline_n": 10
+    "median_views_recent": null,
+    "median_vph_recent": null,
+    "best_recent": null,
+    "gap_notes": [],
+    "baseline_n": 0
   },
   "patterns": {
     "hook_types": [
       {
         "hook_type": "衝撃の事実",
-        "count": 5,
-        "share": 0.385
+        "count": 3,
+        "share": 0.6
       },
       {
         "hook_type": "感情の爆発",
-        "count": 2,
-        "share": 0.154
-      },
-      {
-        "hook_type": "数字の衝撃",
-        "count": 2,
-        "share": 0.154
-      },
-      {
-        "hook_type": "常識の否定",
-        "count": 2,
-        "share": 0.154
-      },
-      {
-        "hook_type": "損得の警告",
         "count": 1,
-        "share": 0.077
+        "share": 0.2
       },
       {
         "hook_type": "共感の問いかけ",
         "count": 1,
-        "share": 0.077
+        "share": 0.2
       }
     ],
     "title_patterns": [
       {
-        "pattern": "expose",
-        "name_ja": "暴露・常識否定型",
-        "count": 5,
-        "share": 0.208,
-        "example_titles": [
-          "キャラクリが上手すぎる配信者 #葉 #進撃の巨人3",
-          "墓場にバカしかいない理由",
-          "ダイナマイトツリーの異名を持つ木がすぎる #shorts"
-        ]
-      },
-      {
         "pattern": "hidden_answer",
         "name_ja": "答え伏せ型",
-        "count": 4,
-        "share": 0.167,
+        "count": 2,
+        "share": 0.333,
         "example_titles": [
           "猫の上に着地したモモンガの運命は…!?🐱😱",
-          "富士山頂で中国国旗を振る人…米兵が取り出したのは",
-          "猫の上に着地したモモンガの運命は…!?🐱😱"
-        ]
-      },
-      {
-        "pattern": "number_shock",
-        "name_ja": "数字の衝撃型",
-        "count": 4,
-        "share": 0.167,
-        "example_titles": [
-          "【トランペット×サボテン×100円トランペット】ジングルベル演奏 #trumpet #トランペット",
-          "誰も使わない技で勝ち抜いたポケモンプレイヤー",
-          "【雑学】アニメ星のカービィでヤバかったこと3選 #shorts"
-        ]
-      },
-      {
-        "pattern": "question_why",
-        "name_ja": "問いかけ・理由型",
-        "count": 3,
-        "share": 0.125,
-        "example_titles": [
-          "墓場にバカしかいない理由",
-          "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？",
-          "【雑学】江戸時代にある理由から避けられてた野菜 #shorts"
-        ]
-      },
-      {
-        "pattern": "story_arc",
-        "name_ja": "ストーリー展開型",
-        "count": 2,
-        "share": 0.083,
-        "example_titles": [
-          "劇団ひとりが欲しがった仲直り券を使った結果ｗｗ",
-          "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん"
+          "富士山頂で中国国旗を振る人…米兵が取り出したのは"
         ]
       },
       {
         "pattern": "decisive_moment",
         "name_ja": "決定的瞬間型",
-        "count": 2,
-        "share": 0.083,
+        "count": 1,
+        "share": 0.167,
         "example_titles": [
-          "まさかの展開！バスとトラックの衝撃映像 TOP6【ドラレコ】",
           "日本で車に自転車をぶつけた少年を庇うスピードの神対応"
         ]
       },
       {
-        "pattern": "ranking",
-        "name_ja": "ランキング型",
-        "count": 2,
-        "share": 0.083,
-        "example_titles": [
-          "まさかの展開！バスとトラックの衝撃映像 TOP6【ドラレコ】",
-          "【雑学】アニメ星のカービィでヤバかったこと3選 #shorts"
-        ]
-      },
-      {
-        "pattern": "compare",
-        "name_ja": "比較・対決型",
+        "pattern": "story_arc",
+        "name_ja": "ストーリー展開型",
         "count": 1,
-        "share": 0.042,
+        "share": 0.167,
         "example_titles": [
-          "ルーレットで進化先を決めるイーブイの反応の違い"
+          "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん"
         ]
       },
       {
         "pattern": "dialogue_first",
         "name_ja": "セリフ先出し型",
         "count": 1,
-        "share": 0.042,
+        "share": 0.167,
+        "example_titles": [
+          "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？"
+        ]
+      },
+      {
+        "pattern": "question_why",
+        "name_ja": "問いかけ・理由型",
+        "count": 1,
+        "share": 0.167,
         "example_titles": [
           "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？"
         ]
       }
     ],
     "length": {
-      "median_s_trending": 31.5,
-      "median_s_buncho": 31.0,
-      "median_s_assyuku": 59.0,
+      "median_s_trending": null,
+      "median_s_buncho": 28.5,
+      "median_s_assyuku": null,
       "note": "流行全体は20〜40秒中心だが、圧縮雑学型は52〜60秒。当チャンネルは55秒前後の圧縮構成を維持する。"
     },
     "genres": [
       {
         "genre": "その他",
-        "count": 32,
+        "count": 27,
         "source": "buncho"
       },
       {
         "genre": "スポーツ",
-        "count": 10,
+        "count": 9,
         "source": "buncho"
       },
       {
         "genre": "お笑い・コント",
-        "count": 5,
+        "count": 7,
         "source": "buncho"
       },
       {
         "genre": "恋愛・修羅場",
+        "count": 3,
+        "source": "buncho"
+      },
+      {
+        "genre": "映画紹介・解説",
         "count": 2,
+        "source": "buncho"
+      },
+      {
+        "genre": "ホラー・都市伝説",
+        "count": 1,
         "source": "buncho"
       },
       {
         "genre": "料理・グルメ",
         "count": 1,
         "source": "buncho"
-      },
-      {
-        "genre": "その他",
-        "count": 12,
-        "source": "vidiq_trending"
-      },
-      {
-        "genre": "アニメ・ゲーム",
-        "count": 4,
-        "source": "vidiq_trending"
-      },
-      {
-        "genre": "お笑い・コント",
-        "count": 2,
-        "source": "vidiq_trending"
-      },
-      {
-        "genre": "動物",
-        "count": 1,
-        "source": "vidiq_trending"
-      },
-      {
-        "genre": "音楽",
-        "count": 1,
-        "source": "vidiq_trending"
       }
     ]
   },
   "suggested_themes": [
-    {
-      "theme": "「手数料無料」の裏で取られているお金の話",
-      "field": "経済",
-      "hook_type": "損得の警告",
-      "title_pattern": "expose",
-      "title_example": "「手数料無料」の裏で取られているお金の話 #Shorts",
-      "why": "「暴露・常識否定型」が今週最多の型。損得の裏側を暴く経済ネタと相性が良い。",
-      "evidence": {
-        "source": "vidiq_trending",
-        "video_title": "キャラクリが上手すぎる配信者 #葉 #進撃の巨人3",
-        "vph": 71019
-      }
-    },
-    {
-      "theme": "「残り1個」の表示に騙される心理",
-      "field": "大衆心理",
-      "hook_type": "損得の警告",
-      "title_pattern": "expose",
-      "title_example": "「残り1個」に騙される心理 #Shorts",
-      "why": "暴露型の流行に合わせ、日常の買い物の罠を暴く心理ネタ。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "墓場にバカしかいない理由",
-        "vph": 31787
-      }
-    },
     {
       "theme": "「お得」の正体は値上げだった話",
       "field": "経済",
@@ -1035,9 +414,9 @@
       "title_example": "「お得」の正体は値上げだった話 #Shorts",
       "why": "「正体・秘密」型の答え伏せが流行。値段の裏側を暴く経済ネタに転用する。",
       "evidence": {
-        "source": "vidiq_trending",
+        "source": "buncho",
         "video_title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-        "vph": 129493
+        "vph": 235128
       }
     },
     {
@@ -1048,67 +427,94 @@
       "title_example": "好きな人に告白される確率を上げる方法 #Shorts",
       "why": "恋愛・修羅場系がランクインする日は、恋愛×心理の橋渡しネタが作りやすい。",
       "evidence": {
-        "source": "vidiq_trending",
+        "source": "buncho",
         "video_title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
-        "vph": 99240
+        "vph": 115244
       }
     },
     {
-      "theme": "給料が2倍になっても満足度が上がらない理由",
+      "theme": "行列の先頭の人が止まった瞬間に後ろ全員が止まる理由",
+      "field": "大衆心理",
+      "hook_type": "衝撃の事実",
+      "title_pattern": "decisive_moment",
+      "title_example": "行列の先頭が止まった瞬間、全員が止まる理由 #Shorts",
+      "why": "「決定的瞬間の切り取り型」が上位に多い。瞬間を予告する題名を同調心理のネタに使う。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
+        "vph": 112361
+      }
+    },
+    {
+      "theme": "株価が暴落する「その瞬間」に市場で起きていること",
       "field": "経済",
-      "hook_type": "数字の衝撃",
-      "title_pattern": "number_shock",
-      "title_example": "給料が2倍になっても幸せにならない理由 #Shorts",
-      "why": "「数字ギャップを冒頭に置く型」が流行の上位で強い。金額の前後比較は数字型と相性が良い。",
+      "hook_type": "衝撃の事実",
+      "title_pattern": "decisive_moment",
+      "title_example": "株価が暴落する瞬間に起きていること #Shorts",
+      "why": "決定的瞬間型の流行に合わせ、経済の「瞬間」を切り取る。",
       "evidence": {
-        "source": "vidiq_trending",
-        "video_title": "【トランペット×サボテン×100円トランペット】ジングルベル演奏 #trumpet #トランペット",
-        "vph": 75178
+        "source": "buncho",
+        "video_title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
+        "vph": 112361
       }
     },
     {
-      "theme": "1%の差が100倍の差になる話（複利と指数の罠）",
+      "theme": "「みんなが間違えた」と聞いた瞬間に答えを変えてしまう心理",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "story_arc",
+      "title_example": "「みんなが間違えた」と聞いたら答えを変えてしまう理由 #Shorts",
+      "why": "「〜した結果」型のストーリー展開が流行。同調実験の物語仕立てと相性が良い。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん",
+        "vph": 129117
+      }
+    },
+    {
+      "theme": "「みんなやってるよ」の一言で財布が開く仕組み",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「みんなやってるよ」と言われたら財布が開く理由 #Shorts",
+      "why": "「セリフ先出し型」が冒頭の型で最多。強いセリフを題名と1カット目に置く型を心理ネタに転用する。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？",
+        "vph": 28307
+      }
+    },
+    {
+      "theme": "「あと1人だけ」と言われると断れなくなる心理",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「あと1人だけ」と言われると断れない理由 #Shorts",
+      "why": "セリフ先出し型の流行に合わせ、日常のセリフをフックにした心理ネタ。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？",
+        "vph": 28307
+      }
+    },
+    {
+      "theme": "宝くじを買う人ほど損をするのに買い続ける理由",
       "field": "数学",
-      "hook_type": "数字の衝撃",
-      "title_pattern": "number_shock",
-      "title_example": "1%の差が100倍になる話 #Shorts",
-      "why": "小さな数字と大きな結果のギャップは「数字の衝撃型」の定番。数学の指数ネタと相性が良い。",
+      "hook_type": "常識の否定",
+      "title_pattern": "question_why",
+      "title_example": "宝くじを買う人ほど損するのに買い続ける理由 #Shorts",
+      "why": "「答えを伏せる型（理由）」が流行。答えを最後まで伏せる構成と期待値ネタの相性が良い。",
       "evidence": {
-        "source": "vidiq_trending",
-        "video_title": "誰も使わない技で勝ち抜いたポケモンプレイヤー",
-        "vph": 69165
-      }
-    },
-    {
-      "theme": "平均年収の「平均」に騙されている話",
-      "field": "統計",
-      "hook_type": "数字の衝撃",
-      "title_pattern": "number_shock",
-      "title_example": "平均年収に騙されている話 #Shorts",
-      "why": "スポーツの数字比較ネタが上位に多い日は、数字の裏側を暴く統計ネタが刺さりやすい。",
-      "evidence": {
-        "source": "vidiq_trending",
-        "video_title": "【トランペット×サボテン×100円トランペット】ジングルベル演奏 #trumpet #トランペット",
-        "vph": 75178
-      }
-    },
-    {
-      "theme": "プロ野球の「打率3割」のすごさを確率で見た話",
-      "field": "統計",
-      "hook_type": "数字の衝撃",
-      "title_pattern": "number_shock",
-      "title_example": "打率3割がどれだけすごいか確率で見た話 #Shorts",
-      "why": "スポーツ系が週間ランキング最多の日は、スポーツ×数字の橋渡しネタが作りやすい。",
-      "evidence": {
-        "source": "vidiq_trending",
-        "video_title": "誰も使わない技で勝ち抜いたポケモンプレイヤー",
-        "vph": 69165
+        "source": "buncho",
+        "video_title": "マック店員さんに「スマイルください」って言ったらこうなるってどういうこと？",
+        "vph": 28307
       }
     }
   ],
   "notes": [
-    "vidIQトレンド 20本のうち 5本は日本国外チャンネルの動画 (言語判定の混入)。最速の選定からは除いた。",
-    "タイトルから型を分類できなかった動画が 27本ある(切り抜き・タグだけのタイトル等)。フック型の集計からは除いた。",
-    "初回のvidIQ取得は3回分で15クレジット使用 (残90→75)。この trends.json は --input による再分析で作ったため、この実行での追加消費は0。"
+    "vidIQトレンドが取得できなかった (CLI不在・失敗・--no-vidiq)。",
+    "圧縮雑学の人気動画が取得できなかった。",
+    "自チャンネルの最新動画が取得できなかった。",
+    "タイトルから型を分類できなかった動画が 15本ある(切り抜き・タグだけのタイトル等)。フック型の集計からは除いた。"
   ]
 }
