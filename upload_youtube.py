@@ -11,6 +11,7 @@ AMAZON_TRACKING_ID = os.environ.get("AMAZON_TRACKING_ID", "yourtrackingid-22")
 PENDING_SCENARIO_FILE = "pending_scenario.json"
 REFERENCE_BOOK_FILE = "reference_book.txt"
 TITLE_FILE = "title.txt"
+THUMBNAIL_FILE = "thumbnail.png"
 DEFAULT_TITLE = "自動生成雑学ショート"
 BASE_DESCRIPTION = "AIが自動生成した雑学ショート動画です。\n#Shorts #雑学 #豆知識"
 AFFILIATE_DISCLOSURE = "※この説明欄のAmazonリンクはアフィリエイトリンクを含みます。"
@@ -94,6 +95,30 @@ def post_reference_comment(youtube, video_id: str, text: str):
         }
     }
     return youtube.commentThreads().insert(part="snippet", body=body).execute()
+
+
+def set_thumbnail(youtube, video_id: str, thumbnail_path: str = THUMBNAIL_FILE) -> bool:
+    """サムネイルを設定する。成功したら True、失敗時は False を返す。
+
+    thumbnails.set には認証済みの youtube クライアントが必要。
+    失敗時は例外を投げず False を返す（呼び出し側で握りつぶし、
+    アップロード成功は維持する。コメント投稿と同じ方針）。
+    なお Shorts のカスタムサムネイルはチャンネルページや検索では表示されるが、
+    Shortsフィード内では基本的に使われない。
+    """
+    if not os.path.exists(thumbnail_path):
+        print(f"⚠️ サムネイルが見つからないため設定しません: {thumbnail_path}")
+        return False
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(thumbnail_path, mimetype="image/png"),
+        ).execute()
+        print(f"🖼️ サムネイルを設定しました: {thumbnail_path}")
+        return True
+    except Exception as e:
+        print(f"⚠️ サムネイルの設定に失敗しました ({e})。動画自体は公開済みです。")
+        return False
 
 
 def normalize_title(raw: str) -> str:
@@ -198,6 +223,12 @@ def upload_to_youtube(video_path: str):
             print(f"⚠️ 参考文献コメントの投稿に失敗しました ({e})。説明文にはリンクが入っています。")
             print("   コメントへの投稿は YouTube Studio から手動で行ってください。")
             print("   （OAuth認可に youtube.force-ssl スコープが無い場合は 403 になります。）")
+
+    # サムネイルを設定する（副経路。失敗してもアップロード成功は維持する）
+    try:
+        set_thumbnail(youtube, response["id"])
+    except Exception as e:
+        print(f"⚠️ サムネイルの設定で予期しないエラーが起きました ({e})。動画自体は公開済みです。")
 
     return response["id"]
 
