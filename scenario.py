@@ -4,6 +4,7 @@ import random
 import urllib.parse
 from collections import defaultdict
 from typing import Any, Dict, List, Literal, Optional
+from datetime import date, datetime
 from google import genai
 from pydantic import BaseModel, Field
 
@@ -13,6 +14,11 @@ SYSTEM_PROMPT_FILE = "system_prompt.txt"
 BOOK_OUTPUT_FILE = "reference_book.txt"
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 AMAZON_TRACKING_ID = os.environ.get("AMAZON_TRACKING_ID", "yourtrackingid-22")
+
+# --- トレンド連携 (analyze_trends.py が作る trends.json) ---
+TRENDS_FILE = os.environ.get("TRENDS_FILE", "trends.json")
+TRENDS_MAX_AGE_DAYS = 7       # これより古い trends.json は無視する
+TRENDS_USE_PROBABILITY = 0.5  # 提案テーマを使う確率 (残りは従来のランダム選択)
 
 # --- 探索設定 ---
 EXPLORE_RATIO = 0.7          # 探索の比率（活用は残り）
@@ -245,7 +251,58 @@ def pick_hook_and_emotion(history: List[dict]):
     return hook_type, emotion
 
 
-def pick_theme_and_angle(history: List[dict], emotion: str = ""):
+# ------------------------------------------------------------
+# トレンド連携 (analyze_trends.py の trends.json を読む)
+# ------------------------------------------------------------
+def load_trend_suggestions(history: List[dict]) -> List[dict]:
+    """trends.json からテーマ提案を読む。無ければ・古ければ・壊れていれば []
+    を返し、呼び出し側は従来のランダム選択にフォールバックする。
+    直近15本と重なるテーマ・存在しない分野・直近2本と同分野の提案は除く。"""
+    if not os.path.exists(TRENDS_FILE):
+        return []
+    try:
+        with open(TRENDS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if data.get("schema_version") != 1:
+            print(f"⚠️ {TRENDS_FILE} の schema_version が想定外のため無視します")
+            return []
+        day = date.fromisoformat(data.get("date", ""))
+        if (date.today() - day).days > TRENDS_MAX_AGE_DAYS:
+            print(f"⚠️ {TRENDS_FILE} は {data.get('date')} のもので古いため無視します")
+            return []
+    except Exception as e:
+        print(f"⚠️ {TRENDS_FILE} が読めないため無視します: {e}")
+        return []
+    recent_themes = {r.get("theme") for r in history[-15:]}
+    recent_fields = [r.get("field") for r in history[-2:] if r.get("field")]
+    out = []
+    for s in data.get("suggested_themes", []):
+        if not isinstance(s, dict) or not s.get("theme") or not s.get("field"):
+            continue
+        if s["theme"] in recent_themes:
+            continue
+        if s["field"] not in FIELD_THEMES:
+            continue
+        if len(recent_fields) == 2 and len(set(recent_fields)) == 1 \
+                and s["field"] == recent_fields[0]:
+            continue
+        out.append(s)
+    return out
+
+
+def pick_theme_and_angle(history: List[dict], emotion: str = "",
+                         suggestions: Optional[List[dict]] = None):
+    # トレンド提案があれば確率で採用する (テーマ・分野は提案のものを使う)。
+    # 戻り値の5番目は採用した提案 (無ければ None)。
+    if suggestions and random.random() < TRENDS_USE_PROBABILITY:
+        chosen = random.choice(suggestions)
+        theme, field = chosen["theme"], chosen["field"]
+        recent_tones = [r.get("tone") for r in history[-3:]]
+        tones = [t for t in ANGLES_BY_EMOTION
+                 if not (len(recent_tones) == 3 and all(x == t for x in recent_tones))]
+        tone = emotion if emotion in tones else random.choice(tones)
+        angle = random.choice(ANGLES_BY_EMOTION[tone])
+        return theme, field, tone, angle, chosen
     recent_themes = {r.get("theme") for r in history[-15:]}
     recent_tones = [r.get("tone") for r in history[-3:]]
     recent_fields = [r.get("field") for r in history[-2:] if r.get("field")]
@@ -265,7 +322,7 @@ def pick_theme_and_angle(history: List[dict], emotion: str = ""):
     tones = [t for t in ANGLES_BY_EMOTION if not (len(recent_tones) == 3 and all(x == t for x in recent_tones))]
     tone = emotion if emotion in tones else random.choice(tones)
     angle = random.choice(ANGLES_BY_EMOTION[tone])
-    return theme, field, tone, angle
+    return theme, field, tone, angle, None
 
 
 # ------------------------------------------------------------
@@ -397,10 +454,22 @@ def get_base_system_prompt() -> str:
 
 
 def build_prompt(theme: str, tone: str, angle: str, style: Dict[str, str],
-                 recent: List[dict], hook_type: str = "", emotion: str = "") -> str:
+                 recent: List[dict], hook_type: str = "", emotion: str = "",
+                 trend_hint: Optional[dict] = None) -> str:
     forbidden_titles = "\n".join(f"- {r['title']}" for r in recent[-15:] if r.get("title")) or "なし"
     forbidden_openings = "\n".join(f"- {r['opening_line']}" for r in recent[-10:] if r.get("opening_line")) or "なし"
     length = style["長さ"]
+    # トレンド提案がある場合のみ、型のヒントを1ブロック追加する。
+    # 流行の「型」だけを参考にし、事実の真偽はモデル側で検証する前提。
+    trend_section = ""
+    if trend_hint:
+        ev_title = (trend_hint.get("evidence") or {}).get("video_title", "")
+        trend_section = f"""
+【トレンドのヒント (今日の流行から。型だけ参考にし、事実は自分で検証すること)】
+■ 流行の型: {trend_hint.get('title_pattern', '')}
+■ タイトル案: {trend_hint.get('title_example', '')}
+■ 根拠となった流行動画: 「{ev_title}」
+"""
 
     return f"""
 {get_base_system_prompt()}
@@ -418,7 +487,7 @@ def build_prompt(theme: str, tone: str, angle: str, style: Dict[str, str],
 ■ 視点: {style['視点']}
 ■ 結末: {style['結末']}
 ■ 長さ: {length}（ナレーション合計 {LENGTH_TO_CHARS[length]}、{LENGTH_TO_SCENES[length]}構成）
-
+{trend_section}
 【重複禁止（直近のタイトル）】
 {forbidden_titles}
 
@@ -468,7 +537,8 @@ def generate_script() -> DetailedScript:
     history = load_history()
 
     hook_type, emotion = pick_hook_and_emotion(history)
-    theme, field, tone, angle = pick_theme_and_angle(history, emotion)
+    suggestions = load_trend_suggestions(history)
+    theme, field, tone, angle, trend = pick_theme_and_angle(history, emotion, suggestions)
     style = pick_style(history)
 
     adopted = analyze_feedback(history)
@@ -476,6 +546,13 @@ def generate_script() -> DetailedScript:
     if mode == "exploit":
         style = apply_exploit(style, adopted)
         hook_type, emotion = apply_exploit_viral(hook_type, emotion, adopted)
+
+    # トレンド提案を採用した場合はテーマとフックを対で使う (exploit より後で上書き)
+    if trend:
+        print(f"   トレンド提案を採用: {trend['theme']} ({trend['field']} / {trend['title_pattern']})")
+        if trend.get("hook_type") in HOOK_TYPES:
+            hook_type = trend["hook_type"]
+            print(f"   フックもトレンドに合わせて変更: {hook_type}")
 
     print("🎲 選定結果:")
     print(f"   モード: {mode}")
@@ -487,7 +564,7 @@ def generate_script() -> DetailedScript:
     else:
         print(f"   （フィードバック未反映: 実績が{MIN_SAMPLES_TO_LEARN * 2}本未満）")
 
-    prompt = build_prompt(theme, tone, angle, style, history, hook_type, emotion)
+    prompt = build_prompt(theme, tone, angle, style, history, hook_type, emotion, trend)
     script = generate_with_gemini(prompt)
 
     # 生成結果に選定したバズり軸を反映（モデルが返さなかった場合の補完）
