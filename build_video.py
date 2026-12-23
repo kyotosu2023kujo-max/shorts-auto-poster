@@ -106,6 +106,14 @@ DEFAULT_CONFIG = {
     "subtitle_highlight_color": "cyan",# 字幕の強調語ハイライト色
     "title_card_enabled": True,        # 冒頭タイトルカードの表示
     "title_card_duration": 1.2,        # タイトルカードの長さ（秒）
+    # --- 冒頭サムネイル表示（2026-12-23） ---
+    # 生成したサムネイル（1080x1920）を動画の冒頭に全画面で表示する。
+    # サムネイル自体がタイトルを大きく含むため、有効なときはタイトルカードを
+    # 出さない（置き換える）。サムネイル生成に失敗した場合はタイトルカードに
+    # フォールバックする。審査で却下→最良のものを採用した場合も、その採用した
+    # サムネイルを冒頭に表示する（差し替えは judge_thumbnail.py が行う）。
+    "thumbnail_opening_enabled": True,   # 冒頭サムネイル表示の有効化
+    "thumbnail_opening_duration": 2.5,   # 冒頭サムネイルの表示秒数
     "brand_bg_color": [16, 24, 48],    # ハウススタイルの背景色（紺）
     "brand_accent_color": [255, 210, 0],# ハウススタイルのアクセント色（黄）
     "channel_name": "好奇心の集まるところ",
@@ -769,6 +777,81 @@ def build_closing_card(comment_prompt: str, duration: float, temp_files: list):
     return CompositeVideoClip(layers).set_duration(duration)
 
 
+def build_intro_thumbnail(script, scene_clips: list, temp_files: list):
+    """シーンのクリップが揃った後、冒頭表示用のサムネイルを作る。
+
+    シーンの途中フレームを2枚抜いて build_thumbnail.py に渡す
+    （動画ファイルはまだ無いため、フレーム画像を直接渡す）。
+    成功すれば "thumbnail.png" のパス、失敗すれば None を返す。
+    冒頭情報（表示秒数・SHA-256）を thumbnail_intro.json に書き出す。
+    """
+    try:
+        from build_thumbnail import build_thumbnail, pick_accent_number
+    except Exception as e:
+        print(f"⚠️ build_thumbnail の読み込みに失敗 ({e})。冒頭サムネイルは作りません。")
+        return None
+    # 主役画像用のフレーム：シーンを散らして2枚（2番目と4番目のシーンの途中）
+    hero_frames = []
+    n = len(scene_clips)
+    pick_idx = [i for i in (1, 3) if i < n] or ([0] if n > 0 else [])
+    for j, idx in enumerate(pick_idx):
+        try:
+            clip = scene_clips[idx]
+            t = max(0.1, min(clip.duration / 2, clip.duration - 0.1))
+            frame = np.asarray(clip.get_frame(t))
+            # フレームの型を uint8 に正規化する。ColorClip などは int64 の
+            # フレームを返し、Image.fromarray が受け付けないため
+            # （フェーズ2の _zoom_frame と同じ問題）。
+            if frame.dtype != np.uint8:
+                if np.issubdtype(frame.dtype, np.floating) and frame.size and float(frame.max()) <= 1.0:
+                    frame = frame * 255.0
+                frame = np.clip(frame, 0, 255).astype(np.uint8)
+            frame_path = f"temp_thumb_hero_{j}.png"
+            temp_files.append(frame_path)
+            Image.fromarray(frame).save(frame_path)
+            hero_frames.append(frame_path)
+        except Exception as e:
+            print(f"⚠️ 冒頭サムネイル用のフレーム抜き出しに失敗（シーン {idx + 1}: {e}）。")
+    if not hero_frames:
+        print("⚠️ 冒頭サムネイル用のフレームが取れませんでした。")
+        return None
+    try:
+        number = pick_accent_number(
+            getattr(script, "key_facts", []) or [],
+            getattr(script, "hook", "") or "",
+            title=getattr(script, "title", "") or "",
+        )
+        out = build_thumbnail(
+            scenario_path="pending_scenario.json",
+            video_path=None,
+            extra_images=hero_frames,
+            icon_path=ICON_PATH,
+            output_path="thumbnail.png",
+            title_override=getattr(script, "title", "") or "",
+            number_override=number,
+        )
+    except Exception as e:
+        print(f"⚠️ 冒頭サムネイルの生成に失敗 ({e})。")
+        return None
+    # 冒頭情報のサイドカー（judge_thumbnail.py の差し替え時に使う）
+    try:
+        import hashlib
+        h = hashlib.sha256()
+        with open(out, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(chunk)
+        sidecar = {
+            "duration": CONFIG.get("thumbnail_opening_duration", 2.5),
+            "thumbnail": os.path.basename(out),
+            "sha256": h.hexdigest(),
+        }
+        with open("thumbnail_intro.json", "w", encoding="utf-8") as f:
+            json.dump(sidecar, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"⚠️ 冒頭情報の書き出しに失敗 ({e})。")
+    return out
+
+
 def load_sfx_clip(path: str, volume: float):
     """効果音ファイルを読み込む。パスが空・ファイル無し・読み込み失敗なら None（無音で動く）。"""
     if not path or not os.path.exists(path):
@@ -880,7 +963,11 @@ async def build_main():
     
     try:
         # 冒頭タイトルカード（ハウススタイル）
-        if CONFIG.get("title_card_enabled"):
+        # サムネイル冒頭表示が有効なときは出さない。サムネイル自体がタイトルを
+        # 大きく含むため、同じ内容を2回出すのは冗長になる。サムネイル生成に
+        # 失敗した場合は、下の冒頭サムネイル挿入ブロックでタイトルカードに
+        # フォールバックする。
+        if CONFIG.get("title_card_enabled") and not CONFIG.get("thumbnail_opening_enabled", False):
             card_dur = CONFIG.get("title_card_duration", 1.2)
             title_card = build_title_card(script.title, card_dur, temp_files)
             scene_clips.append(title_card)
@@ -1112,6 +1199,26 @@ async def build_main():
             scene_clips.append(closing)
             audio_clips.append(AudioClip(make_frame=_silent_stereo_frame, duration=closing_dur, fps=44100))
             print("🪧 締めカードを追加しました。")
+
+        # 冒頭サムネイル：シーンが揃った後で生成し、連結時に冒頭に差し込む。
+        # タイトルカードの代わり（サムネイルがタイトルを大きく含むため）。
+        # 生成に失敗した場合はタイトルカードにフォールバックする。
+        if CONFIG.get("thumbnail_opening_enabled", False):
+            intro_dur = CONFIG.get("thumbnail_opening_duration", 2.5)
+            intro_path = build_intro_thumbnail(script, scene_clips[:len(script.scenes)], temp_files)
+            if intro_path and os.path.exists(intro_path):
+                intro_clip = ImageClip(intro_path).set_duration(intro_dur)
+                scene_clips.insert(0, intro_clip)
+                audio_clips.insert(0, AudioClip(
+                    make_frame=_silent_stereo_frame, duration=intro_dur, fps=44100))
+                print(f"🖼️ 冒頭サムネイルを挿入しました（{intro_dur}秒）。")
+            elif CONFIG.get("title_card_enabled"):
+                card_dur = CONFIG.get("title_card_duration", 1.2)
+                title_card = build_title_card(script.title, card_dur, temp_files)
+                scene_clips.insert(0, title_card)
+                audio_clips.insert(0, AudioClip(
+                    make_frame=_silent_stereo_frame, duration=card_dur, fps=44100))
+                print(f"⚠️ 冒頭サムネイルの生成に失敗したためタイトルカードにフォールバックしました（{card_dur}秒）。")
 
         print("🔗 すべてのシーンを結合中...")
         final_video = concatenate_videoclips(scene_clips, method="compose")

@@ -56,6 +56,8 @@
   "subtitle_pop_in_duration": 0.15,
   "subtitle_y_offset": 680,
   "target_duration_seconds": 55,
+  "thumbnail_opening_duration": 2.5,
+  "thumbnail_opening_enabled": true,
   "title_card_duration": 1.2,
   "title_card_enabled": true,
   "transition_flash_duration": 0.12,

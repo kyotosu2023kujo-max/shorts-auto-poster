@@ -186,16 +186,26 @@ NUMBER_PATTERNS = [
 ]
 
 
-def pick_accent_number(key_facts: list, hook: str = "") -> str:
-    """key_facts からアクセントに使える数字を1つ拾う。見つからなければ ""。"""
+def pick_accent_number(key_facts: list, hook: str = "", title: str = "") -> str:
+    """key_facts からアクセントに使える数字を1つ拾う。見つからなければ ""。
+
+    タイトルに既に出ている数字は使わない（タイトルと大きな数字が重複すると
+    「同じ数字が2回出てくる」見た目になるため。審査の duplicate_number 対応）。
+    """
     texts = [f for f in (key_facts or []) if isinstance(f, str)]
     if hook:
         texts.append(hook)
+    title_digits = re.sub(r"\D", "", title or "")
     for pattern in NUMBER_PATTERNS:
         for text in texts:
             m = pattern.search(text)
-            if m:
-                return re.sub(r"\s+", "", m.group(0))
+            if not m:
+                continue
+            cand = re.sub(r"\s+", "", m.group(0))
+            cand_digits = re.sub(r"\D", "", cand)
+            if cand_digits and title_digits and cand_digits in title_digits:
+                continue  # タイトルと重複する数字は使わない
+            return cand
     return ""
 
 
@@ -237,21 +247,46 @@ def extract_frame(video_path: str, at_seconds: float, out_path: str) -> bool:
 
 def rounded_image(img: Image.Image, size: tuple, radius: int,
                   border_color=None, border_width: int = 0,
-                  crop_top: bool = False) -> Image.Image:
+                  crop_top: bool = False, inset: float = 0.0,
+                  fit: str = "cover") -> Image.Image:
     """画像を指定サイズに切り抜きリサイズし、角丸＋枠付きで返す。
 
     crop_top=True のときは上寄せで切り抜く（動画フレームの下部にある
     字幕帯を避けるため。主役画像用）。
+    inset>0 のときは元画像の四辺をその割合だけ先に切り落とす
+    （動画フレームの端で切れた字幕・ラベルをタイルに入れないため。
+    既定 0.08 = 左右・下辺8%）。ただし上辺だけは inset の1/4 にする。
+    ポリゴン動画のテロップはフレームの上寄りにあり、上辺を8%切ると
+    テロップ自体の上半分が切れてタイルの上端で切れた文字になるため。
+    fit="contain" のときは画像全体がタイルに収まるよう縮小し、余白は
+    紺で埋める（何も切れないため、端で文字が切れる欠陥が出ない）。
     """
     img = img.convert("RGB")
-    # 中央切り抜きでアスペクトを合わせる
+    if inset > 0:
+        iw, ih = img.size
+        dx = int(iw * inset)
+        dy_top = int(ih * inset * 0.25)
+        dy_bottom = int(ih * inset)
+        img = img.crop((dx, dy_top, iw - dx, ih - dy_bottom))
     target_w, target_h = size
-    w, h = img.size
-    scale = max(target_w / w, target_h / h)
-    resized = img.resize((math.ceil(w * scale), math.ceil(h * scale)), Image.LANCZOS)
-    left = (resized.width - target_w) // 2
-    top = 0 if crop_top else (resized.height - target_h) // 2
-    cropped = resized.crop((left, top, left + target_w, top + target_h))
+    if fit == "contain":
+        # 全体が収まるよう縮小し、紺の背景に中央配置する
+        w, h = img.size
+        scale = min(target_w / w, target_h / h)
+        resized = img.resize((max(1, math.ceil(w * scale)), max(1, math.ceil(h * scale))),
+                             Image.LANCZOS)
+        base = Image.new("RGB", size, NAVY)
+        base.paste(resized, ((target_w - resized.width) // 2,
+                             (target_h - resized.height) // 2))
+        cropped = base
+    else:
+        # 中央切り抜きでアスペクトを合わせる
+        w, h = img.size
+        scale = max(target_w / w, target_h / h)
+        resized = img.resize((math.ceil(w * scale), math.ceil(h * scale)), Image.LANCZOS)
+        left = (resized.width - target_w) // 2
+        top = 0 if crop_top else (resized.height - target_h) // 2
+        cropped = resized.crop((left, top, left + target_w, top + target_h))
     mask = Image.new("L", size, 0)
     md = ImageDraw.Draw(mask)
     md.rounded_rectangle([0, 0, target_w, target_h], radius=radius, fill=255)
@@ -313,13 +348,31 @@ def build_background(video_path: str) -> Image.Image:
     return base
 
 
-def collect_hero_images(video_path: str, extra_images: list, work_dir: str = "/tmp") -> list:
+# バリエーション（審査で却下されたときの作り直し用）。
+# 変えるのは主役画像の抜き出し位置・切り抜き方・タイトルの改行幅。
+# レイアウトの骨格（帯の位置・アイコン・数字の位置）は変えない。
+VARIANT_FRAME_FRACS = {
+    0: (0.30, 0.70, 0.85),
+    1: (0.15, 0.50, 0.90),
+    2: (0.45, 0.60, 0.95),
+}
+VARIANT_CROP_TOP = {0: True, 1: False, 2: True}
+VARIANT_TITLE_CHARS = {0: 9, 1: 8, 2: 10}
+# バリエーション2だけ contain（全体表示）にする。cover だとフレームの端の
+# テロップや線がタイルの端で切れることがあり、審査の hero_edge_cut に
+# 引っかかる。contain なら何も切れないため、端切れの欠陥が出ない。
+VARIANT_FIT = {0: "cover", 1: "cover", 2: "contain"}
+
+
+def collect_hero_images(video_path: str, extra_images: list, work_dir: str = "/tmp",
+                        variant: int = 0) -> list:
     """主役画像を最大3枚集める。動画フレームを優先し、足りない分を extra で補う。"""
     images = []
     if video_path and os.path.exists(video_path):
         duration = video_duration(video_path)
         if duration > 0:
-            for frac in (0.30, 0.70, 0.85):
+            fracs = VARIANT_FRAME_FRACS.get(variant, VARIANT_FRAME_FRACS[0])
+            for frac in fracs:
                 if len(images) >= 2:
                     break
                 tmp = os.path.join(work_dir, f"_thumb_hero_{len(images)}.jpg")
@@ -341,16 +394,23 @@ def build_thumbnail(scenario_path: str = DEFAULT_SCENARIO,
                     title_override: str = "",
                     number_override: str = "",
                     channel_name: str = DEFAULT_CHANNEL,
-                    no_number: bool = False) -> str:
+                    no_number: bool = False,
+                    variant: int = 0,
+                    hero_inset: float = 0.08,
+                    skip_if_exists: bool = False) -> str:
+    if skip_if_exists and os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+        print(f"⏭️ 既存のサムネイルがあるため生成を省略しました: {output_path}")
+        return output_path
     scenario = load_scenario(scenario_path)
     title = title_override or scenario.get("title", "") or scenario.get("hook", "")
-    title_lines = split_title_lines(title)
+    title_lines = split_title_lines(
+        title, max_chars=VARIANT_TITLE_CHARS.get(variant, 9))
     if not title_lines:
         title_lines = ["雑学ショート"]
     number = ""
     if not no_number:
         number = number_override or pick_accent_number(
-            scenario.get("key_facts", []), scenario.get("hook", ""))
+            scenario.get("key_facts", []), scenario.get("hook", ""), title=title)
 
     img = build_background(video_path)
     draw = ImageDraw.Draw(img, "RGBA")
@@ -367,7 +427,8 @@ def build_thumbnail(scenario_path: str = DEFAULT_SCENARIO,
         y += f.size + 25
 
     # 主役画像1〜3枚（y 740〜1260 の帯）
-    hero_paths = collect_hero_images(video_path, extra_images)
+    hero_paths = collect_hero_images(video_path, extra_images, variant=variant)
+    crop_top = VARIANT_CROP_TOP.get(variant, True)
     band_top, band_h = 740, 520
     if len(hero_paths) == 1:
         slots = [(90, band_top, 900, band_h)]
@@ -379,13 +440,16 @@ def build_thumbnail(scenario_path: str = DEFAULT_SCENARIO,
                  (550, band_top + 316, 440, 204)]
     else:
         slots = []
+    hero_boxes = []
     for path, (x, sy, sw, sh) in zip(hero_paths, slots):
         try:
             hero = Image.open(path)
             tile = rounded_image(hero, (sw, sh), radius=36,
                                  border_color=YELLOW, border_width=6,
-                                 crop_top=True)
+                                 crop_top=crop_top, inset=hero_inset,
+                                 fit=VARIANT_FIT.get(variant, "cover"))
             img.paste(tile, (x, sy), tile)
+            hero_boxes.append([x, sy, sw, sh])
         except Exception as e:
             print(f"⚠️ 主役画像の処理に失敗しました: {path} ({e})", file=sys.stderr)
 
@@ -410,6 +474,35 @@ def build_thumbnail(scenario_path: str = DEFAULT_SCENARIO,
     print(f"   タイトル: {' / '.join(title_lines)}")
     print(f"   数字: {number or '(なし)'} / 主役画像: {len(hero_paths)}枚 / "
           f"アイコン: {'あり' if icon is not None else 'なし'}")
+    # 審査用のメタ情報（judge_thumbnail.py が読む）
+    # font は実際に使ったフォントファイル名（Noto で代用した場合はそれが記録される）
+    try:
+        actual_font = os.path.basename(resolve_font(FONT_FILE))
+    except Exception:
+        actual_font = FONT_FILE
+    meta = {
+        "title": title,
+        "title_lines": title_lines,
+        "number": number,
+        "hero_count": len(hero_paths),
+        "hero_boxes": hero_boxes,
+        "icon": icon is not None,
+        "font": actual_font,
+        "text_elements": 3 if number else 2,  # タイトル＋数字（あれば）＋チャンネル名
+        "variant": variant,
+        "hero_inset": hero_inset,
+    }
+    meta_path = os.path.join(
+        os.path.dirname(os.path.abspath(output_path)),
+        os.path.splitext(os.path.basename(output_path))[0] + "_meta.json")
+    # 既定の出力名 thumbnail.png の場合は従来通り thumbnail_meta.json になる。
+    # バリエーション（thumbnail_v1.png など）は自分の meta を持つため、
+    # 元のサムネイルの meta を上書きしない。
+    try:
+        with open(meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"⚠️ メタ情報の書き込みに失敗しました ({e})。", file=sys.stderr)
     return output_path
 
 
@@ -424,6 +517,12 @@ def main() -> int:
     parser.add_argument("--number", default="", help="アクセント数字を上書きする")
     parser.add_argument("--no-number", action="store_true", help="数字を出さない")
     parser.add_argument("--channel-name", default=DEFAULT_CHANNEL, help="チャンネル名")
+    parser.add_argument("--variant", type=int, default=0, choices=[0, 1, 2],
+                        help="レイアウトのバリエーション（0=既定、1/2=審査却下時の作り直し用）")
+    parser.add_argument("--hero-inset", type=float, default=0.08,
+                        help="主役画像の四辺を切り落とす割合（既定 0.08）")
+    parser.add_argument("--skip-if-exists", action="store_true",
+                        help="出力先に既存のサムネイルがあれば生成を省略する")
     args = parser.parse_args()
 
     extra = [p.strip() for p in args.extra_images.split(",") if p.strip()]
@@ -438,6 +537,9 @@ def main() -> int:
             number_override=args.number,
             channel_name=args.channel_name,
             no_number=args.no_number,
+            variant=args.variant,
+            hero_inset=args.hero_inset,
+            skip_if_exists=args.skip_if_exists,
         )
     except Exception as e:
         print(f"❌ サムネイルの生成に失敗しました: {e}", file=sys.stderr)
