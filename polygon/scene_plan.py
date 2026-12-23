@@ -10,6 +10,10 @@ Rules (from the integration design):
    the script asks for polygon (each species would need a hand-made model).
 4. Subtitles are drawn by MoviePy; the DOM telop comes from
    polygon_params["telop"] (falling back to the scene's subtitle_text).
+5. Template selection lives in resolve_scene() (explicit template, then
+   the AUTO_TEMPLATE_RULES keyword table, then moviepy) and is shared by
+   build_plan, build_video.build_main, and generate_and_notify so all
+   three agree on which scenes are polygon.
 
 Usage:
     python scene_plan.py --script pending_scenario.json --durations durations.json
@@ -37,8 +41,105 @@ LIVING_KEYWORDS = [
     "elephant", "bear", "dinosaur", "bacteria", "virus", "creature",
 ]
 
-# Templates implemented in polygon/lib/types/ (phase 1).
-KNOWN_TEMPLATES = {"doors", "people_row", "line_board", "number_pill"}
+# Templates implemented in polygon/lib/types/ (phase 1 + phase 2).
+KNOWN_TEMPLATES = {
+    "doors", "people_row", "line_board", "number_pill",
+    "bar_graph", "corridor", "coins", "arrow_scale", "counter",
+}
+
+# Keyword table for automatic template selection (phase 2, design rule 4).
+# Priority order = the order of this list: the first rule that matches wins.
+# Each rule: (template, fields, keywords).
+#   fields: set of field names this rule applies to, or None for any field.
+#     A rule is skipped when a field is given and none of its fields appears
+#     in it (substring match, so "経済・統計" matches both "経済" and "統計").
+#     When no field is given, the rule matches on keywords alone.
+#   keywords: matched (case-insensitive) against field + theme + narration
+#     + subtitle_text. Note "確率" belongs to doors (math field only), so a
+#     probability-change narration in another field can still reach counter
+#     via "確率が" / "％" / "倍".
+#   "得" / "損" are deliberately matched as "得する" / "損する" etc.:
+#   bare "得" would also match everyday words like "得る" / "得られる".
+AUTO_TEMPLATE_RULES = [
+    ("doors", {"数学"},
+     ["ドア", "door", "モンティ", "monty", "確率"]),
+    ("people_row", {"大衆心理", "心理"},
+     ["人", "集団", "同調", "投票"]),
+    ("bar_graph", {"経済", "統計"},
+     ["成長率", "比較", "棒グラフ", "売上", "割合", "グラフ"]),
+    ("corridor", {"数学"},
+     ["100", "無限", "ホテル", "スケール"]),
+    ("coins", {"経済"},
+     ["複利", "バブル", "貯金", "投資", "コイン", "お金"]),
+    ("arrow_scale", None,
+     ["トレードオフ", "比べ", "損得", "得する", "得をした", "損する", "損をした"]),
+    ("counter", None,
+     ["確率が", "％", "%", "カウント", "倍"]),
+]
+
+
+def _parse_templates(template) -> list:
+    """Parse a polygon_template value (single name, "+"-joined names, or list)."""
+    if isinstance(template, str):
+        return [t.strip() for t in template.split("+") if t.strip()]
+    if isinstance(template, (list, tuple)):
+        return [str(t).strip() for t in template if str(t).strip()]
+    return []
+
+
+def resolve_scene(scene: dict, theme: str = "", field: str = "",
+                  label: str = "", quiet: bool = False) -> tuple:
+    """Decide a scene's render engine and polygon templates.
+
+    Returns (engine, templates): engine is "polygon" or "moviepy",
+    templates is the list of template names (empty for moviepy).
+    Shared by scene_plan.build_plan, build_video.build_main, and
+    generate_and_notify.format_discord_message so all three agree.
+
+    Rules (in order):
+    1. Living-creature scenes are ALWAYS moviepy, even when a polygon
+       template is explicitly specified (no exceptions, not even for
+       number-only displays like counter).
+    2. An explicitly specified polygon_template is used as-is; an unknown
+       template name falls back to moviepy with a warning.
+    3. Otherwise guess from the keyword table (AUTO_TEMPLATE_RULES).
+    4. No guess -> moviepy (do not force a polygon render).
+    """
+    prefix = f"{label}: " if label else ""
+
+    # 1. Living creatures are never polygon (design rule 5, no exceptions).
+    merged = {**scene, "theme": theme or scene.get("theme", "")}
+    if scene_has_living_creature(merged):
+        if not quiet:
+            print(f"⚠️ {prefix}生き物キーワードを含むため MoviePy にフォールバックします。")
+        return "moviepy", []
+
+    # 2. Explicit template wins (unknown names fall back to moviepy).
+    templates = _parse_templates(scene.get("polygon_template", "") or "")
+    if templates:
+        unknown = [t for t in templates if t not in KNOWN_TEMPLATES]
+        if unknown:
+            if not quiet:
+                print(f"⚠️ {prefix}未知のテンプレート {unknown} を指定。MoviePyにフォールバックします。")
+            return "moviepy", []
+        return "polygon", templates
+
+    # 3. Guess from the keyword table (first match wins).
+    text = " ".join([
+        str(field or ""),
+        str(theme or ""),
+        str(scene.get("narration", "")),
+        str(scene.get("subtitle_text", "")),
+    ]).lower()
+    script_field = str(field or "")
+    for name, fields, keywords in AUTO_TEMPLATE_RULES:
+        if fields and script_field and not any(f in script_field for f in fields):
+            continue
+        if any(kw.lower() in text for kw in keywords):
+            return "polygon", [name]
+
+    # 4. No guess -> moviepy.
+    return "moviepy", []
 
 
 def scene_has_living_creature(scene: dict) -> bool:
@@ -74,27 +175,12 @@ def build_plan(script: dict, durations, fps: int = 24, brand: str = "好奇心�
     plan_scenes = []
     for i, (scene, dur) in enumerate(zip(scenes, durations)):
         params = dict(scene.get("polygon_params") or {})
-        engine = scene.get("render_engine", "moviepy") or "moviepy"
-        template = scene.get("polygon_template", "") or ""
-        templates = []
-        if engine == "polygon" and template:
-            # A scene may combine templates, e.g. people_row + number_pill.
-            # polygon_template may be a single name or a list of names.
-            if isinstance(template, str):
-                templates = [t.strip() for t in template.split("+") if t.strip()]
-            else:
-                templates = list(template)
-            unknown = [t for t in templates if t not in KNOWN_TEMPLATES]
-            if unknown:
-                print(f"⚠️ シーン {i+1}: 未知のテンプレート {unknown} を指定。MoviePyにフォールバックします。")
-                engine = "moviepy"
-                templates = []
-        if engine == "polygon" and scene_has_living_creature(
-            {**scene, "theme": script.get("theme", "")}
-        ):
-            print(f"⚠️ シーン {i+1}: 生き物キーワードを含むため MoviePy にフォールバックします。")
-            engine = "moviepy"
-            templates = []
+        engine, templates = resolve_scene(
+            scene,
+            theme=script.get("theme", ""),
+            field=script.get("field", ""),
+            label=f"シーン {i+1}",
+        )
         telop_text = params.get("telop") or scene.get("subtitle_text", "")
         telop_cls = params.get("telop_cls", "")
         plan_scenes.append({

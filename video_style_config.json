@@ -22,7 +22,7 @@
   "max_cut_duration": 1.5,
   "opening_flash_duration": 0.25,
   "opening_flash_enabled": true,
-  "polygon_enabled": false,
+  "polygon_enabled": true,
   "polygon_fallback": "moviepy",
   "polygon_fps": 24,
   "polygon_jpeg_quality": 82,

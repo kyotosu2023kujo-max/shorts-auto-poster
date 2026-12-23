@@ -15,6 +15,7 @@ Usage (single scene):
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -41,6 +42,10 @@ def render_scene_frames(plan_path: str, frames_dir: str, fps: int, quality: int,
     with open(plan_path, "r", encoding="utf-8") as f:
         plan = json.load(f)
     n_frames = round(plan["duration"] * fps)
+    # 再描画時に古いフレームが残っていると枚数が合わず誤フォールバックする
+    # ため、描画前にフレーム置き場を空にする。
+    if os.path.isdir(frames_dir):
+        shutil.rmtree(frames_dir)
     os.makedirs(frames_dir, exist_ok=True)
 
     if chunks <= 1:

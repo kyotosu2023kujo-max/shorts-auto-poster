@@ -13,15 +13,39 @@ ENDING_TYPE_LABEL = {
     "twist": "反転オチ",
 }
 
+def _engine_label(scene: dict, theme: str = "", field: str = "") -> str:
+    """シーンの描画エンジン表示（例: ⬟ polygon:bar_graph / 🎬 moviepy）。
+
+    polygon.scene_plan.resolve_scene と同じ判定を使う。import に失敗した
+    場合は、明示指定の render_engine / polygon_template だけを表示する。
+    """
+    try:
+        from polygon.scene_plan import resolve_scene
+        engine, templates = resolve_scene(scene, theme, field, quiet=True)
+        if engine == "polygon" and templates:
+            return "⬟ polygon:" + "+".join(templates)
+        return "🎬 moviepy"
+    except Exception:
+        engine = scene.get("render_engine", "moviepy") or "moviepy"
+        template = scene.get("polygon_template", "") or ""
+        if engine == "polygon" and template:
+            return f"⬟ polygon:{template}"
+        return "🎬 moviepy"
+
+
 def format_discord_message(script_data: dict) -> str:
     """Discordで見やすく表示するためのテキスト整形"""
+    theme = script_data.get("theme", "")
+    field = script_data.get("field", "")
     scenes_text = ""
     for i, scene in enumerate(script_data.get("scenes", []), 1):
         hook_mark = "🪝 フック" if scene.get("is_hook") else f"Scene {i}"
         emphasis = scene.get("emphasis_words") or []
         emphasis_line = f"🎯 強調: `{', '.join(emphasis)}`\n" if emphasis else ""
+        engine_label = _engine_label(scene, theme, field)
         scenes_text += (
             f"**【{hook_mark}】** ({scene['camera_motion']})\n"
+            f"🎛️ 描画エンジン: {engine_label}\n"
             f"🗣️ ナレーション: `{scene['narration']}`\n"
             f"📺 テロップ: **{scene['subtitle_text']}** (色: {scene['subtitle_color']})\n"
             f"{emphasis_line}"
