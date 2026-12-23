@@ -114,6 +114,14 @@ DEFAULT_CONFIG = {
     "transition_sfx_path": "",         # 切替時の効果音ファイル（空なら無音）
     "hook_sfx_path": "",               # 冒頭フックの効果音ファイル（空なら無音）
     "sfx_volume": 0.5,                 # 効果音の音量
+    # --- ポリゴン描画（フェーズ1） ---
+    "polygon_enabled": False,          # False のままなら従来通りMoviePyのみで作る
+    "polygon_fps": 24,                 # ポリゴン描画のfps
+    "polygon_render_width": 1080,      # ポリゴン描画の幅
+    "polygon_render_height": 1920,     # ポリゴン描画の高さ
+    "polygon_parallel_chunks": 1,      # 描画の並列チャンク数（1=単一プロセス）
+    "polygon_fallback": "moviepy",     # ポリゴン描画が失敗したときの代替エンジン
+    "polygon_jpeg_quality": 82,        # フレームJPEGの品質
 }
 
 
@@ -879,42 +887,71 @@ async def build_main():
             temp_files.append(audio_path)
             duration = await generate_voice(scene.narration, audio_path, selected_voice)
             
-            video_path = f"temp_video_{i}.mp4"
-            temp_files.append(video_path)
-            
-            # 正しい属性名 visual_search_queries を使用
-            queries = scene.visual_search_queries if scene.visual_search_queries else [script.title]
-            success = download_best_video(queries, video_path, min_duration=2.0)
-            
-            if not success or not os.path.exists(video_path):
-                print(f"⚠️ シーン {i+1} の素材取得に失敗。単色背景にフォールバックします。")
-                bg_clip = ColorClip(size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(20, 20, 30), duration=duration)
-            else:
-                v_clip = VideoFileClip(video_path)
-                if v_clip.duration < duration:
-                    n_loops = math.ceil(duration / v_clip.duration)
-                    v_clip = v_clip.fx(vfx.loop, n=n_loops)
-                
-                v_clip = v_clip.subclip(0, duration)
-                
-                w, h = v_clip.size
-                target_aspect = VIDEO_WIDTH / VIDEO_HEIGHT
-                current_aspect = w / h
-                
-                if current_aspect > target_aspect:
-                    new_h = VIDEO_HEIGHT
-                    new_w = int(new_h * current_aspect)
-                    v_clip = v_clip.resize(height=new_h)
-                    x_center = new_w // 2
-                    v_clip = v_clip.crop(x1=x_center - VIDEO_WIDTH//2, y1=0, x2=x_center + VIDEO_WIDTH//2, y2=VIDEO_HEIGHT)
+            # --- ポリゴン描画（フェーズ1） ---
+            # render_engine=polygon かつ polygon_enabled のシーンだけ Three.js で描く。
+            # 失敗したらそのシーンを MoviePy にフォールバックする（動画全体は止めない）。
+            # 生き物キーワードを含むシーンも MoviePy に強制する（型にないため）。
+            polygon_ok = False
+            if (getattr(scene, "render_engine", "moviepy") == "polygon"
+                    and CONFIG.get("polygon_enabled", False)
+                    and getattr(scene, "polygon_template", "")):
+                try:
+                    from polygon import build_polygon as _polygon_builder
+                    from polygon.scene_plan import scene_has_living_creature as _has_creature
+                    if _has_creature({**scene.model_dump(), "theme": script.theme}):
+                        print(f"⚠️ シーン {i+1}: 生き物キーワードを含むため MoviePy にフォールバックします。")
+                    else:
+                        poly_path = _polygon_builder.build_polygon_scene(
+                            scene.model_dump(), duration, audio_path,
+                            index=i, config=CONFIG,
+                        )
+                        temp_files.append(poly_path)
+                        v_clip = VideoFileClip(poly_path)
+                        if v_clip.duration < duration:
+                            v_clip = v_clip.fx(vfx.loop, n=math.ceil(duration / v_clip.duration))
+                        bg_clip = v_clip.subclip(0, duration)
+                        polygon_ok = True
+                        print(f"⬟ シーン {i+1} をポリゴン描画しました。")
+                except Exception as e:
+                    print(f"⚠️ シーン {i+1} のポリゴン描画に失敗 ({e})。MoviePyにフォールバックします。")
+
+            if not polygon_ok:
+                video_path = f"temp_video_{i}.mp4"
+                temp_files.append(video_path)
+
+                # 正しい属性名 visual_search_queries を使用
+                queries = scene.visual_search_queries if scene.visual_search_queries else [script.title]
+                success = download_best_video(queries, video_path, min_duration=2.0)
+
+                if not success or not os.path.exists(video_path):
+                    print(f"⚠️ シーン {i+1} の素材取得に失敗。単色背景にフォールバックします。")
+                    bg_clip = ColorClip(size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(20, 20, 30), duration=duration)
                 else:
-                    new_w = VIDEO_WIDTH
-                    new_h = int(new_w / current_aspect)
-                    v_clip = v_clip.resize(width=new_w)
-                    y_center = new_h // 2
-                    v_clip = v_clip.crop(x1=0, y1=y_center - VIDEO_HEIGHT//2, x2=VIDEO_WIDTH, y2=y_center + VIDEO_HEIGHT//2)
-                
-                bg_clip = v_clip
+                    v_clip = VideoFileClip(video_path)
+                    if v_clip.duration < duration:
+                        n_loops = math.ceil(duration / v_clip.duration)
+                        v_clip = v_clip.fx(vfx.loop, n=n_loops)
+
+                    v_clip = v_clip.subclip(0, duration)
+
+                    w, h = v_clip.size
+                    target_aspect = VIDEO_WIDTH / VIDEO_HEIGHT
+                    current_aspect = w / h
+
+                    if current_aspect > target_aspect:
+                        new_h = VIDEO_HEIGHT
+                        new_w = int(new_h * current_aspect)
+                        v_clip = v_clip.resize(height=new_h)
+                        x_center = new_w // 2
+                        v_clip = v_clip.crop(x1=x_center - VIDEO_WIDTH//2, y1=0, x2=x_center + VIDEO_WIDTH//2, y2=VIDEO_HEIGHT)
+                    else:
+                        new_w = VIDEO_WIDTH
+                        new_h = int(new_w / current_aspect)
+                        v_clip = v_clip.resize(width=new_w)
+                        y_center = new_h // 2
+                        v_clip = v_clip.crop(x1=0, y1=y_center - VIDEO_HEIGHT//2, x2=VIDEO_WIDTH, y2=y_center + VIDEO_HEIGHT//2)
+
+                    bg_clip = v_clip
             
             if i == 0:
                 first_bg_clip = bg_clip
@@ -956,41 +993,51 @@ async def build_main():
                 txt_clip = txt_clip.crossfadein(pop_in)
 
             # 細かいカット＋ズームパンチ（MoviePyテンプレート強化）
-            scene_video = build_scene_video(
-                bg_clip, duration, scene.narration,
-                getattr(scene, "emphasis_words", []) or [],
-            )
+            # ポリゴンシーンは描画済みの映像をそのまま使う（カット・ズーム・スペクトラムなし）。
+            if polygon_ok:
+                scene_video = bg_clip
+            else:
+                scene_video = build_scene_video(
+                    bg_clip, duration, scene.narration,
+                    getattr(scene, "emphasis_words", []) or [],
+                )
             layers = [scene_video]
 
             # スペクトラム表示（復活）：左下に固定。背景のカット／ズームとは別レイヤー
             # なので背景と一緒に動かない。ナレーションのあるシーンにだけ付ける
             # （タイトルカード・締めカード・ループ結末クリップには付けない）。
-            try:
-                spectrum_clip = generate_spectrum_overlay(
-                    audio_path, duration,
-                    box_size=CONFIG.get("spectrum_box_size", 340),
-                    icon_diameter=CONFIG.get("spectrum_icon_size", 135),
-                    bar_power=CONFIG.get("spectrum_bar_power", 0.7),
-                    max_bar_ratio=CONFIG.get("spectrum_max_bar_ratio", 0.28),
-                    attack=CONFIG.get("spectrum_attack", 0.85),
-                    release=CONFIG.get("spectrum_release", 0.10),
-                    pulse_amount=CONFIG.get("spectrum_pulse_amount", 0.07),
-                    bar_color=tuple(CONFIG.get("spectrum_bar_color", [0, 225, 255])),
-                    rotation_deg_per_sec=CONFIG.get("spectrum_rotation_deg_per_sec", 0.0),
-                    freq_min=CONFIG.get("spectrum_freq_min", 100.0),
-                    freq_max=CONFIG.get("spectrum_freq_max", 8000.0),
-                    idle_sway=CONFIG.get("spectrum_idle_sway", 2.0),
-                    focus_width_deg=CONFIG.get("spectrum_focus_width_deg", 120.0),
-                    focus_floor=CONFIG.get("spectrum_focus_floor", 0.2),
-                    focus_smooth=CONFIG.get("spectrum_focus_smooth", 0.08),
-                )
-                spec_y = VIDEO_HEIGHT - CONFIG.get("spectrum_y_offset", 450)
-                spectrum_clip = spectrum_clip.set_position((40, spec_y))
-                layers.append(spectrum_clip)
-            except Exception as e:
-                print(f"⚠️ スペクトラム生成をスキップします ({e})")
+            # ポリゴンシーンには付けない（アイコン＋円形バーと3Dが干渉するため）。
+            if not polygon_ok:
+                try:
+                    spectrum_clip = generate_spectrum_overlay(
+                        audio_path, duration,
+                        box_size=CONFIG.get("spectrum_box_size", 340),
+                        icon_diameter=CONFIG.get("spectrum_icon_size", 135),
+                        bar_power=CONFIG.get("spectrum_bar_power", 0.7),
+                        max_bar_ratio=CONFIG.get("spectrum_max_bar_ratio", 0.28),
+                        attack=CONFIG.get("spectrum_attack", 0.85),
+                        release=CONFIG.get("spectrum_release", 0.10),
+                        pulse_amount=CONFIG.get("spectrum_pulse_amount", 0.07),
+                        bar_color=tuple(CONFIG.get("spectrum_bar_color", [0, 225, 255])),
+                        rotation_deg_per_sec=CONFIG.get("spectrum_rotation_deg_per_sec", 0.0),
+                        freq_min=CONFIG.get("spectrum_freq_min", 100.0),
+                        freq_max=CONFIG.get("spectrum_freq_max", 8000.0),
+                        idle_sway=CONFIG.get("spectrum_idle_sway", 2.0),
+                        focus_width_deg=CONFIG.get("spectrum_focus_width_deg", 120.0),
+                        focus_floor=CONFIG.get("spectrum_focus_floor", 0.2),
+                        focus_smooth=CONFIG.get("spectrum_focus_smooth", 0.08),
+                    )
+                    spec_y = VIDEO_HEIGHT - CONFIG.get("spectrum_y_offset", 450)
+                    spectrum_clip = spectrum_clip.set_position((40, spec_y))
+                    layers.append(spectrum_clip)
+                except Exception as e:
+                    print(f"⚠️ スペクトラム生成をスキップします ({e})")
 
-            layers.append(txt_clip)
+            # ポリゴンシーンは DOM テロップが同じ短い文言を表示するので、
+            # MoviePy 字幕は付けない。付けると数字ピル（75% / 5%）と重なって
+            # ピルが読めなくなる（検証動画で確認）。フォールバック時は付ける。
+            if not polygon_ok:
+                layers.append(txt_clip)
 
             # 冒頭フラッシュ: フックシーンの最初に白フラッシュを重ねる
             if is_hook_scene and CONFIG.get("opening_flash_enabled"):

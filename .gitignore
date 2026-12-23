@@ -1,0 +1,14 @@
+# Polygon render workdir (frames, plans, scene mp4s — regenerated every run)
+polygon/work/
+# Node dependencies (installed by `npm ci` in CI / locally)
+polygon/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Build temp files
+temp_*.mp3
+temp_*.mp4
+temp_*.png
+output_shorts.mp4

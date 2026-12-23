@@ -3,7 +3,7 @@ import os
 import random
 import urllib.parse
 from collections import defaultdict
-from typing import Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 from google import genai
 from pydantic import BaseModel, Field
 
@@ -139,6 +139,17 @@ class Scene(BaseModel):
     screen_effect: Optional[Literal["flash", "none"]] = Field(default="none", description="シーン切替時の画面効果")
     is_hook: bool = Field(default=False, description="冒頭フックのシーンかどうか（最初のシーンのみTrue）")
     emphasis_words: List[str] = Field(default_factory=list, description="強調したい語（ズームパンチ・字幕ハイライト用）。ナレーション中の語を1〜3個")
+    # --- ポリゴン描画（フェーズ1。デフォルトはMoviePyで旧フォーマットも読める） ---
+    render_engine: Literal["moviepy", "polygon"] = Field(
+        default="moviepy",
+        description="シーンの描画エンジン。moviepy=現状通り、polygon=Three.js描画")
+    polygon_template: str = Field(
+        default="",
+        description="使う型の名前（doors / people_row / line_board 等。+ で複数指定可）。"
+                    "render_engine=polygon のとき必須。空ならMoviePyにフォールバック")
+    polygon_params: Dict[str, Any] = Field(
+        default_factory=dict,
+        description="型へのパラメータ（ドアの数、人物の数、数字、色、テロップ文言等）")
 
 
 class DetailedScript(BaseModel):
