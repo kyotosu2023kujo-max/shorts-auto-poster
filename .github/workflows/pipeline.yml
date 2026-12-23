@@ -94,6 +94,13 @@ jobs:
         run: |
           python build_video.py
 
+      # --- 4a. サムネイル生成（失敗しても動画投稿は止めない） ---
+      - name: Generate Thumbnail
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        run: |
+          python build_thumbnail.py
+
       # --- 4b. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
       # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
       # ストックはアーティファクトのみにする。
@@ -102,7 +109,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shorts-video-${{ github.run_id }}
-          path: output_shorts.mp4
+          path: |
+            output_shorts.mp4
+            thumbnail.png
           retention-days: 90
 
       # --- 4c. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
