@@ -897,7 +897,9 @@ async def build_main():
             # --- ポリゴン描画（フェーズ1＋フェーズ2の自動選択） ---
             # render_engine=polygon かつ polygon_enabled のシーンだけ Three.js で描く。
             # 失敗したらそのシーンを MoviePy にフォールバックする（動画全体は止めない）。
-            # 生き物キーワードを含むシーンも MoviePy に強制する（型にないため）。
+            # 生き物シーンの可否は polygon.scene_plan.resolve_scene が決める
+            # （型のある生き物はポリゴン、型のない生き物は MoviePy）。ここで
+            # 改めて生き物チェックはしない。
             # フェーズ2：polygon_template 未指定のシーンは、判定の直前に
             # polygon.scene_plan.resolve_scene で型を自動選択する。Scene モデルは
             # 書き換えず、解決結果はローカル変数と build_polygon_scene に渡す dict
@@ -925,25 +927,21 @@ async def build_main():
                     and resolved_templates):
                 try:
                     from polygon import build_polygon as _polygon_builder
-                    from polygon.scene_plan import scene_has_living_creature as _has_creature
-                    if _has_creature({**scene_dict, "theme": script.theme}):
-                        print(f"⚠️ シーン {i+1}: 生き物キーワードを含むため MoviePy にフォールバックします。")
-                    else:
-                        # 解決結果を build_polygon_scene に渡す dict に反映する。
-                        poly_scene = dict(scene_dict)
-                        poly_scene["render_engine"] = "polygon"
-                        poly_scene["polygon_template"] = "+".join(resolved_templates)
-                        poly_path = _polygon_builder.build_polygon_scene(
-                            poly_scene, duration, audio_path,
-                            index=i, config=CONFIG,
-                        )
-                        temp_files.append(poly_path)
-                        v_clip = VideoFileClip(poly_path)
-                        if v_clip.duration < duration:
-                            v_clip = v_clip.fx(vfx.loop, n=math.ceil(duration / v_clip.duration))
-                        bg_clip = v_clip.subclip(0, duration)
-                        polygon_ok = True
-                        print(f"⬟ シーン {i+1} をポリゴン描画しました（{'+'.join(resolved_templates)}）。")
+                    # 解決結果を build_polygon_scene に渡す dict に反映する。
+                    poly_scene = dict(scene_dict)
+                    poly_scene["render_engine"] = "polygon"
+                    poly_scene["polygon_template"] = "+".join(resolved_templates)
+                    poly_path = _polygon_builder.build_polygon_scene(
+                        poly_scene, duration, audio_path,
+                        index=i, config=CONFIG,
+                    )
+                    temp_files.append(poly_path)
+                    v_clip = VideoFileClip(poly_path)
+                    if v_clip.duration < duration:
+                        v_clip = v_clip.fx(vfx.loop, n=math.ceil(duration / v_clip.duration))
+                    bg_clip = v_clip.subclip(0, duration)
+                    polygon_ok = True
+                    print(f"⬟ シーン {i+1} をポリゴン描画しました（{'+'.join(resolved_templates)}）。")
                 except Exception as e:
                     print(f"⚠️ シーン {i+1} のポリゴン描画に失敗 ({e})。MoviePyにフォールバックします。")
 

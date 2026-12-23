@@ -5,9 +5,12 @@ Rules (from the integration design):
    hard-coded. Whole-script bound: [0.3, 0.3+d0, 0.3+d0+d1, ...],
    total = bound[-1] + 0.77 (lead-in 0.3s + tail 0.77s, as in the prototypes).
 2. Per-scene plans are standalone clips: duration = that scene's audio length.
-3. Living-creature scenes are NEVER polygon: if narration/theme/subtitle
-   contains a creature keyword, the scene is forced to "moviepy" even when
-   the script asks for polygon (each species would need a hand-made model).
+3. Living-creature scenes use a polygon creature template when one
+   exists for that species (see CREATURE_TEMPLATE_RULES, checked first
+   in the auto-selection table); an explicit polygon_template is also
+   honoured even when the scene mentions a creature. Species without a
+   template (e.g. elephant, lion) and generic creature keywords only
+   (animal / living thing / evolution) fall back to "moviepy".
 4. Subtitles are drawn by MoviePy; the DOM telop comes from
    polygon_params["telop"] (falling back to the scene's subtitle_text).
 5. Template selection lives in resolve_scene() (explicit template, then
@@ -35,17 +38,47 @@ TAIL = 0.77
 LIVING_KEYWORDS = [
     "動物", "生き物", "魚", "鳥", "犬", "猫", "馬", "牛", "豚", "猿", "象", "熊",
     "蛇", "虫", "蝶", "蜂", "クジラ", "イルカ", "ペンギン", "カエル", "カメ",
+    "うさぎ", "ウサギ", "兎", "ゾウ", "ライオン", "キリン", "パンダ",
+    "カンガルー", "コアラ",
     "人間以外", "生物", "生態", "進化", "恐竜", "微生物", "細菌", "ウイルス",
     "animal", "fish", "bird", "dog", "cat", "whale", "dolphin", "penguin",
     "frog", "turtle", "insect", "butterfly", "bee", "snake", "monkey",
     "elephant", "bear", "dinosaur", "bacteria", "virus", "creature",
+    "rabbit", "bunny", "lion", "giraffe", "panda", "kangaroo", "koala",
 ]
 
-# Templates implemented in polygon/lib/types/ (phase 1 + phase 2).
+# Templates implemented in polygon/lib/types/ (phase 1 + phase 2 + creatures).
 KNOWN_TEMPLATES = {
     "doors", "people_row", "line_board", "number_pill",
     "bar_graph", "corridor", "coins", "arrow_scale", "counter",
+    "cat", "dog", "dolphin", "bird", "fish", "rabbit", "penguin",
 }
+
+# Creature rules for automatic template selection. These entries are
+# prepended to AUTO_TEMPLATE_RULES below, so a scene whose subject is a
+# creature reaches its creature template before any other rule (e.g. a
+# cat scene mentioning "％" must not become a counter). Each entry is
+# (template, fields, keywords) like the other rules; fields is None, so
+# the rule applies regardless of the script's field.
+# Species with no template (elephant, lion, ...) and generic creature
+# keywords only (animal / living thing / evolution) do NOT match here
+# and fall back to moviepy in resolve_scene (see step 3 there).
+CREATURE_TEMPLATE_RULES = [
+    ("cat", None,
+     ["猫", "ねこ", "ネコ", "cat"]),
+    ("dog", None,
+     ["犬", "いぬ", "イヌ", "dog"]),
+    ("dolphin", None,
+     ["イルカ", "いるか", "dolphin"]),
+    ("bird", None,
+     ["鳥", "とり", "bird"]),
+    ("fish", None,
+     ["魚", "さかな", "fish"]),
+    ("rabbit", None,
+     ["うさぎ", "ウサギ", "兎", "rabbit", "bunny"]),
+    ("penguin", None,
+     ["ペンギン", "penguin"]),
+]
 
 # Keyword table for automatic template selection (phase 2, design rule 4).
 # Priority order = the order of this list: the first rule that matches wins.
@@ -60,7 +93,7 @@ KNOWN_TEMPLATES = {
 #     via "確率が" / "％" / "倍".
 #   "得" / "損" are deliberately matched as "得する" / "損する" etc.:
 #   bare "得" would also match everyday words like "得る" / "得られる".
-AUTO_TEMPLATE_RULES = [
+AUTO_TEMPLATE_RULES = CREATURE_TEMPLATE_RULES + [
     ("doors", {"数学"},
      ["ドア", "door", "モンティ", "monty", "確率"]),
     ("people_row", {"大衆心理", "心理"},
@@ -97,24 +130,23 @@ def resolve_scene(scene: dict, theme: str = "", field: str = "",
     generate_and_notify.format_discord_message so all three agree.
 
     Rules (in order):
-    1. Living-creature scenes are ALWAYS moviepy, even when a polygon
-       template is explicitly specified (no exceptions, not even for
-       number-only displays like counter).
-    2. An explicitly specified polygon_template is used as-is; an unknown
-       template name falls back to moviepy with a warning.
-    3. Otherwise guess from the keyword table (AUTO_TEMPLATE_RULES).
-    4. No guess -> moviepy (do not force a polygon render).
+    1. An explicitly specified polygon_template is used as-is, even when
+       the scene mentions a living creature; an unknown template name
+       falls back to moviepy with a warning.
+    2. Creature keywords are matched first in the auto-selection table
+       (CREATURE_TEMPLATE_RULES, the head of AUTO_TEMPLATE_RULES): a
+       scene about a cat, dog, dolphin, bird, fish, rabbit or penguin
+       gets that creature's template.
+    3. Any other living-creature scene (a species with no template, or
+       generic creature keywords only) falls back to moviepy.
+    4. Otherwise guess from the rest of the keyword table
+       (AUTO_TEMPLATE_RULES).
+    5. No guess -> moviepy (do not force a polygon render).
     """
     prefix = f"{label}: " if label else ""
 
-    # 1. Living creatures are never polygon (design rule 5, no exceptions).
-    merged = {**scene, "theme": theme or scene.get("theme", "")}
-    if scene_has_living_creature(merged):
-        if not quiet:
-            print(f"⚠️ {prefix}生き物キーワードを含むため MoviePy にフォールバックします。")
-        return "moviepy", []
-
-    # 2. Explicit template wins (unknown names fall back to moviepy).
+    # 1. Explicit template wins (unknown names fall back to moviepy).
+    #    Creature keywords do not override an explicit template.
     templates = _parse_templates(scene.get("polygon_template", "") or "")
     if templates:
         unknown = [t for t in templates if t not in KNOWN_TEMPLATES]
@@ -124,7 +156,7 @@ def resolve_scene(scene: dict, theme: str = "", field: str = "",
             return "moviepy", []
         return "polygon", templates
 
-    # 3. Guess from the keyword table (first match wins).
+    # 2. Creature keywords first (head of AUTO_TEMPLATE_RULES).
     text = " ".join([
         str(field or ""),
         str(theme or ""),
@@ -132,13 +164,28 @@ def resolve_scene(scene: dict, theme: str = "", field: str = "",
         str(scene.get("subtitle_text", "")),
     ]).lower()
     script_field = str(field or "")
-    for name, fields, keywords in AUTO_TEMPLATE_RULES:
+    for name, fields, keywords in CREATURE_TEMPLATE_RULES:
         if fields and script_field and not any(f in script_field for f in fields):
             continue
         if any(kw.lower() in text for kw in keywords):
             return "polygon", [name]
 
-    # 4. No guess -> moviepy.
+    # 3. Other living creatures (no template) and generic creature
+    #    keywords only -> moviepy, before the remaining keyword rules.
+    merged = {**scene, "theme": theme or scene.get("theme", "")}
+    if scene_has_living_creature(merged):
+        if not quiet:
+            print(f"⚠️ {prefix}生き物キーワードを含むため MoviePy にフォールバックします。")
+        return "moviepy", []
+
+    # 4. Guess from the rest of the keyword table (first match wins).
+    for name, fields, keywords in AUTO_TEMPLATE_RULES[len(CREATURE_TEMPLATE_RULES):]:
+        if fields and script_field and not any(f in script_field for f in fields):
+            continue
+        if any(kw.lower() in text for kw in keywords):
+            return "polygon", [name]
+
+    # 5. No guess -> moviepy.
     return "moviepy", []
 
 
