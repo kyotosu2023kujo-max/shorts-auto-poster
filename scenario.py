@@ -523,22 +523,56 @@ def _strip_code_fence(text: str) -> str:
     return text
 
 
+def _strip_additional_properties(obj):
+    """JSONスキーマから additionalProperties を再帰的に除去する。
+
+    Scene.polygon_params: Dict[str, Any] があるため
+    DetailedScript.model_json_schema() には additionalProperties: true が
+    1か所含まれる。Gemini Developer API はこれを拒否する（run 51335231730）。
+    除去しても polygon_params は {"type": "object"} として残り、任意の
+    キーを入れられる（additionalProperties 未指定＝制限なし扱い）。
+    """
+    if isinstance(obj, dict):
+        return {k: _strip_additional_properties(v) for k, v in obj.items()
+                if k != "additionalProperties"}
+    if isinstance(obj, list):
+        return [_strip_additional_properties(v) for v in obj]
+    return obj
+
+
+def _build_response_schema() -> Dict[str, Any]:
+    """response_schema に渡す dict スキーマを作る。
+
+    Pydantic モデルを直接渡すと SDK が生成するスキーマに
+    additionalProperties が混ざるため、model_json_schema() から作った
+    dict を掃除して渡す（SDK が $defs をインライン化してくれる）。
+    構造化出力を復活させるためのもの（run 51336460996 は
+    response_schema なしで必須フィールドが返らず検証失敗した）。
+    """
+    return _strip_additional_properties(DetailedScript.model_json_schema())
+
+
 def generate_with_gemini(prompt: str) -> DetailedScript:
     client = genai.Client(api_key=GEMINI_API_KEY)
     # モデル名は実在するものに置き換えてください（要確認）
     models_to_try = ["gemini-3.8-flash", "gemini-3.7-flash"]
     for model_name in models_to_try:
         try:
-            # 注意: response_schema に Pydantic モデルを渡すと、SDK が生成する
+            # 注意: response_schema に Pydantic モデルを直接渡すと、SDK が生成する
             # JSON スキーマに additionalProperties が含まれ、Gemini Developer API
             # が 2026-12-23 現在これを拒否する（run 51335231730 で両モデルとも失敗）。
-            # そのため response_schema は使わず、JSON として受け取ってから
-            # Pydantic で検証する（judge_thumbnail.py / judge_video.py と同じ方式）。
+            # そのため model_json_schema() から additionalProperties を除去した
+            # dict スキーマを渡す。構造化出力の強制力はこれで復活する
+            # （response_schema を外すと run 51336460996 のように必須フィールドが
+            # 返らず検証失敗する）。パースは response.parsed に頼らず
+            # JSON 手動パース＋検証のまま（judge_thumbnail.py / judge_video.py
+            # と同じ方式で、フェンス付きでも拾える）。
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config={
                     "response_mime_type": "application/json",
+                    "response_schema": _build_response_schema(),
                     "seed": random.randint(1, 10000000),
                 },
             )
