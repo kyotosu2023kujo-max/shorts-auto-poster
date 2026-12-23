@@ -72,10 +72,16 @@ async function launchBrowser() {
     return puppeteer.launch({ executablePath: chromePath, headless: true, args });
   }
   // CI: full puppeteer downloads Chrome for Testing itself.
+  // Headless CI runners have no GPU, so WebGL needs the SwiftShader
+  // software renderer. Chrome 128+ gates software WebGL behind
+  // --enable-unsafe-swiftshader; without it the GL context is Disabled
+  // and THREE.js fails ("A WebGL context could not be created").
   const puppeteer = require('puppeteer');
   return puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--force-device-scale-factor=1'],
+    args: ['--no-sandbox', '--disable-dev-shm-usage',
+      '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+      '--hide-scrollbars', '--force-device-scale-factor=1'],
   });
 }
 
