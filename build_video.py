@@ -100,6 +100,8 @@ DEFAULT_CONFIG = {
     "cut_interval_seconds": 3.0,       # シーン内カットの間隔（秒）。2〜4秒が目安
     "zoom_punch_ratio": 0.12,          # 強調語でのズームパンチの倍率
     "zoom_punch_duration": 0.7,        # ズームパンチの長さ（秒）
+    "zoom_step_ratio": 0.04,           # カットごとの交互ズームの倍率（従来ハードコード）
+    "zoom_ramp_duration": 0.3,         # ベースのズーム倍率の切替をなだらかにする時間（秒）
     "subtitle_pop_in_duration": 0.15,  # 字幕のポップイン（フェードイン）の長さ（秒）
     "subtitle_highlight_color": "cyan",# 字幕の強調語ハイライト色
     "title_card_enabled": True,        # 冒頭タイトルカードの表示
@@ -562,47 +564,108 @@ def generate_spectrum_overlay(
     return clip.set_duration(duration)
 
 
+def _make_zoom_scale_fn(levels, ramp_duration):
+    """区間ごとの目標倍率 levels=[(開始, 終了, 倍率), ...] から、
+    時刻 t におけるズーム倍率を返す関数を作る。
+    境界ではランプ幅だけコサイン曲線でなだらかにつなぐ。
+    ランプの半幅は「ランプ幅の半分」「前後の区間の長さの半分」の
+    小さい方にし、短い区間でもランプが重ならないようにする。"""
+    bounds = []
+    for i in range(1, len(levels)):
+        b = levels[i][0]
+        s_prev = levels[i - 1][2]
+        s_next = levels[i][2]
+        if s_prev == s_next:
+            continue
+        prev_len = levels[i - 1][1] - levels[i - 1][0]
+        next_len = levels[i][1] - levels[i][0]
+        h = min(ramp_duration / 2.0, prev_len / 2.0, next_len / 2.0)
+        if h <= 0:
+            continue
+        bounds.append((b, s_prev, s_next, h))
+
+    def scale_at(t):
+        for b, s_prev, s_next, h in bounds:
+            if b - h <= t <= b + h:
+                x = (t - (b - h)) / (2.0 * h)
+                w = 0.5 - 0.5 * math.cos(math.pi * x)
+                return s_prev + (s_next - s_prev) * w
+        for a, e, s in levels:
+            if a <= t < e:
+                return s
+        return levels[-1][2] if levels else 1.0
+
+    return scale_at
+
+
+def _zoom_frame(frame, scale):
+    """フレームを scale 倍に拡大し、中央を元のサイズにクロップする。
+    scale が 1.0 ならそのまま返す。"""
+    if scale <= 1.0 + 1e-9:
+        return frame
+    img = Image.fromarray(frame)
+    w, h = img.size
+    nw, nh = int(round(w * scale)), int(round(h * scale))
+    resized = img.resize((nw, nh), Image.Resampling.LANCZOS)
+    x0 = (nw - w) // 2
+    y0 = (nh - h) // 2
+    return np.asarray(resized.crop((x0, y0, x0 + w, y0 + h)))
+
+
 def build_scene_video(bg_clip, duration: float, narration: str, emphasis_words: list):
     """シーンの背景映像を作る。MoviePyの範囲でのテンプレート強化：
     - 2〜4秒ごとの細かいカット（交互にわずかにズームを変えてカット感を出す）
     - 強調語のタイミングで軽くズームインするズームパンチ
+    カクカク修正（2026-12-23）：従来は区間ごとに _zoomed_segment で
+    一定倍率にし、区間の境目で倍率が1フレームで4%・12%変わるため、
+    背景が3秒ごと＋強調語のたびにジャンプして見えていた（実動画で測定し、
+    境界の前後フレームの最適倍率が 1.04/0.96・1.12/1.08/0.93/0.90 と
+    コードの倍率に一致することを確認）。区間を切り分けてつなぐのをやめ、
+    シーン全体に1本の連続したズーム（ケン・バーンズ風）を掛ける。
+    ベースの交互ズーム（4%）は境界をコサイン曲線でなだらかにつなぎ、
+    ズームパンチ（12%）は区間ではなく強調語を中心としたなめらかな
+    コサインの山（パルス）として加算する。どちらも1フレームでの段差を
+    作らない。テンポ感（3秒ごとのうねり・強調語での寄り）は残す。
     """
     cut_interval = CONFIG.get("cut_interval_seconds", CONFIG.get("max_cut_duration", 3.0))
     punch_ratio = CONFIG.get("zoom_punch_ratio", 0.12)
     punch_duration = CONFIG.get("zoom_punch_duration", 0.7)
+    step_ratio = CONFIG.get("zoom_step_ratio", 0.04)
+    ramp_duration = CONFIG.get("zoom_ramp_duration", 0.3)
     punch_times = find_emphasis_times(narration, emphasis_words, duration, punch_duration)
 
-    # カット境界とパンチ区間の境界を集める
-    bounds = {0.0, float(duration)}
-    t = cut_interval
+    # ベース：3秒ごとの交互ズーム（1.00 / 1.00+step_ratio）。境界はコサインでつなぐ。
+    base_levels = []
+    t = 0.0
+    idx = 0
     while t < duration:
-        bounds.add(round(t, 2))
-        t += cut_interval
-    for c in punch_times:
-        bounds.add(round(max(0.0, c - punch_duration / 2), 2))
-        bounds.add(round(min(duration, c + punch_duration / 2), 2))
-    points = sorted(b for b in bounds if 0 <= b <= duration)
-
-    segments = []
-    for idx in range(len(points) - 1):
-        a, b = points[idx], points[idx + 1]
-        if b - a < 0.05:
-            continue
-        seg = bg_clip.subclip(a, b)
-        mid = (a + b) / 2
-        in_punch = any(abs(mid - c) <= punch_duration / 2 + 0.01 for c in punch_times)
-        if in_punch:
-            seg = _zoomed_segment(seg, punch_ratio)
-        elif idx % 2 == 1:
-            # カット感を出すためのわずかなズーム（交互）
-            seg = _zoomed_segment(seg, 0.04)
-        segments.append(seg)
-
-    if not segments:
+        nxt = min(t + cut_interval, duration)
+        if nxt - t < 0.05:
+            break
+        scale = 1.0 + step_ratio if idx % 2 == 1 else 1.0
+        base_levels.append((t, nxt, scale))
+        t = nxt
+        idx += 1
+    if not base_levels:
         return bg_clip
-    if len(segments) == 1:
-        return segments[0]
-    return concatenate_videoclips(segments, method="compose")
+    base_at = _make_zoom_scale_fn(base_levels, ramp_duration)
+
+    def scale_at(t):
+        s = base_at(t)
+        # ズームパンチ：強調語を中心としたなめらかなコサインの山。
+        # 両端で微分が0になるので、パンチの出入りにも段差ができない。
+        half = punch_duration / 2.0
+        for c in punch_times:
+            if c - half <= t <= c + half:
+                x = (t - (c - half)) / punch_duration
+                bump = 0.5 - 0.5 * math.cos(2.0 * math.pi * x)
+                s *= (1.0 + punch_ratio * bump)
+        return s
+
+    def _apply_zoom(get_frame, t):
+        return _zoom_frame(get_frame(t), scale_at(t))
+
+    return bg_clip.fl(_apply_zoom)
 
 
 def _wrap_text(text: str, width: int) -> str:
