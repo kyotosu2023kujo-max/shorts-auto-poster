@@ -112,7 +112,17 @@ jobs:
         run: |
           python build_thumbnail.py
 
-      # --- 4c. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
+      # --- 4c. 再生回数・エンゲージメント予想（公開前に prediction.json を出す） ---
+      # 失敗しても投稿は止めない。サムネイル審査 (thumbnail_judgement.json)・
+      # 動画審査 (judge_result.json) があればスコアも読む。無ければ台本だけで予想する。
+      - name: Predict Views
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        run: |
+          python performance/predict_views.py --scenario pending_scenario.json --out prediction.json || printf '{"model_version":"performance-v1.0","error":"prediction failed"}\n' > prediction.json
+          cat prediction.json
+
+      # --- 4d. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
       # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
       # ストックはアーティファクトのみにする。
       - name: Stock Video as Artifact
@@ -124,9 +134,10 @@ jobs:
             output_shorts.mp4
             thumbnail.png
             judge_result.json
+            prediction.json
           retention-days: 90
 
-      # --- 4d. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
+      # --- 4e. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
       - name: Upload to YouTube
         if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
