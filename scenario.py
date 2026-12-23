@@ -512,22 +512,37 @@ def build_prompt(theme: str, tone: str, angle: str, style: Dict[str, str],
 # ------------------------------------------------------------
 # 生成
 # ------------------------------------------------------------
+def _strip_code_fence(text: str) -> str:
+    """JSONの前後についた ```json フェンスを除去する。"""
+    text = text.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines)
+    return text
+
+
 def generate_with_gemini(prompt: str) -> DetailedScript:
     client = genai.Client(api_key=GEMINI_API_KEY)
     # モデル名は実在するものに置き換えてください（要確認）
     models_to_try = ["gemini-3.8-flash", "gemini-3.7-flash"]
     for model_name in models_to_try:
         try:
+            # 注意: response_schema に Pydantic モデルを渡すと、SDK が生成する
+            # JSON スキーマに additionalProperties が含まれ、Gemini Developer API
+            # が 2026-12-23 現在これを拒否する（run 51335231730 で両モデルとも失敗）。
+            # そのため response_schema は使わず、JSON として受け取ってから
+            # Pydantic で検証する（judge_thumbnail.py / judge_video.py と同じ方式）。
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config={
                     "response_mime_type": "application/json",
-                    "response_schema": DetailedScript,
                     "seed": random.randint(1, 10000000),
                 },
             )
-            return response.parsed
+            return DetailedScript.model_validate(json.loads(_strip_code_fence(response.text)))
         except Exception as e:
             print(f"⚠️ {model_name} での生成失敗: {e}。次を試行します...")
     raise RuntimeError("利用可能な全Geminiモデルで台本生成に失敗しました。")
