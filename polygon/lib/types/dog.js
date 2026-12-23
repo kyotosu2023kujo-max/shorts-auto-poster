@@ -1,12 +1,17 @@
 // dog.js — sitting dog, tail wagging, floppy ears.
 // Plain browser JavaScript: no imports/exports, no Date.now(), no
 // Math.random(). Deterministic randomness via api.rnd(seed).
-// Faceless low-poly silhouette: floppy ears + snout + wagging tail.
+// Low-poly silhouette: floppy ears + snout + wagging tail.
+// Two small dark bead eyes only, no other facial features.
 //
 // Params (all optional; empty params draws a dog at centre):
 //   x             horizontal position     default 0 (clamped to |x| <= 2.6)
 //   scale         overall size            default 1
 //   color         body color              default 0xB07A45 (brown)
+//   eye_size      eye radius              default 0.09
+//   eye_dx        eye offset from centre  default 0.23
+//   eye_dy        eye height above head centre  default 0.12
+//   eye_color     eye color               default 0x1A1A1A
 //   camera_motion 'zoom_in' | 'zoom_out' | 'static'   default 'zoom_in'
 
 window.PolygonTemplates = window.PolygonTemplates || {};
@@ -35,9 +40,9 @@ window.PolygonTemplates.dog = (function () {
     body.scale.set(1, 1.1, 0.9);
     body.position.y = 1.0;
     g.add(body);
-    var belly = new THREE.Mesh(new THREE.SphereGeometry(0.58, 8, 6), bellyMat);
+    var belly = new THREE.Mesh(new THREE.SphereGeometry(0.58, 12, 10), bellyMat);
     belly.scale.set(0.9, 1.05, 0.5);
-    belly.position.set(0, 0.9, 0.5);
+    belly.position.set(0, 0.9, 0.57);
     g.add(belly);
     // front paws
     [-0.38, 0.38].forEach(function (px) {
@@ -50,6 +55,18 @@ window.PolygonTemplates.dog = (function () {
     var head = new THREE.Mesh(new THREE.SphereGeometry(0.6, 8, 6), mat);
     head.position.y = 2.3;
     g.add(head);
+    // small dark bead eyes on the face, above the snout
+    var eyeColor = (P.eye_color != null) ? P.eye_color : 0x1A1A1A;
+    var eyeR = (P.eye_size != null && P.eye_size > 0) ? +P.eye_size : 0.09;
+    var eyeDx = (P.eye_dx != null) ? +P.eye_dx : 0.23;
+    var eyeDy = (P.eye_dy != null) ? +P.eye_dy : 0.12;
+    var eyeMat = new THREE.MeshStandardMaterial({ color: eyeColor, roughness: 0.6, flatShading: true });
+    [-1, 1].forEach(function (s) {
+      var eye = new THREE.Mesh(new THREE.SphereGeometry(eyeR, 8, 6), eyeMat);
+      eye.scale.set(1, 1, 0.55);
+      eye.position.set(s * eyeDx, 2.3 + eyeDy, 0.49);
+      g.add(eye);
+    });
     // snout + nose
     var snout = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.35, 0.5), mat);
     snout.position.set(0, 2.15, 0.5);

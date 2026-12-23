@@ -1,12 +1,17 @@
 // cat.js — sitting cat, tail swishing slowly.
 // Plain browser JavaScript: no imports/exports, no Date.now(), no
 // Math.random(). Deterministic randomness via api.rnd(seed).
-// Faceless low-poly silhouette: ears + curled tail read as "cat".
+// Low-poly silhouette: ears + curled tail read as "cat"; two small dark
+// bead eyes only, no other facial features.
 //
 // Params (all optional; empty params draws a cat at centre):
 //   x             horizontal position     default 0 (clamped to |x| <= 2.6)
 //   scale         overall size            default 1
 //   color         body color              default 0xE8913A (ginger)
+//   eye_size      eye radius              default 0.09
+//   eye_dx        eye offset from centre  default 0.25
+//   eye_dy        eye height above head centre  default 0.08
+//   eye_color     eye color               default 0x1A1A1A
 //   camera_motion 'zoom_in' | 'zoom_out' | 'static'   default 'zoom_in'
 
 window.PolygonTemplates = window.PolygonTemplates || {};
@@ -34,10 +39,11 @@ window.PolygonTemplates.cat = (function () {
     body.scale.set(1, 1.15, 0.85);
     body.position.y = 0.95;
     g.add(body);
-    // lighter belly patch at the front
-    var belly = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), bellyMat);
+    // lighter belly patch at the front (higher segment count so the top
+    // edge reads as a smooth curve, not a faceted V notch)
+    var belly = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), bellyMat);
     belly.scale.set(0.9, 1.1, 0.5);
-    belly.position.set(0, 0.85, 0.45);
+    belly.position.set(0, 0.85, 0.48);
     g.add(belly);
     // front paws
     [-0.35, 0.35].forEach(function (px) {
@@ -50,6 +56,18 @@ window.PolygonTemplates.cat = (function () {
     var head = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), mat);
     head.position.y = 2.25;
     g.add(head);
+    // small dark bead eyes on the face, one on each side of the head
+    var eyeColor = (P.eye_color != null) ? P.eye_color : 0x1A1A1A;
+    var eyeR = (P.eye_size != null && P.eye_size > 0) ? +P.eye_size : 0.09;
+    var eyeDx = (P.eye_dx != null) ? +P.eye_dx : 0.25;
+    var eyeDy = (P.eye_dy != null) ? +P.eye_dy : 0.08;
+    var eyeMat = new THREE.MeshStandardMaterial({ color: eyeColor, roughness: 0.6, flatShading: true });
+    [-1, 1].forEach(function (s) {
+      var eye = new THREE.Mesh(new THREE.SphereGeometry(eyeR, 8, 6), eyeMat);
+      eye.scale.set(1, 1, 0.55);
+      eye.position.set(s * eyeDx, 2.25 + eyeDy, 0.52);
+      g.add(eye);
+    });
     // triangular ears (+ pink inner ear)
     var earGeo = new THREE.ConeGeometry(0.28, 0.5, 4);
     var innerGeo = new THREE.ConeGeometry(0.15, 0.3, 4);
