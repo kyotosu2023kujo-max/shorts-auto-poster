@@ -1,6 +1,9 @@
-name: Shorts Production Pipeline with Human Review
+name: Shorts Production Pipeline
 
 on:
+  schedule:
+    # 毎日 UTC 22:00 = 日本時間 7:00 に台本生成フェーズを自動実行
+    - cron: '0 22 * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -16,6 +19,7 @@ on:
 jobs:
   process:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -25,6 +29,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      # --- 1b. Node.js とポリゴン描画用ブラウザのセットアップ（フェーズ1） ---
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: polygon/package-lock.json
+
+      - name: Cache Puppeteer browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('polygon/package-lock.json') }}
+
+      - name: Install polygon dependencies
+        working-directory: polygon
+        run: npm ci
+        # puppeteer（フル版）が Chrome for Testing を自動ダウンロードする。
+        # 試作の /opt/meta-chromium/chrome や hatch-webgl フラグはこのVM専用のため使わない。
+        # build_video.py が内部で `node polygon/render.js` を呼ぶため、Node.jsがPATHにあることが条件。
 
       # --- 1. ffmpeg および日本語フォントのインストール ---
       - name: Install ffmpeg and Fonts
@@ -44,13 +69,14 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          AMAZON_TRACKING_ID: ${{ secrets.AMAZON_TRACKING_ID }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
-          # スクリプト実行前に最新の変更を安全に取り込む
-          git pull origin main --rebase || true
-          
+          # ※ mainの取り込み（git pull origin main --rebase）は、viral-modeとmainの
+          # 両方で同じファイルが変わっているとコンフリクトして台本生成が壊れるため削除。
+          # チェックアウト時点のブランチの内容でそのまま実行する。
           python generate_and_notify.py
           
           # 生成・更新された成果物をコミットしてプッシュ
@@ -58,18 +84,90 @@ jobs:
           git commit -m "Auto: Update scenario and artifacts" || exit 0
           git push
 
-      # --- 4. 【フェーズ2】動画構築 & YouTube自動投稿 ---
-      - name: Build Video & Upload
-        if: "${{ github.event.inputs.action == 'build_and_upload' }}"
+      # --- 4. 【フェーズ2】動画構築 & ストック & YouTube投稿 ---
+      - name: Build Video
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python build_video.py
+
+      # --- 4a. 動画審査（却下でも再描画はしない。人の判断を促す） ---
+      - name: Judge Video
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python judge_video.py output_shorts.mp4 --output judge_result.json || true
+          cat judge_result.json
+
+      # --- 4b. サムネイル生成（失敗しても動画投稿は止めない） ---
+      # build_main の中で既に冒頭表示用のサムネイルを作っているため、
+      # ある場合は作り直さずそれを使う（--skip-if-exists）。
+      - name: Generate Thumbnail
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        run: |
+          python build_thumbnail.py --skip-if-exists
+
+      # --- 4b2. サムネイル審査（却下なら最大2回バリエーションを作り直す） ---
+      # 判定は「視聴者が押したくなるか」と「人の手で作られたように見えるか」の2指標。
+      # 2回作り直しても通らなければ最良のものを採用し、Discordに人の目での
+      # 確認を促す。審査自体が失敗しても動画投稿は止めない。
+      # 採用したサムネイルで動画の冒頭（thumbnail_intro.json の秒数分）を差し替える。
+      # Predict Views（4c）の前に置く。Predict Views は thumbnail_judgement.json
+      # があればスコアを読むため。
+      - name: Judge Thumbnail
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python judge_thumbnail.py thumbnail.png --patch-video output_shorts.mp4
+
+      # --- 4c. 再生回数・エンゲージメント予想（公開前に prediction.json を出す） ---
+      # 失敗しても投稿は止めない。サムネイル審査 (thumbnail_judgement.json)・
+      # 動画審査 (judge_result.json) があればスコアも読む。無ければ台本だけで予想する。
+      - name: Predict Views
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        run: |
+          python performance/predict_views.py --scenario pending_scenario.json --out prediction.json || printf '{"model_version":"performance-v1.0","error":"prediction failed"}\n' > prediction.json
+          cat prediction.json
+
+      # --- 4d. 動画をストック（GitHubアーティファクトへ保存・90日間） ---
+      # GoogleドライブとYouTubeは無料試用期間が過ぎて使えないため、
+      # ストックはアーティファクトのみにする。
+      - name: Stock Video as Artifact
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-video-${{ github.run_id }}
+          path: |
+            output_shorts.mp4
+            thumbnail.png
+            thumbnail_meta.json
+            thumbnail_judgement.json
+            judge_result.json
+            prediction.json
+          retention-days: 90
+
+      # --- 4e. YouTubeへ投稿（無料試用期間が過ぎて使えないため、失敗しても止めない） ---
+      - name: Upload to YouTube
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_TRACKING_ID: ${{ secrets.AMAZON_TRACKING_ID }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          python build_video.py
           python upload_youtube.py
