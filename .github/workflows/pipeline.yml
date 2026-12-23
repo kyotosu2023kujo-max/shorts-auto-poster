@@ -106,11 +106,29 @@ jobs:
           cat judge_result.json
 
       # --- 4b. サムネイル生成（失敗しても動画投稿は止めない） ---
+      # build_main の中で既に冒頭表示用のサムネイルを作っているため、
+      # ある場合は作り直さずそれを使う（--skip-if-exists）。
       - name: Generate Thumbnail
         if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
         run: |
-          python build_thumbnail.py
+          python build_thumbnail.py --skip-if-exists
+
+      # --- 4b2. サムネイル審査（却下なら最大2回バリエーションを作り直す） ---
+      # 判定は「視聴者が押したくなるか」と「人の手で作られたように見えるか」の2指標。
+      # 2回作り直しても通らなければ最良のものを採用し、Discordに人の目での
+      # 確認を促す。審査自体が失敗しても動画投稿は止めない。
+      # 採用したサムネイルで動画の冒頭（thumbnail_intro.json の秒数分）を差し替える。
+      # Predict Views（4c）の前に置く。Predict Views は thumbnail_judgement.json
+      # があればスコアを読むため。
+      - name: Judge Thumbnail
+        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python judge_thumbnail.py thumbnail.png --patch-video output_shorts.mp4
 
       # --- 4c. 再生回数・エンゲージメント予想（公開前に prediction.json を出す） ---
       # 失敗しても投稿は止めない。サムネイル審査 (thumbnail_judgement.json)・
@@ -133,6 +151,8 @@ jobs:
           path: |
             output_shorts.mp4
             thumbnail.png
+            thumbnail_meta.json
+            thumbnail_judgement.json
             judge_result.json
             prediction.json
           retention-days: 90
