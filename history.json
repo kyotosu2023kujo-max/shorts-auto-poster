@@ -1479,5 +1479,37 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "7割失敗しても年俸数億円になる確率の罠 #Shorts",
+    "theme": "プロ野球の打率3割のすごさを確率と統計で解き明かす",
+    "field": "統計",
+    "key_facts": [
+      "打率3割と平凡な2割5分の差は、1ヶ月でわずかヒット2本分の差しかない",
+      "打率3割の一流打者でも、確率論的に年間で20打席連続ノーヒットが必然的に発生する",
+      "人間の反応速度的に投球を完璧に見切ることは不可能で、3割達成にはBABIP（打球運）の奇跡が不可欠"
+    ],
+    "angle": "統計・確率のトリック",
+    "tone": "驚き",
+    "hook": "7割も僕を打ち損ねる男が年俸数億の現実",
+    "hook_type": "数字の衝撃",
+    "emotion": "驚き",
+    "comment_prompt": "最近のあなたの仕事や勉強の成功率は何割くらい？コメントで教えて！",
+    "ending_type": "comment",
+    "opening_line": "7割も僕を打ち損ねる男が年俸数億の現実。",
+    "style": {
+      "語り口": "友人に話す口調",
+      "構成": "カウントダウン",
+      "視点": "モノや動物の視点",
+      "結末": "行動提案",
+      "長さ": "55秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
