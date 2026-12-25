@@ -1,115 +1,156 @@
 {
-  "title": "周りが間違うと自分の目も狂う同調の罠 #Shorts",
-  "theme": "アッシュの同調実験と集団同調バイアス",
+  "title": "95％の正解を捨てて集団自爆する脳のバグ #Shorts",
+  "theme": "全員が間違えたと知ると自分の正解を捨ててしまう同調バイアス",
   "field": "大衆心理",
   "key_facts": [
-    "誰が見ても明白な長さの誤りでも、周囲全員が間違えると75%の人が一度は誤答に同調する",
-    "異なる答えを出す味方がたった1人いるだけで同調率は4分の1に激減する",
-    "脳機能測定の結果、周囲に同調した人は嘘をついたのではなく視覚野レベルで本当に誤答通りに見えていた"
+    "正解率95%の超簡単な問題でも、周囲全員が誤答したと聞くだけで7割以上の人が誤答に乗り換える",
+    "脳スキャンの結果、他人に合わせた人は嘘をついたのではなく脳の認識エリア自体が書き換わっている",
+    "味方がたった1人いるだけで、この集団同調による誤答率は4分の1にまで激減する",
+    "「自分だけは流されない」と思っている人ほど集団と同じ認知バイアスにハマっている"
   ],
-  "angle": "体験設計の秘密",
-  "hook": "周りと違う答え、不安になったことない？",
+  "angle": "予想外の回答",
+  "hook": "全員と違う答えで焦ったことない？",
   "hook_type": "共感の問いかけ",
-  "emotion": "好奇心",
-  "comment_prompt": "周り全員が堂々と間違った選択をしたとき、あなたは自分の意見を貫けますか？",
-  "ending_type": "twist",
-  "opening_line": "周りと違う答え、不安になったことない？明らかに長さの違う直線を見比べるだけの単純な視覚テストで、ある奇妙な実験が行われました。",
+  "emotion": "笑い",
+  "comment_prompt": "周りに流されて失敗した恥ずかしい経験はありますか？",
+  "ending_type": "loop",
+  "opening_line": "全員と違う答えで焦ったことない？",
   "scenes": [
     {
-      "narration": "周りと違う答え、不安になったことない？明らかに長さの違う直線を見比べるだけの単純な視覚テストで、ある奇妙な実験が行われました。",
+      "narration": "全員と違う答えで焦ったことない？緊急速報です。あなたの脳は、他人の間違いに秒速で屈服します。",
       "visual_search_queries": [
-        "psychology experiment classroom",
-        "optical illusion lines"
+        "breaking news studio",
+        "confused person thinking"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "周りと違う答え、不安じゃない？",
+      "subtitle_text": "他人のミスに屈服する脳",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "不安",
-        "奇妙な実験"
+        "緊急速報",
+        "屈服"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "サクラの参加者全員がわざと間違えると、被験者の75パーセントが自分の目を疑い、明らかな誤答に合わせてしまったのです。",
+      "narration": "心理実験で正解率95パーセントの超簡単クイズを出題。「周りの全員がBを選んだ」と偽の途中経過を伝えます。",
       "visual_search_queries": [
-        "group of people looking same direction",
-        "confused person in crowd"
+        "psychology experiment test",
+        "multiple choice quiz"
       ],
       "camera_motion": "static",
-      "subtitle_text": "75％が明らかな誤答に同調",
+      "subtitle_text": "正解率95％の簡単クイズ",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "75パーセント",
-        "誤答"
+        "95パーセント",
+        "全員がB"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "しかし、間違えない味方がたった一人存在するだけで、この誤答への同調率は一気に4分の1にまで激減しました。",
+      "narration": "すると信じられないことに、実に7割以上の人間が自分の正しい答えを捨て、大間違いのBに乗り換えたのです。",
       "visual_search_queries": [
-        "one person standing out from crowd",
-        "courageous person speaking"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "味方1人で同調率は4分の1へ",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "たった一人",
-        "激減"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "さらに脳スキャンでは、同調した人は妥協したのではなく、視覚野の活動自体が歪んで本当にそう見えていたと判明します。",
-      "visual_search_queries": [
-        "human brain scan glowing",
-        "neurology visualization"
+        "crowd looking same direction",
+        "person changing mind funny"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "脳の視覚野自体が歪んでいた",
+      "subtitle_text": "7割が答えを捨てて自爆",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "脳スキャン",
-        "視覚野"
+        "7割以上",
+        "大間違い"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "人間は正しさより集団の安心を選ぶ生き物です。あなたが今信じる正解も、隣の誰かの錯覚かもしれません。",
+      "narration": "さらに驚くべきは脳の反応です。嘘をついて合わせたのではなく、脳の認識エリア自体がBを正解だと誤認していました。",
       "visual_search_queries": [
-        "busy city crowd silhouette",
-        "mysterious person looking back"
+        "human brain scan fmri",
+        "glowing neural network"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "その正解、誰かの錯覚かも？",
-      "subtitle_color": "white",
-      "subtitle_position": "center",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "脳が勝手に書き換わる",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "集団の安心",
-        "錯覚"
+        "脳の認識エリア",
+        "誤認"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "解決策は簡単で、同じ意見の味方がたった1人いるだけで、この同調ミスは4分の1に激減します。",
+      "visual_search_queries": [
+        "two people nodding agreement",
+        "thumbs up support"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "味方が1人いれば激減",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "味方がたった1人",
+        "4分の1"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "ニュースをお聞きのあなた、「自分は流されない」と笑っていませんか？",
+      "visual_search_queries": [
+        "smug smiling person camera",
+        "skeptical look"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "自分は流されない派？",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "流されない",
+        "笑って"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "その根拠なき自信こそ、全員が共通して抱く最大の錯覚です。だからこそ聞きますが、全員と違う答えで焦ったことない？",
+      "visual_search_queries": [
+        "group of people pointing",
+        "loop question concept"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "それこそ最大の錯覚です",
+      "subtitle_color": "cyan",
+      "subtitle_position": "center",
+      "screen_effect": "flash",
+      "is_hook": false,
+      "emphasis_words": [
+        "最大の錯覚",
+        "全員と違う答え"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -117,9 +158,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "影響力の武器[第三版] なぜ、人は動かされるのか（ロバート・B・チャルディーニ著）",
-    "hook_comment": "周りの意見に流されて後悔した経験、ありますか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%E8%91%97%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "影響力の武器[第三版]: なぜ、人は動かされるのか（ロバート・B・チャルディーニ）",
+    "hook_comment": "「自分だけは絶対流されない！」と自信満々な人ほど危ない理由、心当たりありませんか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%3A%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }
