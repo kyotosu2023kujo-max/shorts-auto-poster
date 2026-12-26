@@ -1576,5 +1576,37 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "大容量パックで逆に大損するステルス値上げの罠 #Shorts",
+    "theme": "大容量パック・増量表示の裏に隠された実質値上げの罠",
+    "field": "経済",
+    "key_facts": [
+      "価格を据え置いたまま容量だけを削るシュリンクフレーションが横行している",
+      "「10%増量」と謳われていても過去の容量削減分を戻しただけで元より割高なケースがある",
+      "人間の脳は値札の数字に強く反応し1グラムあたりの実質単価を見落とす心理特性がある"
+    ],
+    "angle": "致命的リスク",
+    "tone": "怒り・モヤモヤ",
+    "hook": "特大パック買うと、君それ大損してるよ！",
+    "hook_type": "損得の警告",
+    "emotion": "怒り・モヤモヤ",
+    "comment_prompt": "最近「中身減ったな」とモヤモヤした商品、何かある？",
+    "ending_type": "loop",
+    "opening_line": "特大パック買うと、君それ大損してるよ！なんで大容量がお得に見えるか分かる？",
+    "style": {
+      "語り口": "友人に話す口調",
+      "構成": "Q&A",
+      "視点": "視聴者本人",
+      "結末": "ループ",
+      "長さ": "50秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]

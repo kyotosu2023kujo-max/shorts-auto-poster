@@ -1,156 +1,115 @@
 {
-  "title": "95％の正解を捨てて集団自爆する脳のバグ #Shorts",
-  "theme": "全員が間違えたと知ると自分の正解を捨ててしまう同調バイアス",
-  "field": "大衆心理",
+  "title": "大容量パックで逆に大損するステルス値上げの罠 #Shorts",
+  "theme": "大容量パック・増量表示の裏に隠された実質値上げの罠",
+  "field": "経済",
   "key_facts": [
-    "正解率95%の超簡単な問題でも、周囲全員が誤答したと聞くだけで7割以上の人が誤答に乗り換える",
-    "脳スキャンの結果、他人に合わせた人は嘘をついたのではなく脳の認識エリア自体が書き換わっている",
-    "味方がたった1人いるだけで、この集団同調による誤答率は4分の1にまで激減する",
-    "「自分だけは流されない」と思っている人ほど集団と同じ認知バイアスにハマっている"
+    "価格を据え置いたまま容量だけを削るシュリンクフレーションが横行している",
+    "「10%増量」と謳われていても過去の容量削減分を戻しただけで元より割高なケースがある",
+    "人間の脳は値札の数字に強く反応し1グラムあたりの実質単価を見落とす心理特性がある"
   ],
-  "angle": "予想外の回答",
-  "hook": "全員と違う答えで焦ったことない？",
-  "hook_type": "共感の問いかけ",
-  "emotion": "笑い",
-  "comment_prompt": "周りに流されて失敗した恥ずかしい経験はありますか？",
+  "angle": "致命的リスク",
+  "hook": "特大パック買うと、君それ大損してるよ！",
+  "hook_type": "損得の警告",
+  "emotion": "怒り・モヤモヤ",
+  "comment_prompt": "最近「中身減ったな」とモヤモヤした商品、何かある？",
   "ending_type": "loop",
-  "opening_line": "全員と違う答えで焦ったことない？",
+  "opening_line": "特大パック買うと、君それ大損してるよ！なんで大容量がお得に見えるか分かる？",
   "scenes": [
     {
-      "narration": "全員と違う答えで焦ったことない？緊急速報です。あなたの脳は、他人の間違いに秒速で屈服します。",
+      "narration": "特大パック買うと、君それ大損してるよ！なんで大容量がお得に見えるか分かる？実は計算された罠なんだ。",
       "visual_search_queries": [
-        "breaking news studio",
-        "confused person thinking"
+        "supermarket shopping cart",
+        "confused customer grocery"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "他人のミスに屈服する脳",
+      "subtitle_text": "大容量で大損する罠！",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "緊急速報",
-        "屈服"
+        "大損",
+        "罠"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "心理実験で正解率95パーセントの超簡単クイズを出題。「周りの全員がBを選んだ」と偽の途中経過を伝えます。",
+      "narration": "答えは容器の底上げ。企業は値上げで客が離れるのを防ぐため、価格を据え置いて容量だけ密かに2割も削ってる。",
       "visual_search_queries": [
-        "psychology experiment test",
-        "multiple choice quiz"
+        "food packaging factory",
+        "potato chip bag air"
       ],
       "camera_motion": "static",
-      "subtitle_text": "正解率95％の簡単クイズ",
+      "subtitle_text": "中身だけ2割削減の現実",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "95パーセント",
-        "全員がB"
+        "底上げ",
+        "2割"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "すると信じられないことに、実に7割以上の人間が自分の正しい答えを捨て、大間違いのBに乗り換えたのです。",
+      "narration": "じゃあ新発売の「10％増量」の正体は？実は前回こっそり15％減らした中身を少し戻しただけで、実質値上げなんだ。",
       "visual_search_queries": [
-        "crowd looking same direction",
-        "person changing mind funny"
+        "sale price tag discount",
+        "grocery shelf promotion"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "7割が答えを捨てて自爆",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "増量の正体は実質値上げ",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "7割以上",
-        "大間違い"
+        "増量",
+        "実質値上げ"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "さらに驚くべきは脳の反応です。嘘をついて合わせたのではなく、脳の認識エリア自体がBを正解だと誤認していました。",
+      "narration": "どうして見抜けないと思う？人間の脳は値札の数字ばかり気にして、1グラムあたりの実質単価を計算しないから。",
       "visual_search_queries": [
-        "human brain scan fmri",
-        "glowing neural network"
+        "human brain thinking concept",
+        "calculator calculating cost"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "脳が勝手に書き換わる",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "グラム単価を見落とす脳",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "脳の認識エリア",
-        "誤認"
+        "数字",
+        "実質単価"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "解決策は簡単で、同じ意見の味方がたった1人いるだけで、この同調ミスは4分の1に激減します。",
+      "narration": "単価を見比べる習慣をつけないと、君は一生お金を奪われて、レジの前でまた叫ぶ羽目になるよ。特大パック買うと、",
       "visual_search_queries": [
-        "two people nodding agreement",
-        "thumbs up support"
+        "frustrated person wallet cash",
+        "supermarket cashier checkout"
       ],
       "camera_motion": "static",
-      "subtitle_text": "味方が1人いれば激減",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "味方がたった1人",
-        "4分の1"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "ニュースをお聞きのあなた、「自分は流されない」と笑っていませんか？",
-      "visual_search_queries": [
-        "smug smiling person camera",
-        "skeptical look"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "自分は流されない派？",
+      "subtitle_text": "君は一生奪われ続ける",
       "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "流されない",
-        "笑って"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "その根拠なき自信こそ、全員が共通して抱く最大の錯覚です。だからこそ聞きますが、全員と違う答えで焦ったことない？",
-      "visual_search_queries": [
-        "group of people pointing",
-        "loop question concept"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "それこそ最大の錯覚です",
-      "subtitle_color": "cyan",
       "subtitle_position": "center",
       "screen_effect": "flash",
       "is_hook": false,
       "emphasis_words": [
-        "最大の錯覚",
-        "全員と違う答え"
+        "単価",
+        "特大パック"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -158,9 +117,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "影響力の武器[第三版]: なぜ、人は動かされるのか（ロバート・B・チャルディーニ）",
-    "hook_comment": "「自分だけは絶対流されない！」と自信満々な人ほど危ない理由、心当たりありませんか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%3A%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "価格の心理学 買いたくなる価格のひみつ（リー・レイ・コールドウェル著）",
+    "hook_comment": "最近パッケージの底上げや中身の減少に気づいてモヤモヤした商品、何かありましたか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E4%BE%A1%E6%A0%BC%E3%81%AE%E5%BF%83%E7%90%86%E5%AD%A6%20%E8%B2%B7%E3%81%84%E3%81%9F%E3%81%8F%E3%81%AA%E3%82%8B%E4%BE%A1%E6%A0%BC%E3%81%AE%E3%81%B2%E3%81%BF%E3%81%A4%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%82%A6%E3%82%A7%E3%83%AB%E8%91%97%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }
