@@ -1,115 +1,156 @@
 {
-  "title": "大容量パックで逆に大損するステルス値上げの罠 #Shorts",
-  "theme": "大容量パック・増量表示の裏に隠された実質値上げの罠",
-  "field": "経済",
+  "title": "行列が全員一斉に止まる衝撃の物理法則 #Shorts",
+  "theme": "行列の先頭が止まった瞬間に後ろ全員が止まる理由（渋滞波と群集流動）",
+  "field": "物理",
   "key_facts": [
-    "価格を据え置いたまま容量だけを削るシュリンクフレーションが横行している",
-    "「10%増量」と謳われていても過去の容量削減分を戻しただけで元より割高なケースがある",
-    "人間の脳は値札の数字に強く反応し1グラムあたりの実質単価を見落とす心理特性がある"
+    "先頭のわずか1秒の停止が時速約20kmの後方への衝撃波（渋滞波）を生み出す",
+    "反応遅延の蓄積により後方へ行くほど停止時間が何倍にも増幅される",
+    "集団が停止する伝播現象は流体力学における音波と全く同じ数式で記述できる",
+    "先頭が動き出しても停止波は消えず、後方はしばらく足止めされ続ける"
   ],
-  "angle": "致命的リスク",
-  "hook": "特大パック買うと、君それ大損してるよ！",
-  "hook_type": "損得の警告",
-  "emotion": "怒り・モヤモヤ",
-  "comment_prompt": "最近「中身減ったな」とモヤモヤした商品、何かある？",
-  "ending_type": "loop",
-  "opening_line": "特大パック買うと、君それ大損してるよ！なんで大容量がお得に見えるか分かる？",
+  "angle": "探求者の異変",
+  "hook": "実はあれ人間が波になる瞬間なんです",
+  "hook_type": "衝撃の事実",
+  "emotion": "感動",
+  "comment_prompt": "行列や渋滞で「前の人早く進んで！」ってイライラした経験ありますか？",
+  "ending_type": "twist",
+  "opening_line": "実はあれ、人間が波になる瞬間なんです。",
   "scenes": [
     {
-      "narration": "特大パック買うと、君それ大損してるよ！なんで大容量がお得に見えるか分かる？実は計算された罠なんだ。",
+      "narration": "実はあれ、人間が波になる瞬間なんです。行列で先頭が止まると後ろ全員が止まる謎を解明しました。",
       "visual_search_queries": [
-        "supermarket shopping cart",
-        "confused customer grocery"
+        "crowd waiting line",
+        "people walking street aerial"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "大容量で大損する罠！",
+      "subtitle_text": "人間が波になる瞬間",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "大損",
-        "罠"
+        "人間が波になる",
+        "全員が止まる"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "答えは容器の底上げ。企業は値上げで客が離れるのを防ぐため、価格を据え置いて容量だけ密かに2割も削ってる。",
+      "narration": "波ってどういうこと？先頭のわずか一秒の停止が、時速二十キロの衝撃波となって後ろへ逆走するんです。",
       "visual_search_queries": [
-        "food packaging factory",
-        "potato chip bag air"
+        "domino effect slow motion",
+        "wave motion water physics"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "中身だけ2割削減の現実",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "時速20kmの衝撃波",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "底上げ",
-        "2割"
+        "時速二十キロ",
+        "衝撃波"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "じゃあ新発売の「10％増量」の正体は？実は前回こっそり15％減らした中身を少し戻しただけで、実質値上げなんだ。",
+      "narration": "後ろはどうなるの？一人一人の反応の遅れが積み重なり、最後尾では停止時間が何倍にも増幅されます。",
       "visual_search_queries": [
-        "sale price tag discount",
-        "grocery shelf promotion"
-      ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "増量の正体は実質値上げ",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "増量",
-        "実質値上げ"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "どうして見抜けないと思う？人間の脳は値札の数字ばかり気にして、1グラムあたりの実質単価を計算しないから。",
-      "visual_search_queries": [
-        "human brain thinking concept",
-        "calculator calculating cost"
+        "traffic jam aerial view",
+        "people stopped walking"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "グラム単価を見落とす脳",
+      "subtitle_text": "停止時間が何倍にも増幅",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "数字",
-        "実質単価"
+        "反応の遅れ",
+        "何倍にも増幅"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "単価を見比べる習慣をつけないと、君は一生お金を奪われて、レジの前でまた叫ぶ羽目になるよ。特大パック買うと、",
+      "narration": "なぜ感動するの？驚くべきことに、この停止の連鎖は空気中を伝わる音波と完全に同じ数式で解けるんですよ。",
       "visual_search_queries": [
-        "frustrated person wallet cash",
-        "supermarket cashier checkout"
+        "sound wave visualization",
+        "mathematics formulas board"
       ],
       "camera_motion": "static",
-      "subtitle_text": "君は一生奪われ続ける",
+      "subtitle_text": "音波と完全に同じ数式",
       "subtitle_color": "yellow",
       "subtitle_position": "center",
       "screen_effect": "flash",
       "is_hook": false,
       "emphasis_words": [
-        "単価",
-        "特大パック"
+        "音波",
+        "同じ数式"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "数式が同じ！？ええ。誰の指示もないのに、何百人もの人間が一つの巨大な生命体のように同調して止まるんです。",
+      "visual_search_queries": [
+        "starling murmuration flocking",
+        "crowd sync movement"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "巨大な生命体の同調",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "生命体",
+        "同調"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "先頭が動けば進める？いいえ、先頭が動き出しても停止の波は残り続ける。全員が繋がっている美しい証拠です。",
+      "visual_search_queries": [
+        "highway congestion moving",
+        "pedestrians crossing forward"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "全員が繋がっている証拠",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "停止の波",
+        "繋がっている"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "素晴らしい連帯ですね！感動して立ち止まって観察してたら、私が渋滞の先頭になって全員止めてました。",
+      "visual_search_queries": [
+        "man standing still crowd",
+        "embarrassed person funny look"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "私が渋滞作ってました",
+      "subtitle_color": "yellow",
+      "subtitle_position": "center",
+      "screen_effect": "flash",
+      "is_hook": false,
+      "emphasis_words": [
+        "感動して立ち止まって",
+        "全員止めてました"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -117,9 +158,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "価格の心理学 買いたくなる価格のひみつ（リー・レイ・コールドウェル著）",
-    "hook_comment": "最近パッケージの底上げや中身の減少に気づいてモヤモヤした商品、何かありましたか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E4%BE%A1%E6%A0%BC%E3%81%AE%E5%BF%83%E7%90%86%E5%AD%A6%20%E8%B2%B7%E3%81%84%E3%81%9F%E3%81%8F%E3%81%AA%E3%82%8B%E4%BE%A1%E6%A0%BC%E3%81%AE%E3%81%B2%E3%81%BF%E3%81%A4%EF%BC%88%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%82%A6%E3%82%A7%E3%83%AB%E8%91%97%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "渋滞学（西成活裕著・新潮選書）",
+    "hook_comment": "人間が音波と同じ数式で動いてるって凄くないですか？あなたが最近巻き込まれた大行列はどこですか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E6%B8%8B%E6%BB%9E%E5%AD%A6%EF%BC%88%E8%A5%BF%E6%88%90%E6%B4%BB%E8%A3%95%E8%91%97%E3%83%BB%E6%96%B0%E6%BD%AE%E9%81%B8%E6%9B%B8%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }

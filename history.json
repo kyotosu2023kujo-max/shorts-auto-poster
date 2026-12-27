@@ -1608,5 +1608,38 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "行列が全員一斉に止まる衝撃の物理法則 #Shorts",
+    "theme": "行列の先頭が止まった瞬間に後ろ全員が止まる理由（渋滞波と群集流動）",
+    "field": "物理",
+    "key_facts": [
+      "先頭のわずか1秒の停止が時速約20kmの後方への衝撃波（渋滞波）を生み出す",
+      "反応遅延の蓄積により後方へ行くほど停止時間が何倍にも増幅される",
+      "集団が停止する伝播現象は流体力学における音波と全く同じ数式で記述できる",
+      "先頭が動き出しても停止波は消えず、後方はしばらく足止めされ続ける"
+    ],
+    "angle": "探求者の異変",
+    "tone": "感動",
+    "hook": "実はあれ人間が波になる瞬間なんです",
+    "hook_type": "衝撃の事実",
+    "emotion": "感動",
+    "comment_prompt": "行列や渋滞で「前の人早く進んで！」ってイライラした経験ありますか？",
+    "ending_type": "twist",
+    "opening_line": "実はあれ、人間が波になる瞬間なんです。",
+    "style": {
+      "語り口": "インタビュー形式",
+      "構成": "Q&A",
+      "視点": "個人の体験",
+      "結末": "オチ（笑い・驚き）",
+      "長さ": "60秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
