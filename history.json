@@ -1641,5 +1641,37 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "取引手数料0円を信じると数万円消える理由 #Shorts",
+    "theme": "「手数料無料」の裏で取られているスプレッドの罠",
+    "field": "経済",
+    "key_facts": [
+      "「取引手数料0円」を謳う販売所は、買値と売値の価格差（スプレッド）で利益を得ている",
+      "スプレッドによる見えないコストは2〜5％に達し、10万円の取引で数千円が即座に消失する",
+      "通常の手数料（0.1％前後）を払う板取引と比べ、無料を謳う窓口のほうが結果的に数十倍割高になる"
+    ],
+    "angle": "予想外の回答",
+    "tone": "共感",
+    "hook": "手数料無料を喜ぶと、あなた大損します。",
+    "hook_type": "損得の警告",
+    "emotion": "共感",
+    "comment_prompt": "あなたが使っているアプリ、買値と売値の差は何円ありましたか？",
+    "ending_type": "comment",
+    "opening_line": "手数料無料を喜ぶと、あなた大損します。",
+    "style": {
+      "語り口": "ニュース速報風",
+      "構成": "Q&A",
+      "視点": "視聴者本人",
+      "結末": "行動提案",
+      "長さ": "60秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
