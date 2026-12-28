@@ -19,6 +19,7 @@ AMAZON_TRACKING_ID = os.environ.get("AMAZON_TRACKING_ID", "yourtrackingid-22")
 TRENDS_FILE = os.environ.get("TRENDS_FILE", "trends.json")
 TRENDS_MAX_AGE_DAYS = 7       # これより古い trends.json は無視する
 TRENDS_USE_PROBABILITY = 0.5  # 提案テーマを使う確率 (残りは従来のランダム選択)
+RECENT_N_FOR_THEME_AVOID = 14  # テーマ重複チェックの対象にする直近の履歴件数（1日1本なら約14日分）
 
 # --- 探索設定 ---
 EXPLORE_RATIO = 0.7          # 探索の比率（活用は残り）
@@ -190,11 +191,16 @@ def load_history() -> List[dict]:
         return []
 
 
-def save_history_record(script: DetailedScript, style: Dict[str, str], tone: str, mode: str):
+def save_history_record(script: DetailedScript, style: Dict[str, str], tone: str, mode: str,
+                        selected_theme: Optional[str] = None):
     records = load_history()
     records.append({
         "title": script.title,
         "theme": script.theme,
+        # 選定時にプロンプトへ渡したテーマ文字列（提案 or プール）。
+        # script.theme はモデルが言い換えるため、重複チェックにはこちらを使う。
+        # 古い記録には無いので読み側は get で扱うこと。
+        "selected_theme": selected_theme,
         "field": script.field,
         "key_facts": script.key_facts,
         "angle": script.angle,
@@ -257,7 +263,9 @@ def pick_hook_and_emotion(history: List[dict]):
 def load_trend_suggestions(history: List[dict]) -> List[dict]:
     """trends.json からテーマ提案を読む。無ければ・古ければ・壊れていれば []
     を返し、呼び出し側は従来のランダム選択にフォールバックする。
-    直近15本と重なるテーマ・存在しない分野・直近2本と同分野の提案は除く。"""
+    除くもの: 直近15本と重なるテーマ、直近14本で採用済みの提案テーマ
+    （selected_theme。モデルが theme を言い換えるため提案文字列そのもので
+    照合する）、存在しない分野、前日と同分野の提案。"""
     if not os.path.exists(TRENDS_FILE):
         return []
     try:
@@ -274,17 +282,20 @@ def load_trend_suggestions(history: List[dict]) -> List[dict]:
         print(f"⚠️ {TRENDS_FILE} が読めないため無視します: {e}")
         return []
     recent_themes = {r.get("theme") for r in history[-15:]}
+    # 採用済みの提案テーマ（直近14本）。古い記録には無いので get で読む。
+    recent_selected = {r.get("selected_theme") for r in history[-RECENT_N_FOR_THEME_AVOID:]
+                       if r.get("selected_theme")}
     recent_fields = [r.get("field") for r in history[-2:] if r.get("field")]
     out = []
     for s in data.get("suggested_themes", []):
         if not isinstance(s, dict) or not s.get("theme") or not s.get("field"):
             continue
-        if s["theme"] in recent_themes:
+        if s["theme"] in recent_themes or s["theme"] in recent_selected:
             continue
         if s["field"] not in FIELD_THEMES:
             continue
-        if len(recent_fields) == 2 and len(set(recent_fields)) == 1 \
-                and s["field"] == recent_fields[0]:
+        # 前日と同分野の提案は除く（分野の連投を防ぐ）
+        if recent_fields and s["field"] == recent_fields[-1]:
             continue
         out.append(s)
     return out
@@ -304,10 +315,14 @@ def pick_theme_and_angle(history: List[dict], emotion: str = "",
         angle = random.choice(ANGLES_BY_EMOTION[tone])
         return theme, field, tone, angle, chosen
     recent_themes = {r.get("theme") for r in history[-15:]}
+    # 選定時に使ったテーマ文字列（直近14本）。モデルの言い換え前の文字列で照合する。
+    recent_selected = {r.get("selected_theme") for r in history[-RECENT_N_FOR_THEME_AVOID:]
+                       if r.get("selected_theme")}
     recent_tones = [r.get("tone") for r in history[-3:]]
     recent_fields = [r.get("field") for r in history[-2:] if r.get("field")]
 
-    candidates = [t for t in THEMES if t not in recent_themes] or THEMES
+    candidates = [t for t in THEMES
+                  if t not in recent_themes and t not in recent_selected] or THEMES
     theme = random.choice(candidates)
     # 同じ分野が3本続かないよう、直近2本と同分野なら選び直す
     for _ in range(10):
@@ -632,7 +647,9 @@ def generate_script() -> DetailedScript:
     if script.uncertain_facts:
         print(f"⚠️ 要確認の事実: {script.uncertain_facts}")
 
-    save_history_record(script, style, tone, mode)
+    # 選定したテーマ文字列（提案 or プール）を記録する。モデルの言い換え後の
+    # script.theme では重複チェックがすり抜けるため。
+    save_history_record(script, style, tone, mode, selected_theme=theme)
     save_reference_book(script.reference_book)
     return script
 
@@ -641,3 +658,4 @@ if __name__ == "__main__":
     generated = generate_script()
     print("\n--- 生成プレビュー ---")
     print(json.dumps(generated.model_dump(), ensure_ascii=False, indent=2))
+
