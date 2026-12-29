@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T06:27:35+09:00",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T06:27:28+09:00",
   "credits_used": 0,
   "sources": {
     "buncho": {
@@ -13,96 +13,92 @@
   "summary": {
     "median_vph_trending": null,
     "median_duration_trending_s": null,
-    "median_duration_buncho_s": 31.0,
+    "median_duration_buncho_s": 30.5,
     "median_duration_assyuku_s": null,
-    "median_views_buncho": 4550000,
+    "median_views_buncho": 4170000,
     "top_velocity": {
-      "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-      "vph": 401489
+      "title": "ボーちゃん直伝の「指編み」が簡単すぎた！かぎ針なしで毛糸さえあればマフラーが完成する神テク！",
+      "vph": 242524
     }
   },
   "top_trending": [],
   "buncho": {
-    "updated_at": "2026年12月29日 06:25 JST",
-    "pool_size": 377,
-    "median_views": 4550000,
+    "updated_at": "2026年12月30日 06:25 JST",
+    "pool_size": 376,
+    "median_views": 4170000,
     "top_velocity": {
-      "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-      "vph": 401489
+      "title": "ボーちゃん直伝の「指編み」が簡単すぎた！かぎ針なしで毛糸さえあればマフラーが完成する神テク！",
+      "vph": 242524
     },
     "genre_counts": {
       "お笑い・コント": 11,
-      "スポーツ": 6,
+      "スポーツ": 5,
       "恋愛・修羅場": 2,
       "ショートドラマ・スカッと": 1,
       "音楽・MV": 1,
-      "映画紹介・解説": 1,
-      "その他": 28
+      "その他": 30
     },
     "hook_type_counts": {
-      "セリフ先出し型": 5,
+      "セリフ先出し型": 6,
       "答えを伏せる型": 1,
       "決定的瞬間の切り取り型": 3,
-      "数字・ランキング先出し型": 1,
-      "対決型": 1
+      "数字・ランキング先出し型": 1
     },
     "top": [
       {
         "rank": 1,
-        "title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-        "channel": "デスケバース",
-        "views": 72834146,
-        "vph": 401489,
-        "duration_s": 23,
-        "published_at": "2026年12月21日",
-        "title_patterns": [
-          "hidden_answer"
-        ],
-        "hook_type": "衝撃の事実"
-      },
-      {
-        "rank": 2,
         "title": "ショートドラマ・スカッと",
         "channel": "1分の感動",
-        "views": 14231055,
-        "vph": 132802,
+        "views": 15276801,
+        "vph": 116475,
         "duration_s": 20,
         "published_at": "2026年12月24日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 3,
-        "title": "お笑い・コント",
-        "channel": "SCARY GMOD",
-        "views": 12873741,
-        "vph": 71757,
-        "duration_s": 59,
-        "published_at": "2026年12月21日",
+        "rank": 2,
+        "title": "やっと眠ったママを起こすまいと、家族が大慌て",
+        "channel": "堂々ストーリー",
+        "views": 13390776,
+        "vph": 190118,
+        "duration_s": 20,
+        "published_at": "2026年12月27日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 4,
-        "title": "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん",
-        "channel": "クレしんライフ",
-        "views": 11035973,
-        "vph": 62205,
-        "duration_s": 60,
-        "published_at": "2026年12月21日",
+        "rank": 3,
+        "title": "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
+        "channel": "世界おもしろ劇場",
+        "views": 11536801,
+        "vph": 135063,
+        "duration_s": 32,
+        "published_at": "2026年12月26日",
         "title_patterns": [
-          "story_arc"
+          "expose"
         ],
-        "hook_type": "感情の爆発"
+        "hook_type": "損得の警告"
+      },
+      {
+        "rank": 4,
+        "title": "音楽・MV",
+        "channel": "今日もK-POP",
+        "views": 11395429,
+        "vph": 63379,
+        "duration_s": 20,
+        "published_at": "2026年12月22日",
+        "title_patterns": [],
+        "hook_type": null
       },
       {
         "rank": 5,
-        "title": "音楽・MV",
-        "channel": "今日もK-POP",
-        "views": 10431614,
-        "vph": 66956,
-        "duration_s": 20,
-        "published_at": "2026年12月22日",
+        "title": "恋愛・修羅場",
+        "channel": "三つ葉のクローバー",
+        "views": 10531619,
+        "vph": 64504,
+        "duration_s": 22,
+        "published_at": "2026年12月23日",
         "title_patterns": [],
         "hook_type": null
       },
@@ -110,8 +106,8 @@
         "rank": 6,
         "title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
         "channel": "世界のひとコマ",
-        "views": 10102093,
-        "vph": 64588,
+        "views": 10164932,
+        "vph": 56344,
         "duration_s": 29,
         "published_at": "2026年12月22日",
         "title_patterns": [
@@ -121,150 +117,43 @@
       },
       {
         "rank": 7,
-        "title": "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
-        "channel": "世界おもしろ劇場",
-        "views": 9987696,
-        "vph": 162619,
-        "duration_s": 32,
-        "published_at": "2026年12月26日",
-        "title_patterns": [
-          "expose"
-        ],
-        "hook_type": "損得の警告"
-      },
-      {
-        "rank": 8,
-        "title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
-        "channel": "スピードジャパン【ishowspeed日本語】",
-        "views": 9895258,
-        "vph": 52161,
-        "duration_s": 50,
-        "published_at": "2026年12月21日",
-        "title_patterns": [
-          "decisive_moment"
-        ],
-        "hook_type": "衝撃の事実"
-      },
-      {
-        "rank": 9,
-        "title": "恋愛・修羅場",
-        "channel": "三つ葉のクローバー",
-        "views": 9517797,
-        "vph": 68340,
-        "duration_s": 22,
-        "published_at": "2026年12月23日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 10,
         "title": "お笑い・コント",
         "channel": "ペンギンランカー",
-        "views": 8207179,
-        "vph": 53652,
+        "views": 9009404,
+        "vph": 50909,
         "duration_s": 33,
         "published_at": "2026年12月22日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 11,
-        "title": "㊗️750万再生🧑🏿‍🦱ハイチュウを食べたスピード",
-        "channel": "スピード海外まとめch【日本語字幕】",
-        "views": 7573662,
-        "vph": 45604,
-        "duration_s": 41,
-        "published_at": "2026年12月22日",
-        "title_patterns": [
-          "number_shock"
-        ],
-        "hook_type": "数字の衝撃"
-      },
-      {
-        "rank": 12,
-        "title": "新着ランクイン",
-        "channel": "もふもふ事件簿",
-        "views": 7529961,
-        "vph": 43263,
-        "duration_s": 17,
-        "published_at": "2026年12月22日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 13,
+        "rank": 8,
         "title": "【千と千尋の神隠し】舞台版のリン、声がアニメそのまま",
         "channel": "やあ",
-        "views": 6849610,
-        "vph": 49933,
+        "views": 7123177,
+        "vph": 44195,
         "duration_s": 16,
         "published_at": "2026年12月23日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 14,
-        "title": "やっと眠ったママを起こすまいと、家族が大慌て",
-        "channel": "堂々ストーリー",
-        "views": 6722624,
-        "vph": 144778,
-        "duration_s": 20,
-        "published_at": "2026年12月27日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 15,
+        "rank": 9,
         "title": "バズった！最高のお父さん",
         "channel": "きんぐのタメニナルハナシ",
-        "views": 6413748,
-        "vph": 41268,
+        "views": 6993765,
+        "vph": 38981,
         "duration_s": 48,
         "published_at": "2026年12月22日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 16,
-        "title": "ただの寝たふりで、サンタに会う方法 #3dアニメ #ただのモノ工房",
-        "channel": "ただのモノ工房",
-        "views": 6060931,
-        "vph": 56933,
-        "duration_s": 60,
-        "published_at": "2026年12月24日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 17,
-        "title": "映画紹介・解説",
-        "channel": "ただいま上映中",
-        "views": 5913977,
-        "vph": 32653,
-        "duration_s": 47,
-        "published_at": "2026年12月21日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 18,
-        "title": "香水職人が 全従業員を集めた理由",
-        "channel": "昭和ノスタルジックch",
-        "views": 5865057,
-        "vph": 45319,
-        "duration_s": 42,
-        "published_at": "2026年12月23日",
-        "title_patterns": [
-          "question_why"
-        ],
-        "hook_type": "常識の否定"
-      },
-      {
-        "rank": 19,
+        "rank": 10,
         "title": "志村けんのバカ殿が見せた本物の刀さばきと、由紀さおりの回で抜かなかった刀",
         "channel": "海外ごちゃまぜ",
-        "views": 5807898,
-        "vph": 96807,
+        "views": 6706663,
+        "vph": 79846,
         "duration_s": 23,
         "published_at": "2026年12月26日",
         "title_patterns": [
@@ -273,17 +162,120 @@
         "hook_type": "損得の警告"
       },
       {
-        "rank": 20,
+        "rank": 11,
+        "title": "お笑い・コント",
+        "channel": "千年ぶりのYouTube",
+        "views": 6544276,
+        "vph": 85218,
+        "duration_s": 14,
+        "published_at": "2026年12月27日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 12,
+        "title": "香水職人が 全従業員を集めた理由",
+        "channel": "昭和ノスタルジックch",
+        "views": 6492109,
+        "vph": 42317,
+        "duration_s": 42,
+        "published_at": "2026年12月23日",
+        "title_patterns": [
+          "question_why"
+        ],
+        "hook_type": "常識の否定"
+      },
+      {
+        "rank": 13,
+        "title": "ただの寝たふりで、サンタに会う方法 #3dアニメ #ただのモノ工房",
+        "channel": "ただのモノ工房",
+        "views": 6158869,
+        "vph": 47210,
+        "duration_s": 60,
+        "published_at": "2026年12月24日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 15,
         "title": "ドラムが落水！「どうでしたか？」のあとに流れた数秒間【SASUKE】 #Shorts",
         "channel": "Mind Refresh",
-        "views": 5755631,
-        "vph": 51199,
+        "views": 5881449,
+        "vph": 43114,
         "duration_s": 30,
         "published_at": "2026年12月24日",
         "title_patterns": [
           "dialogue_first"
         ],
         "hook_type": "共感の問いかけ"
+      },
+      {
+        "rank": 16,
+        "title": "天才的な戦い方をするドラえもん/#shorts #art #drawing #cat #ドラえもん #イラスト",
+        "channel": "Calf art",
+        "views": 5416554,
+        "vph": 30088,
+        "duration_s": 34,
+        "published_at": "2026年12月22日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 17,
+        "title": "お笑い・コント",
+        "channel": "X最高",
+        "views": 5181056,
+        "vph": 61141,
+        "duration_s": 12,
+        "published_at": "2026年12月26日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 18,
+        "title": "お笑い・コント",
+        "channel": "バズリリカル",
+        "views": 5152107,
+        "vph": 76831,
+        "duration_s": 38,
+        "published_at": "2026年12月27日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 19,
+        "title": "恋愛・修羅場",
+        "channel": "ミームの虫",
+        "views": 5126196,
+        "vph": 48402,
+        "duration_s": 32,
+        "published_at": "2026年12月25日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 20,
+        "title": "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts",
+        "channel": "PanoL",
+        "views": 5102248,
+        "vph": 84464,
+        "duration_s": 31,
+        "published_at": "2026年12月27日",
+        "title_patterns": [
+          "question_why"
+        ],
+        "hook_type": "常識の否定"
+      },
+      {
+        "rank": 21,
+        "title": "お笑い・コント",
+        "channel": "バズリリカル",
+        "views": 4901189,
+        "vph": 44797,
+        "duration_s": 56,
+        "published_at": "2026年12月25日",
+        "title_patterns": [],
+        "hook_type": null
       }
     ]
   },
@@ -304,98 +296,61 @@
   "patterns": {
     "hook_types": [
       {
-        "hook_type": "衝撃の事実",
-        "count": 3,
+        "hook_type": "損得の警告",
+        "count": 2,
         "share": 0.333
       },
       {
-        "hook_type": "損得の警告",
-        "count": 2,
-        "share": 0.222
-      },
-      {
-        "hook_type": "感情の爆発",
-        "count": 1,
-        "share": 0.111
-      },
-      {
-        "hook_type": "数字の衝撃",
-        "count": 1,
-        "share": 0.111
-      },
-      {
         "hook_type": "常識の否定",
+        "count": 2,
+        "share": 0.333
+      },
+      {
+        "hook_type": "衝撃の事実",
         "count": 1,
-        "share": 0.111
+        "share": 0.167
       },
       {
         "hook_type": "共感の問いかけ",
         "count": 1,
-        "share": 0.111
+        "share": 0.167
       }
     ],
     "title_patterns": [
       {
-        "pattern": "hidden_answer",
-        "name_ja": "答え伏せ型",
-        "count": 2,
-        "share": 0.222,
-        "example_titles": [
-          "猫の上に着地したモモンガの運命は…!?🐱😱",
-          "富士山頂で中国国旗を振る人…米兵が取り出したのは"
-        ]
-      },
-      {
         "pattern": "expose",
         "name_ja": "暴露・常識否定型",
         "count": 2,
-        "share": 0.222,
+        "share": 0.333,
         "example_titles": [
           "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
           "志村けんのバカ殿が見せた本物の刀さばきと、由紀さおりの回で抜かなかった刀"
         ]
       },
       {
-        "pattern": "story_arc",
-        "name_ja": "ストーリー展開型",
-        "count": 1,
-        "share": 0.111,
-        "example_titles": [
-          "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん"
-        ]
-      },
-      {
-        "pattern": "decisive_moment",
-        "name_ja": "決定的瞬間型",
-        "count": 1,
-        "share": 0.111,
-        "example_titles": [
-          "日本で車に自転車をぶつけた少年を庇うスピードの神対応"
-        ]
-      },
-      {
-        "pattern": "number_shock",
-        "name_ja": "数字の衝撃型",
-        "count": 1,
-        "share": 0.111,
-        "example_titles": [
-          "㊗️750万再生🧑🏿‍🦱ハイチュウを食べたスピード"
-        ]
-      },
-      {
         "pattern": "question_why",
         "name_ja": "問いかけ・理由型",
-        "count": 1,
-        "share": 0.111,
+        "count": 2,
+        "share": 0.333,
         "example_titles": [
-          "香水職人が 全従業員を集めた理由"
+          "香水職人が 全従業員を集めた理由",
+          "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts"
+        ]
+      },
+      {
+        "pattern": "hidden_answer",
+        "name_ja": "答え伏せ型",
+        "count": 1,
+        "share": 0.167,
+        "example_titles": [
+          "富士山頂で中国国旗を振る人…米兵が取り出したのは"
         ]
       },
       {
         "pattern": "dialogue_first",
         "name_ja": "セリフ先出し型",
         "count": 1,
-        "share": 0.111,
+        "share": 0.167,
         "example_titles": [
           "ドラムが落水！「どうでしたか？」のあとに流れた数秒間【SASUKE】 #Shorts"
         ]
@@ -403,14 +358,14 @@
     ],
     "length": {
       "median_s_trending": null,
-      "median_s_buncho": 31.0,
+      "median_s_buncho": 30.5,
       "median_s_assyuku": null,
       "note": "流行全体は20〜40秒中心だが、圧縮雑学型は52〜60秒。当チャンネルは55秒前後の圧縮構成を維持する。"
     },
     "genres": [
       {
         "genre": "その他",
-        "count": 28,
+        "count": 30,
         "source": "buncho"
       },
       {
@@ -420,7 +375,7 @@
       },
       {
         "genre": "スポーツ",
-        "count": 6,
+        "count": 5,
         "source": "buncho"
       },
       {
@@ -437,41 +392,10 @@
         "genre": "音楽・MV",
         "count": 1,
         "source": "buncho"
-      },
-      {
-        "genre": "映画紹介・解説",
-        "count": 1,
-        "source": "buncho"
       }
     ]
   },
   "suggested_themes": [
-    {
-      "theme": "「お得」の正体は値上げだった話",
-      "field": "経済",
-      "hook_type": "損得の警告",
-      "title_pattern": "hidden_answer",
-      "title_example": "「お得」の正体は値上げだった話 #Shorts",
-      "why": "「正体・秘密」型の答え伏せが流行。値段の裏側を暴く経済ネタに転用する。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "猫の上に着地したモモンガの運命は…!?🐱😱",
-        "vph": 401489
-      }
-    },
-    {
-      "theme": "好きな人に告白される確率を上げる「単純接触効果」",
-      "field": "大衆心理",
-      "hook_type": "共感の問いかけ",
-      "title_pattern": "hidden_answer",
-      "title_example": "好きな人に告白される確率を上げる方法 #Shorts",
-      "why": "恋愛・修羅場系がランクインする日は、恋愛×心理の橋渡しネタが作りやすい。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
-        "vph": 64588
-      }
-    },
     {
       "theme": "「手数料無料」の裏で取られているお金の話",
       "field": "経済",
@@ -482,7 +406,7 @@
       "evidence": {
         "source": "buncho",
         "video_title": "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
-        "vph": 162619
+        "vph": 135063
       }
     },
     {
@@ -495,59 +419,85 @@
       "evidence": {
         "source": "buncho",
         "video_title": "志村けんのバカ殿が見せた本物の刀さばきと、由紀さおりの回で抜かなかった刀",
-        "vph": 96807
+        "vph": 79846
       }
     },
     {
-      "theme": "「みんなが間違えた」と聞いた瞬間に答えを変えてしまう心理",
+      "theme": "宝くじを買う人ほど損をするのに買い続ける理由",
+      "field": "数学",
+      "hook_type": "常識の否定",
+      "title_pattern": "question_why",
+      "title_example": "宝くじを買う人ほど損するのに買い続ける理由 #Shorts",
+      "why": "「答えを伏せる型（理由）」が流行。答えを最後まで伏せる構成と期待値ネタの相性が良い。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts",
+        "vph": 84464
+      }
+    },
+    {
+      "theme": "「無料」という言葉に弱いのは脳の仕組みだった話",
+      "field": "大衆心理",
+      "hook_type": "常識の否定",
+      "title_pattern": "question_why",
+      "title_example": "「無料」に弱いのは脳の仕組みだった話 #Shorts",
+      "why": "「なぜ・理由」型の問いかけタイトルが強い日は、日常の違和感を問う心理ネタが作りやすい。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "香水職人が 全従業員を集めた理由",
+        "vph": 42317
+      }
+    },
+    {
+      "theme": "「お得」の正体は値上げだった話",
+      "field": "経済",
+      "hook_type": "損得の警告",
+      "title_pattern": "hidden_answer",
+      "title_example": "「お得」の正体は値上げだった話 #Shorts",
+      "why": "「正体・秘密」型の答え伏せが流行。値段の裏側を暴く経済ネタに転用する。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
+        "vph": 56344
+      }
+    },
+    {
+      "theme": "好きな人に告白される確率を上げる「単純接触効果」",
       "field": "大衆心理",
       "hook_type": "共感の問いかけ",
-      "title_pattern": "story_arc",
-      "title_example": "「みんなが間違えた」と聞いたら答えを変えてしまう理由 #Shorts",
-      "why": "「〜した結果」型のストーリー展開が流行。同調実験の物語仕立てと相性が良い。",
+      "title_pattern": "hidden_answer",
+      "title_example": "好きな人に告白される確率を上げる方法 #Shorts",
+      "why": "恋愛・修羅場系がランクインする日は、恋愛×心理の橋渡しネタが作りやすい。",
       "evidence": {
         "source": "buncho",
-        "video_title": "【感動回!?】鬼の専務に旅行先で会った結果... #shorts #クレヨンしんちゃん",
-        "vph": 62205
+        "video_title": "富士山頂で中国国旗を振る人…米兵が取り出したのは",
+        "vph": 56344
       }
     },
     {
-      "theme": "行列の先頭の人が止まった瞬間に後ろ全員が止まる理由",
+      "theme": "「みんなやってるよ」の一言で財布が開く仕組み",
       "field": "大衆心理",
-      "hook_type": "衝撃の事実",
-      "title_pattern": "decisive_moment",
-      "title_example": "行列の先頭が止まった瞬間、全員が止まる理由 #Shorts",
-      "why": "「決定的瞬間の切り取り型」が上位に多い。瞬間を予告する題名を同調心理のネタに使う。",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「みんなやってるよ」と言われたら財布が開く理由 #Shorts",
+      "why": "「セリフ先出し型」が冒頭の型で最多。強いセリフを題名と1カット目に置く型を心理ネタに転用する。",
       "evidence": {
         "source": "buncho",
-        "video_title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
-        "vph": 52161
+        "video_title": "ドラムが落水！「どうでしたか？」のあとに流れた数秒間【SASUKE】 #Shorts",
+        "vph": 43114
       }
     },
     {
-      "theme": "株価が暴落する「その瞬間」に市場で起きていること",
-      "field": "経済",
-      "hook_type": "衝撃の事実",
-      "title_pattern": "decisive_moment",
-      "title_example": "株価が暴落する瞬間に起きていること #Shorts",
-      "why": "決定的瞬間型の流行に合わせ、経済の「瞬間」を切り取る。",
+      "theme": "「あと1人だけ」と言われると断れなくなる心理",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「あと1人だけ」と言われると断れない理由 #Shorts",
+      "why": "セリフ先出し型の流行に合わせ、日常のセリフをフックにした心理ネタ。",
       "evidence": {
         "source": "buncho",
-        "video_title": "日本で車に自転車をぶつけた少年を庇うスピードの神対応",
-        "vph": 52161
-      }
-    },
-    {
-      "theme": "給料が2倍になっても満足度が上がらない理由",
-      "field": "経済",
-      "hook_type": "数字の衝撃",
-      "title_pattern": "number_shock",
-      "title_example": "給料が2倍になっても幸せにならない理由 #Shorts",
-      "why": "「数字ギャップを冒頭に置く型」が流行の上位で強い。金額の前後比較は数字型と相性が良い。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "㊗️750万再生🧑🏿‍🦱ハイチュウを食べたスピード",
-        "vph": 45604
+        "video_title": "ドラムが落水！「どうでしたか？」のあとに流れた数秒間【SASUKE】 #Shorts",
+        "vph": 43114
       }
     }
   ],
@@ -555,6 +505,6 @@
     "vidIQトレンドが取得できなかった (CLI不在・失敗・--no-vidiq)。",
     "圧縮雑学の人気動画が取得できなかった。",
     "自チャンネルの最新動画が取得できなかった。",
-    "タイトルから型を分類できなかった動画が 11本ある(切り抜き・タグだけのタイトル等)。フック型の集計からは除いた。"
+    "タイトルから型を分類できなかった動画が 14本ある(切り抜き・タグだけのタイトル等)。フック型の集計からは除いた。"
   ]
 }
