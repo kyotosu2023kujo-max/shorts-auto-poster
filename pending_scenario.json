@@ -1,155 +1,116 @@
 {
-  "title": "取引手数料0円を信じると数万円消える理由 #Shorts",
-  "theme": "「手数料無料」の裏で取られているスプレッドの罠",
-  "field": "経済",
+  "title": "9より1が6倍も多く出現する数字の罠 #Shorts",
+  "theme": "ベンフォードの法則",
+  "field": "数学",
   "key_facts": [
-    "「取引手数料0円」を謳う販売所は、買値と売値の価格差（スプレッド）で利益を得ている",
-    "スプレッドによる見えないコストは2〜5％に達し、10万円の取引で数千円が即座に消失する",
-    "通常の手数料（0.1％前後）を払う板取引と比べ、無料を謳う窓口のほうが結果的に数十倍割高になる"
+    "データの先頭の数字は「1」が約30.1%と圧倒的多数を占める",
+    "数字が大きくなるほど出現率は激減し「9」は約4.6%しか出現しない",
+    "川の長さ、株価、都市の人口など自然に記録されたあらゆる数値で成立する",
+    "人間が捏造した数字は均等になりやすいため、粉飾決算や脱税の不正検知に実用されている"
   ],
-  "angle": "予想外の回答",
-  "hook": "手数料無料を喜ぶと、あなた大損します。",
-  "hook_type": "損得の警告",
-  "emotion": "共感",
-  "comment_prompt": "あなたが使っているアプリ、買値と売値の差は何円ありましたか？",
-  "ending_type": "comment",
-  "opening_line": "手数料無料を喜ぶと、あなた大損します。",
+  "angle": "日常からの抽象化",
+  "hook": "どの数字も平等に出ると思ってない？",
+  "hook_type": "常識の否定",
+  "emotion": "驚き",
+  "comment_prompt": "財布のレシートの金額、一番左の数字は何が一番多かったですか？",
+  "ending_type": "loop",
+  "opening_line": "どの数字も平等に出ると思ってない？僕たち数字の世界、実は先頭に現れる確率がめちゃくちゃ不公平なんです。",
   "scenes": [
     {
-      "narration": "手数料無料を喜ぶと、あなた大損します。速報です。取引アプリの『手数料ゼロ』で、実はあなたの資産が削られています。",
+      "narration": "どの数字も平等に出ると思ってない？僕たち数字の世界、実は先頭に現れる確率がめちゃくちゃ不公平なんです。",
       "visual_search_queries": [
-        "breaking news financial broadcast studio",
-        "smartphone stock trading screen alert"
+        "numbers background digital",
+        "math confusion questioning"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "手数料ゼロの罠",
+      "subtitle_text": "数字の出現率は不公平！？",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "大損",
-        "手数料ゼロ"
+        "平等",
+        "不公平"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "なぜ無料なのに損するのか？原因は、買値と売値の差である『スプレッド』で密かに抜かれているからです。",
+      "narration": "あらゆるデータの先頭に立つ確率は、なんと僕「1」だけで約30％！「9」なんてたったの4.6％しか出番がありません。",
       "visual_search_queries": [
-        "stock exchange price difference spread chart",
-        "question mark digital screen animation"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "隠れスプレッドの正体",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "スプレッド",
-        "密かに"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "例えば10万円分の仮想通貨や外貨を買った瞬間、評価額が9万5千円に減った経験はありませんか？",
-      "visual_search_queries": [
-        "shocked person looking at smartphone screen",
-        "falling money value graphic display"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "買った瞬間に5千円消失",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "買った瞬間",
-        "減った経験"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "業者は手数料を取らない代わりに、相場より数％割高に売りつけ、その見えない差額で儲けています。",
-      "visual_search_queries": [
-        "financial broker counting stack of cash",
-        "hidden fees fine print magnifying glass"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "差額こそ業者の利益",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "割高",
-        "見えない差額"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "通常なら数百円で済む手数料が、『無料』に釣られたせいで数千円も奪われているのです。",
-      "visual_search_queries": [
-        "comparison scale high cost versus low cost",
-        "loss of money coin drainage concept"
+        "number one graphic data",
+        "percentage graph statistics"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "無料のほうが大損する",
+      "subtitle_text": "「1」が約30％を独占",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": "none",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "数百円",
-        "数千円"
+        "約30％",
+        "4.6％"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "防ぐ方法は一つ。注文時は『販売所』を絶対に避け、板で売買する『取引所』を使うことです。",
+      "narration": "驚きですよね。川の長さから株価、街の人口まで、自然に集まった数字は全部このベンフォードの法則に支配されてます。",
       "visual_search_queries": [
-        "order book financial trading interface",
-        "smart investor making analytical decision"
+        "river aerial view nature",
+        "stock market data screen"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "必ず取引所を使え",
-      "subtitle_color": "yellow",
+      "subtitle_text": "あらゆるデータが支配下",
+      "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": "none",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "販売所を避け",
-        "取引所"
+        "川の長さ",
+        "ベンフォードの法則"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "今すぐ手元のアプリの買値と売値を見比べてください。あなたは今までいくら損していましたか？",
+      "narration": "人間が嘘で作ったデータは均等に散らばるから、税務署が粉飾決算や脱税のウソを暴く捜査ツールとしても大活躍中なんですよ。",
       "visual_search_queries": [
-        "person checking mobile app settings closeup",
-        "call to action mobile investment comment prompt"
+        "tax audit investigation document",
+        "magnifying glass financial numbers"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "今すぐ価格差を確認！",
-      "subtitle_color": "white",
-      "subtitle_position": "center",
-      "screen_effect": "none",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "脱税のウソを暴く武器！",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "今すぐ",
-        "見比べて"
+        "粉飾決算",
+        "捜査ツール"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "財布のレシート確認してみて。ほら僕だらけ！だから、どの数字も平等に出ると思ってない？",
+      "visual_search_queries": [
+        "wallet receipt shopping receipt",
+        "person checking receipt"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "レシートも僕だらけ！",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": null,
+      "is_hook": false,
+      "emphasis_words": [
+        "レシート",
+        "平等"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -157,9 +118,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "全面改訂 第3版 ほったらかし投資術（山崎元・水瀬ケンイチ 著）",
-    "hook_comment": "無料という言葉ほど高いものはありません。あなたが普段使っているアプリのスプレッド、確認したことありますか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%85%A8%E9%9D%A2%E6%94%B9%E8%A8%82%20%E7%AC%AC3%E7%89%88%20%E3%81%BB%E3%81%A3%E3%81%9F%E3%82%89%E3%81%8B%E3%81%97%E6%8A%95%E8%B3%87%E8%A1%93%EF%BC%88%E5%B1%B1%E5%B4%8E%E5%85%83%E3%83%BB%E6%B0%B4%E7%80%AC%E3%82%B1%E3%83%B3%E3%82%A4%E3%83%81%20%E8%91%97%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "数学の言葉で世界を見たら",
+    "hook_comment": "財布にあるレシートの合計金額、一番左端の数字は何でしたか？「1」だった人はぜひ教えてください！",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E6%95%B0%E5%AD%A6%E3%81%AE%E8%A8%80%E8%91%89%E3%81%A7%E4%B8%96%E7%95%8C%E3%82%92%E8%A6%8B%E3%81%9F%E3%82%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }

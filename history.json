@@ -1673,5 +1673,39 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "9より1が6倍も多く出現する数字の罠 #Shorts",
+    "theme": "ベンフォードの法則",
+    "selected_theme": "ベンフォードの法則",
+    "field": "数学",
+    "key_facts": [
+      "データの先頭の数字は「1」が約30.1%と圧倒的多数を占める",
+      "数字が大きくなるほど出現率は激減し「9」は約4.6%しか出現しない",
+      "川の長さ、株価、都市の人口など自然に記録されたあらゆる数値で成立する",
+      "人間が捏造した数字は均等になりやすいため、粉飾決算や脱税の不正検知に実用されている"
+    ],
+    "angle": "日常からの抽象化",
+    "tone": "驚き",
+    "hook": "どの数字も平等に出ると思ってない？",
+    "hook_type": "常識の否定",
+    "emotion": "驚き",
+    "comment_prompt": "財布のレシートの金額、一番左の数字は何が一番多かったですか？",
+    "ending_type": "loop",
+    "opening_line": "どの数字も平等に出ると思ってない？僕たち数字の世界、実は先頭に現れる確率がめちゃくちゃ不公平なんです。",
+    "style": {
+      "語り口": "軽いツッコミ",
+      "構成": "結論先出し",
+      "視点": "モノや動物の視点",
+      "結末": "ループ",
+      "長さ": "50秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
