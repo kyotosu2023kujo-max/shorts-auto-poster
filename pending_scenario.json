@@ -1,116 +1,135 @@
 {
-  "title": "9より1が6倍も多く出現する数字の罠 #Shorts",
-  "theme": "ベンフォードの法則",
-  "field": "数学",
+  "title": "お得な増量パックで実質値上げされる話 #Shorts",
+  "theme": "増量キャンペーンに隠された実質値上げの体験設計",
+  "field": "経済",
   "key_facts": [
-    "データの先頭の数字は「1」が約30.1%と圧倒的多数を占める",
-    "数字が大きくなるほど出現率は激減し「9」は約4.6%しか出現しない",
-    "川の長さ、株価、都市の人口など自然に記録されたあらゆる数値で成立する",
-    "人間が捏造した数字は均等になりやすいため、粉飾決算や脱税の不正検知に実用されている"
+    "「10％増量」と謳いながら店頭価格をそれ以上に引き上げg単価を吊り上げる手法が存在する",
+    "包装袋を内容量以上に拡大して視覚的なお得感を錯覚させる体験設計が施されている",
+    "「お得」というラベルを見るだけで人間の脳は価格比較の計算を停止してしまう"
   ],
-  "angle": "日常からの抽象化",
-  "hook": "どの数字も平等に出ると思ってない？",
-  "hook_type": "常識の否定",
-  "emotion": "驚き",
-  "comment_prompt": "財布のレシートの金額、一番左の数字は何が一番多かったですか？",
-  "ending_type": "loop",
-  "opening_line": "どの数字も平等に出ると思ってない？僕たち数字の世界、実は先頭に現れる確率がめちゃくちゃ不公平なんです。",
+  "angle": "体験設計の秘密",
+  "hook": "増量お得！に飛びつくと大損します。",
+  "hook_type": "損得の警告",
+  "emotion": "好奇心",
+  "comment_prompt": "最近「これ実質値上げじゃない？」って気づいた商品ありますか？",
+  "ending_type": "twist",
+  "opening_line": "増量お得！に飛びつくと大損します。",
   "scenes": [
     {
-      "narration": "どの数字も平等に出ると思ってない？僕たち数字の世界、実は先頭に現れる確率がめちゃくちゃ不公平なんです。",
+      "narration": "増量お得！に飛びつくと大損します。昨日スーパーで10％増量中のポテチを見つけて、ドヤ顔でカゴに入れた僕ですが、",
       "visual_search_queries": [
-        "numbers background digital",
-        "math confusion questioning"
+        "supermarket snack aisle potato chips shopping",
+        "excited customer holding grocery items"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "数字の出現率は不公平！？",
+      "subtitle_text": "増量お得に飛びつくと大損",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "平等",
-        "不公平"
+        "増量",
+        "大損"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "あらゆるデータの先頭に立つ確率は、なんと僕「1」だけで約30％！「9」なんてたったの4.6％しか出番がありません。",
+      "narration": "家に帰って以前の空袋と比べたら衝撃。なんと増量前の定価より、店頭価格が20％も吊り上げられていたんです。",
       "visual_search_queries": [
-        "number one graphic data",
-        "percentage graph statistics"
+        "comparing two snack bags close up shocked",
+        "price tag supermarket inflation sticker"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "「1」が約30％を独占",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": null,
-      "is_hook": false,
-      "emphasis_words": [
-        "約30％",
-        "4.6％"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "驚きですよね。川の長さから株価、街の人口まで、自然に集まった数字は全部このベンフォードの法則に支配されてます。",
-      "visual_search_queries": [
-        "river aerial view nature",
-        "stock market data screen"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "あらゆるデータが支配下",
+      "camera_motion": "static",
+      "subtitle_text": "価格が20％も上がってた",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": null,
+      "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "川の長さ",
-        "ベンフォードの法則"
+        "定価",
+        "20％"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "人間が嘘で作ったデータは均等に散らばるから、税務署が粉飾決算や脱税のウソを暴く捜査ツールとしても大活躍中なんですよ。",
+      "narration": "電卓で計算したら、1グラムあたりの単価はむしろ割高。増量という甘い言葉を利用した巧妙な実質値上げでした。",
       "visual_search_queries": [
-        "tax audit investigation document",
-        "magnifying glass financial numbers"
+        "person using calculator shocked expression",
+        "financial math calculation on desk"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "脱税のウソを暴く武器！",
-      "subtitle_color": "yellow",
+      "subtitle_text": "1gあたりの単価が割高",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": null,
+      "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "粉飾決算",
-        "捜査ツール"
+        "割高",
+        "実質値上げ"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "財布のレシート確認してみて。ほら僕だらけ！だから、どの数字も平等に出ると思ってない？",
+      "narration": "さらに狡猾な体験設計の罠。中身の10％に対して袋の面積を15％巨大化させ、視覚で超お得と脳に誤認させていたんです。",
       "visual_search_queries": [
-        "wallet receipt shopping receipt",
-        "person checking receipt"
+        "packaging design scale product size visual illusion",
+        "factory snack packaging process"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "レシートも僕だらけ！",
-      "subtitle_color": "cyan",
+      "subtitle_text": "袋だけ15％巨大化の罠",
+      "subtitle_color": "yellow",
       "subtitle_position": "bottom",
-      "screen_effect": null,
+      "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "レシート",
-        "平等"
+        "巨大化",
+        "誤認"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "人間はお得の文字を見た瞬間、損得の緻密な計算を停止してしまう習性があり、僕もまんまと操られていました。",
+      "visual_search_queries": [
+        "human brain psychology thinking confused",
+        "store discount sign shopping psychology"
+      ],
+      "camera_motion": "static",
+      "subtitle_text": "お得の文字で計算停止",
+      "subtitle_color": "white",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "計算を停止",
+        "操られて"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "得した気分で噛みしめたポテチ、実は人生で一番高い高級スナックだったオチ。あなたのレシート、大丈夫ですか？",
+      "visual_search_queries": [
+        "eating chips with funny regret face couch",
+        "checking grocery receipt store bill"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "実は人生最高額のチップス",
+      "subtitle_color": "cyan",
+      "subtitle_position": "bottom",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "高級スナック",
+        "レシート"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -118,9 +137,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "数学の言葉で世界を見たら",
-    "hook_comment": "財布にあるレシートの合計金額、一番左端の数字は何でしたか？「1」だった人はぜひ教えてください！",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E6%95%B0%E5%AD%A6%E3%81%AE%E8%A8%80%E8%91%89%E3%81%A7%E4%B8%96%E7%95%8C%E3%82%92%E8%A6%8B%E3%81%9F%E3%82%89&tag=asdghgfds-22"
+    "book_title": "価格の心理学 なぜ、その価格だと買ってしまうのか？",
+    "hook_comment": "「増量中！」の文字に騙されて買った経験、あなたにもありませんか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E4%BE%A1%E6%A0%BC%E3%81%AE%E5%BF%83%E7%90%86%E5%AD%A6%20%E3%81%AA%E3%81%9C%E3%80%81%E3%81%9D%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A0%E3%81%A8%E8%B2%B7%E3%81%A3%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E3%81%AE%E3%81%8B%EF%BC%9F&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }

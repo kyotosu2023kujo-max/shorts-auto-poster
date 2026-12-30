@@ -1707,5 +1707,38 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "お得な増量パックで実質値上げされる話 #Shorts",
+    "theme": "増量キャンペーンに隠された実質値上げの体験設計",
+    "selected_theme": "「お得」の正体は値上げだった話",
+    "field": "経済",
+    "key_facts": [
+      "「10％増量」と謳いながら店頭価格をそれ以上に引き上げg単価を吊り上げる手法が存在する",
+      "包装袋を内容量以上に拡大して視覚的なお得感を錯覚させる体験設計が施されている",
+      "「お得」というラベルを見るだけで人間の脳は価格比較の計算を停止してしまう"
+    ],
+    "angle": "体験設計の秘密",
+    "tone": "好奇心",
+    "hook": "増量お得！に飛びつくと大損します。",
+    "hook_type": "損得の警告",
+    "emotion": "好奇心",
+    "comment_prompt": "最近「これ実質値上げじゃない？」って気づいた商品ありますか？",
+    "ending_type": "twist",
+    "opening_line": "増量お得！に飛びつくと大損します。",
+    "style": {
+      "語り口": "軽いツッコミ",
+      "構成": "反転オチ",
+      "視点": "個人の体験",
+      "結末": "余韻",
+      "長さ": "55秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
