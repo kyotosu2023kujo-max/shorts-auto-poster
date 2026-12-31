@@ -73,11 +73,50 @@ def build_reference_text(ref: dict) -> str:
     return "\n".join(lines)
 
 
+WIKIMEDIA_ATTRIBUTION_FILE = "wikimedia-attribution.json"
+
+
+def build_attribution_text() -> str:
+    """Wikimedia Commons の画像出典セクションを作る。
+
+    build_video.py が書く wikimedia-attribution.json を読む。
+    ファイルが無い・空・読めない場合は空文字を返し、説明文は変えない。
+    """
+    if not os.path.exists(WIKIMEDIA_ATTRIBUTION_FILE):
+        return ""
+    try:
+        with open(WIKIMEDIA_ATTRIBUTION_FILE, "r", encoding="utf-8") as f:
+            entries = json.load(f)
+    except Exception as e:
+        print(f"⚠️ 画像出典ファイルの読み込みに失敗しました ({e})。出典は追記しません。")
+        return ""
+    if not entries:
+        return ""
+    lines = ["【画像出典】"]
+    for entry in entries:
+        title = (entry.get("title") or "").removeprefix("File:")
+        artist = (entry.get("artist") or "").strip()
+        license_name = (entry.get("license") or "").strip()
+        page_url = (entry.get("page_url") or "").strip()
+        credit = f"{title}"
+        details = "、".join(part for part in (artist, license_name) if part)
+        if details:
+            credit += f"（{details}）"
+        if page_url:
+            credit += f" {page_url}"
+        lines.append(f"・{credit}")
+    return "\n".join(lines)
+
+
 def build_description(ref: dict | None) -> str:
-    """動画の説明文を作る。参考文献があれば【参考文献】セクションを追加する。"""
+    """動画の説明文を作る。参考文献と画像出典があればセクションを追加する。"""
+    parts = [BASE_DESCRIPTION]
     if ref:
-        return BASE_DESCRIPTION + "\n\n" + build_reference_text(ref)
-    return BASE_DESCRIPTION
+        parts.append(build_reference_text(ref))
+    attribution = build_attribution_text()
+    if attribution:
+        parts.append(attribution)
+    return "\n\n".join(parts)
 
 
 def post_reference_comment(youtube, video_id: str, text: str):
