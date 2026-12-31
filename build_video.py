@@ -4,6 +4,7 @@ import math
 import os
 import random
 import subprocess
+import time
 import urllib.parse
 import urllib.request
 import edge_tts
@@ -47,6 +48,22 @@ FALLBACK_QUERIES = [
     "microscope cells biology",
     "dramatic cinematic light",
 ]
+
+# --- Wikimedia Commons 画像（2026-12-31 方向転換） ---
+# サムネイル・ポリゴンアニメを廃止し、MoviePy シーンの主素材を
+# Wikimedia Commons の高クオリティ画像にする。キー不要・無料。
+# Pexels/Pixabay の動画は、Wikimedia で使える画像が無かったときだけの
+# フォールバック。帰属情報は wikimedia-attribution.json に記録する。
+WIKIMEDIA_WIDTH = 1600  # 取得するサムネイル幅。1080x1920 のカバーに耐える解像度
+WIKIMEDIA_ATTRIBUTION_FILE = "wikimedia-attribution.json"
+
+try:
+    from fetch_wikimedia import download_image as _wikimedia_download
+    from fetch_wikimedia import search_commons as _wikimedia_search
+except Exception as _wikimedia_import_error:  # pragma: no cover
+    _wikimedia_search = None
+    _wikimedia_download = None
+    print(f"⚠️ fetch_wikimedia の読み込みに失敗 ({_wikimedia_import_error})。Wikimedia取得は無効。")
 
 # --- 演出設定の読み込み（デフォルト値フォールバック付き） ---
 DEFAULT_CONFIG = {
@@ -112,7 +129,7 @@ DEFAULT_CONFIG = {
     # 出さない（置き換える）。サムネイル生成に失敗した場合はタイトルカードに
     # フォールバックする。審査で却下→最良のものを採用した場合も、その採用した
     # サムネイルを冒頭に表示する（差し替えは judge_thumbnail.py が行う）。
-    "thumbnail_opening_enabled": True,   # 冒頭サムネイル表示の有効化
+    "thumbnail_opening_enabled": False,  # 2026-12-31 方向転換：サムネイル廃止
     "thumbnail_opening_duration": 2.5,   # 冒頭サムネイルの表示秒数
     "brand_bg_color": [16, 24, 48],    # ハウススタイルの背景色（紺）
     "brand_accent_color": [255, 210, 0],# ハウススタイルのアクセント色（黄）
@@ -123,9 +140,7 @@ DEFAULT_CONFIG = {
     "hook_sfx_path": "",               # 冒頭フックの効果音ファイル（空なら無音）
     "sfx_volume": 0.5,                 # 効果音の音量
     # --- ポリゴン描画（フェーズ1） ---
-    "polygon_enabled": True,          # True = ポリゴン描画を有効化する（全シーンを
-                                       # ポリゴンにする意味ではない。ポリゴンになるのは
-                                       # テンプレート明示指定 or 自動選択でマッチしたシーンだけ）
+    "polygon_enabled": False,         # 2026-12-31 方向転換：ポリゴン廃止
     "polygon_fps": 24,                 # ポリゴン描画のfps
     "polygon_render_width": 1080,      # ポリゴン描画の幅
     "polygon_render_height": 1920,     # ポリゴン描画の高さ
@@ -282,6 +297,136 @@ def download_best_video(queries: list[str], output_path: str, min_duration: floa
                 return True
 
     return False
+
+
+def _wikimedia_license_rank(license_name: str) -> int:
+    """ライセンスの優先度。パブリックドメイン/CC0 を最優先にする。"""
+    name = (license_name or "").lower()
+    if "public domain" in name or "cc0" in name:
+        return 0
+    if name.startswith("cc by") and "sa" not in name:
+        return 1
+    if "cc by-sa" in name:
+        return 2
+    return 3
+
+
+def fetch_wikimedia_image(queries: list[str], output_path: str) -> dict | None:
+    """Wikimedia Commons から使える画像を1枚取得する。
+
+    queries を順に試し、最初に見つかった使える画像をダウンロードする。
+    検索には filetype:bitmap を付け、書籍スキャン（PDF/DjVu）など
+    ビットマップ写真・図版以外を弾く。タイトル一致（intitle:）を先に
+    試して精度を上げ、ダメなら全文検索に落とす。長い自然文クエリは
+    ヒットしにくいため、全文→先頭2語→先頭1語の順にも試す。
+    候補内ではパブリックドメイン/CC0 を優先し、次に解像度の高いものを選ぶ。
+    成功したら帰属情報の dict を返す。1枚も無ければ None。
+    """
+    if _wikimedia_search is None or _wikimedia_download is None:
+        return None
+    # 試す順番（上から順に、最初に当たったものを使う）:
+    #   1. intitle: 全文（タイトル一致＝写っているものが確実。最も精度が高い）
+    #   2. intitle: 先頭2語
+    #   3. 全文（全文検索。説明文の語にも当たるため、関係の薄いものが混ざる）
+    #   4. 先頭2語
+    #   5. 先頭1語
+    # クエリ単位で短縮するのではなく、短縮レベルごとに全クエリを回す
+    # （関係の薄い短縮語が、他のクエリの全文より先に当たるのを防ぐ）。
+    queries = [q for q in (queries or []) if q]
+
+    def _intitle(q: str) -> str:
+        return f'intitle:"{q}"' if " " in q else f"intitle:{q}"
+
+    ordered: list[str] = []
+    for q in queries:
+        ordered.append(_intitle(q))
+    for q in queries:
+        words = q.split()
+        if len(words) > 2:
+            ordered.append(_intitle(" ".join(words[:2])))
+    for q in queries:
+        ordered.append(q)
+    for q in queries:
+        words = q.split()
+        if len(words) > 2:
+            ordered.append(" ".join(words[:2]))
+    for q in queries:
+        words = q.split()
+        if len(words) > 1:
+            ordered.append(words[0])
+    seen = set()
+    for variant in ordered:
+        if variant in seen:
+            continue
+        seen.add(variant)
+        try:
+            results = _wikimedia_search(
+                variant + " filetype:bitmap", limit=5, width=WIKIMEDIA_WIDTH
+            )
+        except Exception as e:
+            print(f"⚠️ Wikimedia検索に失敗 ({variant}): {e}")
+            time.sleep(0.5)
+            continue
+        # 検索の合間に少し間を置く（Commons の混雑エラーを減らす）
+        time.sleep(0.5)
+        usable = [
+            r for r in results
+            if r.get("image_url")
+            and (r.get("width") or 0) >= 800
+            and (r.get("height") or 0) >= 500
+            and not (r.get("title", "").lower().endswith((".pdf", ".djvu")))
+            and "icon" not in r.get("title", "").lower()
+            and "logo" not in r.get("title", "").lower()
+        ]
+        if not usable:
+            continue
+        usable.sort(key=lambda r: (
+            _wikimedia_license_rank(r.get("license", "")),
+            -(r.get("width") or 0),
+        ))
+        item = usable[0]
+        try:
+            size = _wikimedia_download(item["image_url"], output_path)
+        except Exception as e:
+            print(f"⚠️ Wikimediaダウンロードに失敗 ({item.get('title')}): {e}")
+            continue
+        if size <= 0 or not os.path.exists(output_path):
+            continue
+        try:
+            with Image.open(output_path) as im:
+                im.verify()
+        except Exception as e:
+            print(f"⚠️ Wikimedia画像が壊れています ({item.get('title')}): {e}")
+            continue
+        print(f"🖼️ Wikimedia: {item.get('title')} ({item.get('license') or 'ライセンス不明'}, {size} bytes)")
+        return {
+            "title": item.get("title", ""),
+            "page_url": item.get("page_url", ""),
+            "image_url": item.get("image_url", ""),
+            "license": item.get("license", ""),
+            "license_url": item.get("license_url", ""),
+            "artist": item.get("artist", ""),
+            "credit": item.get("credit", ""),
+            "query": variant,
+            "local_path": output_path,
+            "size_bytes": size,
+        }
+    return None
+
+
+def image_cover_clip(image_path: str, duration: float) -> ImageClip:
+    """静止画を 1080x1920 にカバー（中央クロップ）して ImageClip にする。"""
+    with Image.open(image_path) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        scale = max(VIDEO_WIDTH / w, VIDEO_HEIGHT / h)
+        nw, nh = int(round(w * scale)), int(round(h * scale))
+        im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+        x0 = (nw - VIDEO_WIDTH) // 2
+        y0 = (nh - VIDEO_HEIGHT) // 2
+        im = im.crop((x0, y0, x0 + VIDEO_WIDTH, y0 + VIDEO_HEIGHT))
+        frame = np.asarray(im)
+    return ImageClip(frame).set_duration(duration)
 
 
 async def generate_voice(text: str, output_path: str, voice: str) -> float:
@@ -957,9 +1102,10 @@ async def build_main():
     
     scene_clips = []
     audio_clips = []
-    
+
     temp_files = []
     first_bg_clip = None
+    wikimedia_attribution = []  # この動画で使った Wikimedia 画像の帰属情報
     
     try:
         # 冒頭タイトルカード（ハウススタイル）
@@ -993,22 +1139,27 @@ async def build_main():
             # で扱う。明示指定がある場合と polygon_enabled が False の場合は従来通り。
             polygon_ok = False
             scene_dict = scene.model_dump()
-            resolved_engine = getattr(scene, "render_engine", "moviepy") or "moviepy"
-            explicit_template = getattr(scene, "polygon_template", "") or ""
-            if explicit_template:
-                resolved_templates = [
-                    t.strip() for t in explicit_template.split("+") if t.strip()
-                ]
+            # 2026-12-31 方向転換：ポリゴン廃止。polygon_enabled が False の
+            # ときは型の自動選択自体を呼ばず、全シーン MoviePy にする。
+            if not CONFIG.get("polygon_enabled", False):
+                resolved_engine, resolved_templates = "moviepy", []
             else:
-                try:
-                    from polygon.scene_plan import resolve_scene as _resolve_scene
-                    resolved_engine, resolved_templates = _resolve_scene(
-                        scene_dict, script.theme, getattr(script, "field", ""),
-                        label=f"シーン {i+1}",
-                    )
-                except Exception as e:
-                    print(f"⚠️ シーン {i+1}: 型の自動選択に失敗 ({e})。MoviePyで作ります。")
-                    resolved_engine, resolved_templates = "moviepy", []
+                resolved_engine = getattr(scene, "render_engine", "moviepy") or "moviepy"
+                explicit_template = getattr(scene, "polygon_template", "") or ""
+                if explicit_template:
+                    resolved_templates = [
+                        t.strip() for t in explicit_template.split("+") if t.strip()
+                    ]
+                else:
+                    try:
+                        from polygon.scene_plan import resolve_scene as _resolve_scene
+                        resolved_engine, resolved_templates = _resolve_scene(
+                            scene_dict, script.theme, getattr(script, "field", ""),
+                            label=f"シーン {i+1}",
+                        )
+                    except Exception as e:
+                        print(f"⚠️ シーン {i+1}: 型の自動選択に失敗 ({e})。MoviePyで作ります。")
+                        resolved_engine, resolved_templates = "moviepy", []
             if (resolved_engine == "polygon"
                     and CONFIG.get("polygon_enabled", False)
                     and resolved_templates):
@@ -1033,14 +1184,28 @@ async def build_main():
                     print(f"⚠️ シーン {i+1} のポリゴン描画に失敗 ({e})。MoviePyにフォールバックします。")
 
             if not polygon_ok:
-                video_path = f"temp_video_{i}.mp4"
-                temp_files.append(video_path)
-
                 # 正しい属性名 visual_search_queries を使用
                 queries = scene.visual_search_queries if scene.visual_search_queries else [script.title]
-                success = download_best_video(queries, video_path, min_duration=2.0)
+                # 2026-12-31 方向転換：主素材は Wikimedia Commons の画像。
+                # 使える画像が無いときだけ従来の Pexels/Pixabay 動画に
+                # フォールバックし、それも無ければ単色背景になる。
+                wiki_path = f"temp_wikimedia_{i}.img"
+                temp_files.append(wiki_path)
+                wiki_info = fetch_wikimedia_image(queries, wiki_path)
+                if wiki_info is not None:
+                    wiki_info["scene_index"] = i + 1
+                    wikimedia_attribution.append(wiki_info)
+                    bg_clip = image_cover_clip(wiki_path, duration)
+                    print(f"🖼️ シーン {i+1} は Wikimedia 画像を使います。")
+                    success = True
+                else:
+                    video_path = f"temp_video_{i}.mp4"
+                    temp_files.append(video_path)
+                    success = download_best_video(queries, video_path, min_duration=2.0)
 
-                if not success or not os.path.exists(video_path):
+                if wiki_info is not None:
+                    pass  # bg_clip は Wikimedia 画像で設定済み
+                elif not success or not os.path.exists(video_path):
                     print(f"⚠️ シーン {i+1} の素材取得に失敗。単色背景にフォールバックします。")
                     bg_clip = ColorClip(size=(VIDEO_WIDTH, VIDEO_HEIGHT), color=(20, 20, 30), duration=duration)
                 else:
@@ -1219,6 +1384,15 @@ async def build_main():
                 audio_clips.insert(0, AudioClip(
                     make_frame=_silent_stereo_frame, duration=card_dur, fps=44100))
                 print(f"⚠️ 冒頭サムネイルの生成に失敗したためタイトルカードにフォールバックしました（{card_dur}秒）。")
+
+        # Wikimedia 帰属情報を書き出す（使わなかった場合も空リストで作る。
+        # アーティファクトに含めるため、ファイルは必ず存在させる）。
+        try:
+            with open(WIKIMEDIA_ATTRIBUTION_FILE, "w", encoding="utf-8") as f:
+                json.dump(wikimedia_attribution, f, ensure_ascii=False, indent=2)
+            print(f"📝 Wikimedia 帰属情報を {WIKIMEDIA_ATTRIBUTION_FILE} に記録しました（{len(wikimedia_attribution)}件）。")
+        except Exception as e:
+            print(f"⚠️ Wikimedia 帰属情報の書き出しに失敗 ({e})。")
 
         print("🔗 すべてのシーンを結合中...")
         final_video = concatenate_videoclips(scene_clips, method="compose")
