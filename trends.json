@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T06:27:29+09:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:27:23+09:00",
   "credits_used": 0,
   "sources": {
     "buncho": {
@@ -13,45 +13,44 @@
   "summary": {
     "median_vph_trending": null,
     "median_duration_trending_s": null,
-    "median_duration_buncho_s": 29.0,
+    "median_duration_buncho_s": 32.0,
     "median_duration_assyuku_s": null,
-    "median_views_buncho": 4370000,
+    "median_views_buncho": 4400000,
     "top_velocity": {
       "title": "やっと眠ったママを起こすまいと、家族が大慌て",
-      "vph": 187385
+      "vph": 171394
     }
   },
   "top_trending": [],
   "buncho": {
-    "updated_at": "2026年12月31日 06:25 JST",
-    "pool_size": 375,
-    "median_views": 4370000,
+    "updated_at": "2027年01月01日 06:25 JST",
+    "pool_size": 370,
+    "median_views": 4400000,
     "top_velocity": {
       "title": "やっと眠ったママを起こすまいと、家族が大慌て",
-      "vph": 187385
+      "vph": 171394
     },
     "genre_counts": {
-      "お笑い・コント": 11,
-      "スポーツ": 6,
-      "恋愛・修羅場": 2,
+      "お笑い・コント": 16,
+      "スポーツ": 4,
       "ショートドラマ・スカッと": 1,
+      "恋愛・修羅場": 1,
       "映画紹介・解説": 1,
-      "その他": 29
+      "その他": 27
     },
     "hook_type_counts": {
-      "セリフ先出し型": 5,
+      "セリフ先出し型": 4,
+      "決定的瞬間の切り取り型": 3,
       "答えを伏せる型": 1,
-      "決定的瞬間の切り取り型": 2,
-      "数字・ランキング先出し型": 1,
-      "やってみた・結果予告型": 1
+      "数字・ランキング先出し型": 1
     },
     "top": [
       {
         "rank": 1,
         "title": "やっと眠ったママを起こすまいと、家族が大慌て",
         "channel": "堂々ストーリー",
-        "views": 17695568,
-        "vph": 187385,
+        "views": 20298879,
+        "vph": 171394,
         "duration_s": 20,
         "published_at": "2026年12月27日",
         "title_patterns": [],
@@ -61,8 +60,8 @@
         "rank": 2,
         "title": "ショートドラマ・スカッと",
         "channel": "1分の感動",
-        "views": 16151436,
-        "vph": 104095,
+        "views": 16650001,
+        "vph": 92934,
         "duration_s": 20,
         "published_at": "2026年12月24日",
         "title_patterns": [],
@@ -72,8 +71,8 @@
         "rank": 3,
         "title": "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
         "channel": "世界おもしろ劇場",
-        "views": 12080933,
-        "vph": 110411,
+        "views": 12190983,
+        "vph": 91374,
         "duration_s": 32,
         "published_at": "2026年12月26日",
         "title_patterns": [
@@ -83,23 +82,23 @@
       },
       {
         "rank": 4,
-        "title": "恋愛・修羅場",
-        "channel": "三つ葉のクローバー",
-        "views": 11191186,
-        "vph": 59759,
-        "duration_s": 22,
-        "published_at": "2026年12月23日",
+        "title": "お笑い・コント",
+        "channel": "X最高",
+        "views": 8877745,
+        "vph": 66881,
+        "duration_s": 12,
+        "published_at": "2026年12月26日",
         "title_patterns": [],
         "hook_type": null
       },
       {
         "rank": 5,
         "title": "お笑い・コント",
-        "channel": "X最高",
-        "views": 7606529,
-        "vph": 69951,
-        "duration_s": 12,
-        "published_at": "2026年12月26日",
+        "channel": "千年ぶりのYouTube",
+        "views": 7739123,
+        "vph": 62015,
+        "duration_s": 14,
+        "published_at": "2026年12月27日",
         "title_patterns": [],
         "hook_type": null
       },
@@ -107,8 +106,8 @@
         "rank": 6,
         "title": "志村けんのバカ殿が見せた本物の刀さばきと、由紀さおりの回で抜かなかった刀",
         "channel": "海外ごちゃまぜ",
-        "views": 7362447,
-        "vph": 68174,
+        "views": 7610812,
+        "vph": 57660,
         "duration_s": 23,
         "published_at": "2026年12月26日",
         "title_patterns": [
@@ -118,67 +117,45 @@
       },
       {
         "rank": 7,
-        "title": "【千と千尋の神隠し】舞台版のリン、声がアニメそのまま",
-        "channel": "やあ",
-        "views": 7340793,
-        "vph": 39642,
-        "duration_s": 16,
-        "published_at": "2026年12月23日",
-        "title_patterns": [],
-        "hook_type": null
+        "title": "好きな高級ブランドランキング1位を予想 #月曜から夜ふかし #マツコ・デラックス#マツコ #デラックス",
+        "channel": "POU SQUID GMOD",
+        "views": 6770654,
+        "vph": 78372,
+        "duration_s": 60,
+        "published_at": "2026年12月28日",
+        "title_patterns": [
+          "number_shock"
+        ],
+        "hook_type": "数字の衝撃"
       },
       {
         "rank": 8,
-        "title": "お笑い・コント",
-        "channel": "千年ぶりのYouTube",
-        "views": 7164250,
-        "vph": 71078,
-        "duration_s": 14,
-        "published_at": "2026年12月27日",
+        "title": "バズった！子どもの名場面",
+        "channel": "きんぐのタメニナルハナシ",
+        "views": 6673354,
+        "vph": 73809,
+        "duration_s": 42,
+        "published_at": "2026年12月28日",
         "title_patterns": [],
         "hook_type": null
       },
       {
         "rank": 9,
-        "title": "香水職人が 全従業員を集めた理由",
-        "channel": "昭和ノスタルジックch",
-        "views": 6889869,
-        "vph": 38834,
-        "duration_s": 42,
-        "published_at": "2026年12月23日",
-        "title_patterns": [
-          "question_why"
-        ],
-        "hook_type": "常識の否定"
-      },
-      {
-        "rank": 11,
         "title": "ただの寝たふりで、サンタに会う方法 #3dアニメ #ただのモノ工房",
         "channel": "ただのモノ工房",
-        "views": 6222718,
-        "vph": 40288,
+        "views": 6288377,
+        "vph": 35237,
         "duration_s": 60,
         "published_at": "2026年12月24日",
         "title_patterns": [],
         "hook_type": null
       },
       {
-        "rank": 12,
-        "title": "新着ランクイン",
-        "channel": "POU SQUID GMOD",
-        "views": 6149026,
-        "vph": 98555,
-        "duration_s": 60,
-        "published_at": "2026年12月28日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 13,
+        "rank": 10,
         "title": "ボーちゃん直伝の「指編み」が簡単すぎた！かぎ針なしで毛糸さえあればマフラーが完成する神テク！",
         "channel": "名場面が好き",
-        "views": 5835908,
-        "vph": 152054,
+        "views": 6277215,
+        "vph": 100628,
         "duration_s": 27,
         "published_at": "2026年12月29日",
         "title_patterns": [
@@ -187,11 +164,11 @@
         "hook_type": "共感の問いかけ"
       },
       {
-        "rank": 14,
+        "rank": 11,
         "title": "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts",
         "channel": "PanoL",
-        "views": 5697390,
-        "vph": 67498,
+        "views": 6183987,
+        "vph": 57044,
         "duration_s": 31,
         "published_at": "2026年12月27日",
         "title_patterns": [
@@ -200,13 +177,46 @@
         "hook_type": "常識の否定"
       },
       {
-        "rank": 15,
+        "rank": 12,
+        "title": "お笑い・コント",
+        "channel": "バズリリカル",
+        "views": 6120214,
+        "vph": 53192,
+        "duration_s": 38,
+        "published_at": "2026年12月27日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 13,
         "title": "恋愛・修羅場",
         "channel": "ミームの虫",
-        "views": 5688186,
-        "vph": 43786,
+        "views": 6030545,
+        "vph": 39182,
         "duration_s": 32,
         "published_at": "2026年12月25日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 14,
+        "title": "侍への転職クエスト 畳斬り試験が難しすぎた #shorts",
+        "channel": "ホワイトエンジニア",
+        "views": 5745512,
+        "vph": 43390,
+        "duration_s": 33,
+        "published_at": "2026年12月26日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 15,
+        "title": "モカが復帰した途端論争が起きてしまったILLIT！？",
+        "channel": "中の人は韓国人",
+        "views": 5436211,
+        "vph": 66480,
+        "duration_s": 36,
+        "published_at": "2026年12月28日",
         "title_patterns": [],
         "hook_type": null
       },
@@ -214,63 +224,30 @@
         "rank": 16,
         "title": "お笑い・コント",
         "channel": "バズリリカル",
-        "views": 5626326,
-        "vph": 61788,
-        "duration_s": 38,
-        "published_at": "2026年12月27日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 17,
-        "title": "お笑い・コント",
-        "channel": "バズリリカル",
-        "views": 5187929,
-        "vph": 38887,
+        "views": 5349292,
+        "vph": 33983,
         "duration_s": 56,
         "published_at": "2026年12月25日",
         "title_patterns": [],
         "hook_type": null
       },
       {
+        "rank": 17,
+        "title": "お笑い・コント",
+        "channel": "あやしいでっかいじゃがいも",
+        "views": 5129358,
+        "vph": 35801,
+        "duration_s": 37,
+        "published_at": "2026年12月26日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
         "rank": 18,
-        "title": "モカが復帰した途端論争が起きてしまったILLIT！？",
-        "channel": "中の人は韓国人",
-        "views": 5170235,
-        "vph": 89493,
-        "duration_s": 36,
-        "published_at": "2026年12月28日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 19,
-        "title": "バズった！子どもの名場面",
-        "channel": "きんぐのタメニナルハナシ",
-        "views": 5106566,
-        "vph": 76889,
-        "duration_s": 42,
-        "published_at": "2026年12月28日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 20,
-        "title": "薬を飲んだふりをして相手を欺く方法",
-        "channel": "ふわふわタイム",
-        "views": 5065465,
-        "vph": 29511,
-        "duration_s": 27,
-        "published_at": "2026年12月24日",
-        "title_patterns": [],
-        "hook_type": null
-      },
-      {
-        "rank": 21,
         "title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
         "channel": "響く風景",
-        "views": 4904476,
-        "vph": 78007,
+        "views": 5119717,
+        "vph": 58934,
         "duration_s": 14,
         "published_at": "2026年12月28日",
         "title_patterns": [
@@ -278,6 +255,28 @@
           "number_shock"
         ],
         "hook_type": "共感の問いかけ"
+      },
+      {
+        "rank": 19,
+        "title": "お笑い・コント",
+        "channel": "バズランカー",
+        "views": 4762361,
+        "vph": 34987,
+        "duration_s": 30,
+        "published_at": "2026年12月26日",
+        "title_patterns": [],
+        "hook_type": null
+      },
+      {
+        "rank": 20,
+        "title": "スポーツ",
+        "channel": "混血のカレコレ",
+        "views": 4637234,
+        "vph": 41251,
+        "duration_s": 48,
+        "published_at": "2026年12月27日",
+        "title_patterns": [],
+        "hook_type": null
       }
     ]
   },
@@ -303,14 +302,19 @@
         "share": 0.333
       },
       {
-        "hook_type": "常識の否定",
+        "hook_type": "共感の問いかけ",
         "count": 2,
         "share": 0.333
       },
       {
-        "hook_type": "共感の問いかけ",
-        "count": 2,
-        "share": 0.333
+        "hook_type": "数字の衝撃",
+        "count": 1,
+        "share": 0.167
+      },
+      {
+        "hook_type": "常識の否定",
+        "count": 1,
+        "share": 0.167
       }
     ],
     "title_patterns": [
@@ -325,13 +329,13 @@
         ]
       },
       {
-        "pattern": "question_why",
-        "name_ja": "問いかけ・理由型",
+        "pattern": "number_shock",
+        "name_ja": "数字の衝撃型",
         "count": 2,
         "share": 0.286,
         "example_titles": [
-          "香水職人が 全従業員を集めた理由",
-          "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts"
+          "好きな高級ブランドランキング1位を予想 #月曜から夜ふかし #マツコ・デラックス#マツコ #デラックス",
+          "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】"
         ]
       },
       {
@@ -345,44 +349,44 @@
         ]
       },
       {
-        "pattern": "number_shock",
-        "name_ja": "数字の衝撃型",
+        "pattern": "question_why",
+        "name_ja": "問いかけ・理由型",
         "count": 1,
         "share": 0.143,
         "example_titles": [
-          "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】"
+          "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts"
         ]
       }
     ],
     "length": {
       "median_s_trending": null,
-      "median_s_buncho": 29.0,
+      "median_s_buncho": 32.0,
       "median_s_assyuku": null,
       "note": "流行全体は20〜40秒中心だが、圧縮雑学型は52〜60秒。当チャンネルは55秒前後の圧縮構成を維持する。"
     },
     "genres": [
       {
         "genre": "その他",
-        "count": 29,
+        "count": 27,
         "source": "buncho"
       },
       {
         "genre": "お笑い・コント",
-        "count": 11,
+        "count": 16,
         "source": "buncho"
       },
       {
         "genre": "スポーツ",
-        "count": 6,
-        "source": "buncho"
-      },
-      {
-        "genre": "恋愛・修羅場",
-        "count": 2,
+        "count": 4,
         "source": "buncho"
       },
       {
         "genre": "ショートドラマ・スカッと",
+        "count": 1,
+        "source": "buncho"
+      },
+      {
+        "genre": "恋愛・修羅場",
         "count": 1,
         "source": "buncho"
       },
@@ -404,7 +408,7 @@
       "evidence": {
         "source": "buncho",
         "video_title": "SASUKEにチャレンジした海外勢が凄すぎると話題に！",
-        "vph": 110411
+        "vph": 91374
       }
     },
     {
@@ -417,59 +421,7 @@
       "evidence": {
         "source": "buncho",
         "video_title": "志村けんのバカ殿が見せた本物の刀さばきと、由紀さおりの回で抜かなかった刀",
-        "vph": 68174
-      }
-    },
-    {
-      "theme": "宝くじを買う人ほど損をするのに買い続ける理由",
-      "field": "数学",
-      "hook_type": "常識の否定",
-      "title_pattern": "question_why",
-      "title_example": "宝くじを買う人ほど損するのに買い続ける理由 #Shorts",
-      "why": "「答えを伏せる型（理由）」が流行。答えを最後まで伏せる構成と期待値ネタの相性が良い。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "診察室を出てなぜかひたすらペコペコし続ける飼い主と待合室の全ワンコが飼い主さんの膝の上に避難した理由とは？ #柴犬 #病院 #shorts",
-        "vph": 67498
-      }
-    },
-    {
-      "theme": "「無料」という言葉に弱いのは脳の仕組みだった話",
-      "field": "大衆心理",
-      "hook_type": "常識の否定",
-      "title_pattern": "question_why",
-      "title_example": "「無料」に弱いのは脳の仕組みだった話 #Shorts",
-      "why": "「なぜ・理由」型の問いかけタイトルが強い日は、日常の違和感を問う心理ネタが作りやすい。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "香水職人が 全従業員を集めた理由",
-        "vph": 38834
-      }
-    },
-    {
-      "theme": "「みんなやってるよ」の一言で財布が開く仕組み",
-      "field": "大衆心理",
-      "hook_type": "共感の問いかけ",
-      "title_pattern": "dialogue_first",
-      "title_example": "「みんなやってるよ」と言われたら財布が開く理由 #Shorts",
-      "why": "「セリフ先出し型」が冒頭の型で最多。強いセリフを題名と1カット目に置く型を心理ネタに転用する。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "ボーちゃん直伝の「指編み」が簡単すぎた！かぎ針なしで毛糸さえあればマフラーが完成する神テク！",
-        "vph": 152054
-      }
-    },
-    {
-      "theme": "「あと1人だけ」と言われると断れなくなる心理",
-      "field": "大衆心理",
-      "hook_type": "共感の問いかけ",
-      "title_pattern": "dialogue_first",
-      "title_example": "「あと1人だけ」と言われると断れない理由 #Shorts",
-      "why": "セリフ先出し型の流行に合わせ、日常のセリフをフックにした心理ネタ。",
-      "evidence": {
-        "source": "buncho",
-        "video_title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
-        "vph": 78007
+        "vph": 57660
       }
     },
     {
@@ -481,8 +433,8 @@
       "why": "「数字ギャップを冒頭に置く型」が流行の上位で強い。金額の前後比較は数字型と相性が良い。",
       "evidence": {
         "source": "buncho",
-        "video_title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
-        "vph": 78007
+        "video_title": "好きな高級ブランドランキング1位を予想 #月曜から夜ふかし #マツコ・デラックス#マツコ #デラックス",
+        "vph": 78372
       }
     },
     {
@@ -495,7 +447,59 @@
       "evidence": {
         "source": "buncho",
         "video_title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
-        "vph": 78007
+        "vph": 58934
+      }
+    },
+    {
+      "theme": "平均年収の「平均」に騙されている話",
+      "field": "統計",
+      "hook_type": "数字の衝撃",
+      "title_pattern": "number_shock",
+      "title_example": "平均年収に騙されている話 #Shorts",
+      "why": "スポーツの数字比較ネタが上位に多い日は、数字の裏側を暴く統計ネタが刺さりやすい。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "好きな高級ブランドランキング1位を予想 #月曜から夜ふかし #マツコ・デラックス#マツコ #デラックス",
+        "vph": 78372
+      }
+    },
+    {
+      "theme": "プロ野球の「打率3割」のすごさを確率で見た話",
+      "field": "統計",
+      "hook_type": "数字の衝撃",
+      "title_pattern": "number_shock",
+      "title_example": "打率3割がどれだけすごいか確率で見た話 #Shorts",
+      "why": "スポーツ系が週間ランキング最多の日は、スポーツ×数字の橋渡しネタが作りやすい。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
+        "vph": 58934
+      }
+    },
+    {
+      "theme": "「みんなやってるよ」の一言で財布が開く仕組み",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「みんなやってるよ」と言われたら財布が開く理由 #Shorts",
+      "why": "「セリフ先出し型」が冒頭の型で最多。強いセリフを題名と1カット目に置く型を心理ネタに転用する。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "ボーちゃん直伝の「指編み」が簡単すぎた！かぎ針なしで毛糸さえあればマフラーが完成する神テク！",
+        "vph": 100628
+      }
+    },
+    {
+      "theme": "「あと1人だけ」と言われると断れなくなる心理",
+      "field": "大衆心理",
+      "hook_type": "共感の問いかけ",
+      "title_pattern": "dialogue_first",
+      "title_example": "「あと1人だけ」と言われると断れない理由 #Shorts",
+      "why": "セリフ先出し型の流行に合わせ、日常のセリフをフックにした心理ネタ。",
+      "evidence": {
+        "source": "buncho",
+        "video_title": "モカが帰ってきた「逮捕しちゃうぞ」、4人のときと見比べると…【ILLIT】",
+        "vph": 58934
       }
     }
   ],
