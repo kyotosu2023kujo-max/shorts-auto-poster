@@ -30,27 +30,6 @@ jobs:
         with:
           python-version: '3.11'
 
-      # --- 1b. Node.js とポリゴン描画用ブラウザのセットアップ（フェーズ1） ---
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: polygon/package-lock.json
-
-      - name: Cache Puppeteer browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/puppeteer
-          key: puppeteer-${{ runner.os }}-${{ hashFiles('polygon/package-lock.json') }}
-
-      - name: Install polygon dependencies
-        working-directory: polygon
-        run: npm ci
-        # puppeteer（フル版）が Chrome for Testing を自動ダウンロードする。
-        # 試作の /opt/meta-chromium/chrome や hatch-webgl フラグはこのVM専用のため使わない。
-        # build_video.py が内部で `node polygon/render.js` を呼ぶため、Node.jsがPATHにあることが条件。
-
       # --- 1. ffmpeg および日本語フォントのインストール ---
       - name: Install ffmpeg and Fonts
         run: |
@@ -105,34 +84,12 @@ jobs:
           python judge_video.py output_shorts.mp4 --output judge_result.json || true
           cat judge_result.json
 
-      # --- 4b. サムネイル生成（失敗しても動画投稿は止めない） ---
-      # build_main の中で既に冒頭表示用のサムネイルを作っているため、
-      # ある場合は作り直さずそれを使う（--skip-if-exists）。
-      - name: Generate Thumbnail
-        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
-        continue-on-error: true
-        run: |
-          python build_thumbnail.py --skip-if-exists
-
-      # --- 4b2. サムネイル審査（却下なら最大2回バリエーションを作り直す） ---
-      # 判定は「視聴者が押したくなるか」と「人の手で作られたように見えるか」の2指標。
-      # 2回作り直しても通らなければ最良のものを採用し、Discordに人の目での
-      # 確認を促す。審査自体が失敗しても動画投稿は止めない。
-      # 採用したサムネイルで動画の冒頭（thumbnail_intro.json の秒数分）を差し替える。
-      # Predict Views（4c）の前に置く。Predict Views は thumbnail_judgement.json
-      # があればスコアを読むため。
-      - name: Judge Thumbnail
-        if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          python judge_thumbnail.py thumbnail.png --patch-video output_shorts.mp4
-
       # --- 4c. 再生回数・エンゲージメント予想（公開前に prediction.json を出す） ---
-      # 失敗しても投稿は止めない。サムネイル審査 (thumbnail_judgement.json)・
-      # 動画審査 (judge_result.json) があればスコアも読む。無ければ台本だけで予想する。
+      # 失敗しても投稿は止めない。動画審査 (judge_result.json)
+      # があればスコアも読む。無ければ台本だけで予想する。
+      # （2026-12-31: サムネイル廃止のため Generate Thumbnail / Judge Thumbnail
+      #  を削除。predict_views.py は thumbnail_judgement.json が無くても
+      #  台本だけで予想する。）
       - name: Predict Views
         if: "${{ github.event.inputs.action == 'build_and_upload' || github.event.inputs.action == 'generate' || github.event_name == 'schedule' }}"
         continue-on-error: true
@@ -150,9 +107,7 @@ jobs:
           name: shorts-video-${{ github.run_id }}
           path: |
             output_shorts.mp4
-            thumbnail.png
-            thumbnail_meta.json
-            thumbnail_judgement.json
+            wikimedia-attribution.json
             judge_result.json
             prediction.json
           retention-days: 90
