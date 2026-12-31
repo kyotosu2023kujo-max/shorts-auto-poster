@@ -1,0 +1,31 @@
+name: Test YouTube Analytics Access
+
+# 一時的な診断用ワークフロー。テスト完了後に削除すること。
+# YouTube OAuth トークンで Data API と Analytics API が使えるか試すだけ。
+# 動画のアップロード・コメント投稿・変更は一切行わない。
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google client libs
+        run: python -m pip install --upgrade pip google-api-python-client google-auth-oauthlib
+
+      - name: Run analytics access test
+        env:
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: python test_analytics.py
