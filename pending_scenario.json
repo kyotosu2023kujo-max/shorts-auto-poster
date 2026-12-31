@@ -1,135 +1,135 @@
 {
-  "title": "お得な増量パックで実質値上げされる話 #Shorts",
-  "theme": "増量キャンペーンに隠された実質値上げの体験設計",
-  "field": "経済",
+  "title": "最後の1個を奪い合って全員破滅する罠 #Shorts",
+  "theme": "「残り1個」の表示に騙される心理（希少性のヒューリスティックと勝者の呪い）",
+  "field": "大衆心理",
   "key_facts": [
-    "「10％増量」と謳いながら店頭価格をそれ以上に引き上げg単価を吊り上げる手法が存在する",
-    "包装袋を内容量以上に拡大して視覚的なお得感を錯覚させる体験設計が施されている",
-    "「お得」というラベルを見るだけで人間の脳は価格比較の計算を停止してしまう"
+    "「残り1個」という表示を見た瞬間、脳の論理的思考を司る前頭前野の活動が著しく低下し、損失を恐れる扁桃体が暴走する",
+    "ウォチェルらの心理学実験により、全く同じ瓶入りクッキーでも「残り2個」のほうが「10個」ある時より価値や美味しさが2倍近く高く評価される",
+    "見えない他人に奪われる恐怖から、ゲーム理論における「勝者の呪い」が働き、不要なものまで競り勝つために高値で購入してしまう"
   ],
-  "angle": "体験設計の秘密",
-  "hook": "増量お得！に飛びつくと大損します。",
+  "angle": "不条理のゲーム理論",
+  "hook": "残りわずかを見ると確実にカモられます",
   "hook_type": "損得の警告",
-  "emotion": "好奇心",
-  "comment_prompt": "最近「これ実質値上げじゃない？」って気づいた商品ありますか？",
-  "ending_type": "twist",
-  "opening_line": "増量お得！に飛びつくと大損します。",
+  "emotion": "笑い",
+  "comment_prompt": "深夜のネット通販で「残り1個」に釣られて買った、一番いらなかった物はなんですか？",
+  "ending_type": "question",
+  "opening_line": "残りわずかを見ると確実にカモられます。",
   "scenes": [
     {
-      "narration": "増量お得！に飛びつくと大損します。昨日スーパーで10％増量中のポテチを見つけて、ドヤ顔でカゴに入れた僕ですが、",
+      "narration": "残りわずかを見ると確実にカモられます。もし深夜の私がネット通販で「残り1点」という文字を見かけたらどうなるか。",
       "visual_search_queries": [
-        "supermarket snack aisle potato chips shopping",
-        "excited customer holding grocery items"
+        "online shopping laptop late night",
+        "red urgent notification badge"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "増量お得に飛びつくと大損",
+      "subtitle_text": "残り1点に釣られるとカモられます",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "増量",
-        "大損"
+        "残りわずか",
+        "カモられます"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "家に帰って以前の空袋と比べたら衝撃。なんと増量前の定価より、店頭価格が20％も吊り上げられていたんです。",
+      "narration": "私の脳内では損失回避の警報がけたたましく鳴り響き、論理を司る前頭前野の機能が一瞬でシャットダウンします。",
       "visual_search_queries": [
-        "comparing two snack bags close up shocked",
-        "price tag supermarket inflation sticker"
+        "human brain glowing warning light",
+        "stressed person panic buying"
       ],
-      "camera_motion": "static",
-      "subtitle_text": "価格が20％も上がってた",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "脳の論理機能が一瞬で停止する",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "定価",
-        "20％"
+        "損失回避",
+        "シャットダウン"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "電卓で計算したら、1グラムあたりの単価はむしろ割高。増量という甘い言葉を利用した巧妙な実質値上げでした。",
+      "narration": "心理学の実験では、クッキーの瓶に残り2個しかない場合、10個ある時より味が2倍高く評価される不条理が起きます。",
       "visual_search_queries": [
-        "person using calculator shocked expression",
-        "financial math calculation on desk"
+        "cookie jar with two cookies left",
+        "psychology lab experiment counter"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "1gあたりの単価が割高",
+      "subtitle_text": "残り2個で価値が2倍に跳ね上がる",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "割高",
-        "実質値上げ"
+        "2倍高く評価",
+        "不条理"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "さらに狡猾な体験設計の罠。中身の10％に対して袋の面積を15％巨大化させ、視覚で超お得と脳に誤認させていたんです。",
+      "narration": "さらに「誰かに取られる」という見えないライバルを想像した瞬間、ゲーム理論でいうオークションの罠が炸裂。",
       "visual_search_queries": [
-        "packaging design scale product size visual illusion",
-        "factory snack packaging process"
+        "auctioneer gavel slamming fast",
+        "crowd reaching for single item"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "袋だけ15％巨大化の罠",
+      "camera_motion": "zoom_in",
+      "subtitle_text": "見えないライバルに競り勝とうとする",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "巨大化",
-        "誤認"
+        "オークションの罠",
+        "ライバル"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "人間はお得の文字を見た瞬間、損得の緻密な計算を停止してしまう習性があり、僕もまんまと操られていました。",
+      "narration": "商品そのものではなく他人に競り勝つ快感のためだけに、全く不要な高額オプションまでポチってしまいます。",
       "visual_search_queries": [
-        "human brain psychology thinking confused",
-        "store discount sign shopping psychology"
+        "clicking buy button fast close up",
+        "credit card payment approved funny"
       ],
       "camera_motion": "static",
-      "subtitle_text": "お得の文字で計算停止",
+      "subtitle_text": "勝つ快感のためだけにポチる",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "計算を停止",
-        "操られて"
+        "競り勝つ快感",
+        "ポチって"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "得した気分で噛みしめたポテチ、実は人生で一番高い高級スナックだったオチ。あなたのレシート、大丈夫ですか？",
+      "narration": "翌朝届いた謎の特大ダンベルを見て、私は静かに絶望するわけです。君も衝動買いの墓場、家にありませんか？",
       "visual_search_queries": [
-        "eating chips with funny regret face couch",
-        "checking grocery receipt store bill"
+        "heavy dumbbell delivered package inside room",
+        "person holding head in regret morning"
       ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "実は人生最高額のチップス",
-      "subtitle_color": "cyan",
+      "camera_motion": "zoom_out",
+      "subtitle_text": "君の部屋にも墓場ありませんか？",
+      "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "高級スナック",
-        "レシート"
+        "静かに絶望",
+        "墓場"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -137,9 +137,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "価格の心理学 なぜ、その価格だと買ってしまうのか？",
-    "hook_comment": "「増量中！」の文字に騙されて買った経験、あなたにもありませんか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E4%BE%A1%E6%A0%BC%E3%81%AE%E5%BF%83%E7%90%86%E5%AD%A6%20%E3%81%AA%E3%81%9C%E3%80%81%E3%81%9D%E3%81%AE%E4%BE%A1%E6%A0%BC%E3%81%A0%E3%81%A8%E8%B2%B7%E3%81%A3%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86%E3%81%AE%E3%81%8B%EF%BC%9F&tag=asdghgfds-22"
+    "book_title": "影響力の武器[第三版]: なぜ、人は動かされるのか（ロバート・B・チャルディーニ著）",
+    "hook_comment": "深夜のネット通販で「残り1個」に釣られて買った、一番いらなかった物はなんですか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%3A%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%E8%91%97%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }
