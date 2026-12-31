@@ -13,12 +13,24 @@ ENDING_TYPE_LABEL = {
     "twist": "反転オチ",
 }
 
+def _polygon_enabled() -> bool:
+    """video_style_config.json の polygon_enabled を読む。読めなければ True（旧挙動）。"""
+    try:
+        with open("video_style_config.json", "r", encoding="utf-8") as f:
+            return bool(json.load(f).get("polygon_enabled", True))
+    except Exception:
+        return True
+
+
 def _engine_label(scene: dict, theme: str = "", field: str = "") -> str:
     """シーンの描画エンジン表示（例: ⬟ polygon:bar_graph / 🎬 moviepy）。
 
+    polygon が無効（2026-12-31 の方向転換）のときは常に moviepy と表示する。
     polygon.scene_plan.resolve_scene と同じ判定を使う。import に失敗した
     場合は、明示指定の render_engine / polygon_template だけを表示する。
     """
+    if not _polygon_enabled():
+        return "🎬 moviepy"
     try:
         from polygon.scene_plan import resolve_scene
         engine, templates = resolve_scene(scene, theme, field, quiet=True)
