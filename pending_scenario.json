@@ -1,135 +1,116 @@
 {
-  "title": "最後の1個を奪い合って全員破滅する罠 #Shorts",
-  "theme": "「残り1個」の表示に騙される心理（希少性のヒューリスティックと勝者の呪い）",
-  "field": "大衆心理",
+  "title": "たった1％の差が1年で1260倍の格差になる理由 #Shorts",
+  "theme": "複利と指数の罠による1%格差の爆発",
+  "field": "数学",
   "key_facts": [
-    "「残り1個」という表示を見た瞬間、脳の論理的思考を司る前頭前野の活動が著しく低下し、損失を恐れる扁桃体が暴走する",
-    "ウォチェルらの心理学実験により、全く同じ瓶入りクッキーでも「残り2個」のほうが「10個」ある時より価値や美味しさが2倍近く高く評価される",
-    "見えない他人に奪われる恐怖から、ゲーム理論における「勝者の呪い」が働き、不要なものまで競り勝つために高値で購入してしまう"
+    "毎日1%成長を続けると1年後には約37.8倍に跳ね上がる",
+    "毎日1%サボり続けると1年後には約0.03倍まで激減する",
+    "成長する側とサボる側の格差は1年で約1260倍にまで拡大する",
+    "指数関数による複利効果により初期の微差が後半に不可逆な格差を生む"
   ],
   "angle": "不条理のゲーム理論",
-  "hook": "残りわずかを見ると確実にカモられます",
-  "hook_type": "損得の警告",
-  "emotion": "笑い",
-  "comment_prompt": "深夜のネット通販で「残り1個」に釣られて買った、一番いらなかった物はなんですか？",
-  "ending_type": "question",
-  "opening_line": "残りわずかを見ると確実にカモられます。",
+  "hook": "たった1％の差が1260倍の格差を生む",
+  "hook_type": "数字の衝撃",
+  "emotion": "共感",
+  "comment_prompt": "あなたが今日から始める「1％の小さな改善」は何ですか？コメントで教えてください！",
+  "ending_type": "comment",
+  "opening_line": "たった1％の差が1260倍の格差を生む。",
   "scenes": [
     {
-      "narration": "残りわずかを見ると確実にカモられます。もし深夜の私がネット通販で「残り1点」という文字を見かけたらどうなるか。",
+      "narration": "たった1％の差が1260倍の格差を生む。記者さん、毎日1％成長する相棒とサボる僕、1年後どうなるか分かりますか？",
       "visual_search_queries": [
-        "online shopping laptop late night",
-        "red urgent notification badge"
+        "shiny gold coin macro interview",
+        "two coins diverging scale"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "残り1点に釣られるとカモられます",
+      "subtitle_text": "1％の差が1260倍に！？",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "flash",
       "is_hook": true,
       "emphasis_words": [
-        "残りわずか",
-        "カモられます"
+        "1260倍",
+        "格差"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "私の脳内では損失回避の警報がけたたましく鳴り響き、論理を司る前頭前野の機能が一瞬でシャットダウンします。",
+      "narration": "Q、たった1％でしょ？A、甘いです。1.01の365乗は37.8倍ですが、サボった僕は0.03倍まで縮みます。",
       "visual_search_queries": [
-        "human brain glowing warning light",
-        "stressed person panic buying"
+        "exponential graph animation growing",
+        "financial chart collapse"
       ],
-      "camera_motion": "zoom_out",
-      "subtitle_text": "脳の論理機能が一瞬で停止する",
+      "camera_motion": "static",
+      "subtitle_text": "37.8倍 vs 0.03倍",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "損失回避",
-        "シャットダウン"
+        "37.8倍",
+        "0.03倍"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "心理学の実験では、クッキーの瓶に残り2個しかない場合、10個ある時より味が2倍高く評価される不条理が起きます。",
+      "narration": "Q、なぜそんな差に？A、複利の指数関数です。微差が掛け算で膨らみ、勝者が全てを奪う構造になるからです。",
       "visual_search_queries": [
-        "cookie jar with two cookies left",
-        "psychology lab experiment counter"
+        "chain reaction domino effect",
+        "mathematical formula glow"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "残り2個で価値が2倍に跳ね上がる",
+      "subtitle_text": "掛け算が格差を広げる",
       "subtitle_color": "cyan",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "2倍高く評価",
-        "不条理"
+        "複利",
+        "指数関数"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "さらに「誰かに取られる」という見えないライバルを想像した瞬間、ゲーム理論でいうオークションの罠が炸裂。",
+      "narration": "Q、追いつけないの？A、無理です。一度ついた差を埋めるには、相手の100倍努力しないと追いつけません。",
       "visual_search_queries": [
-        "auctioneer gavel slamming fast",
-        "crowd reaching for single item"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "見えないライバルに競り勝とうとする",
-      "subtitle_color": "yellow",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "オークションの罠",
-        "ライバル"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "商品そのものではなく他人に競り勝つ快感のためだけに、全く不要な高額オプションまでポチってしまいます。",
-      "visual_search_queries": [
-        "clicking buy button fast close up",
-        "credit card payment approved funny"
-      ],
-      "camera_motion": "static",
-      "subtitle_text": "勝つ快感のためだけにポチる",
-      "subtitle_color": "white",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "競り勝つ快感",
-        "ポチって"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "翌朝届いた謎の特大ダンベルを見て、私は静かに絶望するわけです。君も衝動買いの墓場、家にありませんか？",
-      "visual_search_queries": [
-        "heavy dumbbell delivered package inside room",
-        "person holding head in regret morning"
+        "person running behind far distance",
+        "overwhelming gap concept"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "君の部屋にも墓場ありませんか？",
+      "subtitle_text": "100倍努力しないと無理",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
       "screen_effect": "none",
       "is_hook": false,
       "emphasis_words": [
-        "静かに絶望",
-        "墓場"
+        "追いつけない",
+        "100倍努力"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "今日1％だけ自分に投資してみて。1年後、とんでもない化物になれますよ。あなたは今日、何を1％変えますか？",
+      "visual_search_queries": [
+        "motivated person stepping forward",
+        "light bulb idea sunrise"
+      ],
+      "camera_motion": "zoom_in",
+      "subtitle_text": "今日、何を1％変える？",
+      "subtitle_color": "white",
+      "subtitle_position": "center",
+      "screen_effect": "none",
+      "is_hook": false,
+      "emphasis_words": [
+        "投資",
+        "何を1％"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -137,9 +118,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "影響力の武器[第三版]: なぜ、人は動かされるのか（ロバート・B・チャルディーニ著）",
-    "hook_comment": "深夜のネット通販で「残り1個」に釣られて買った、一番いらなかった物はなんですか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%3A%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%E8%91%97%EF%BC%89&tag=asdghgfds-22"
+    "book_title": "複利で好循環をつくるアトミック・ハビッツ",
+    "hook_comment": "毎日1％の積み重ねが人生を激変させる理由、あなたは信じますか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E8%A4%87%E5%88%A9%E3%81%A7%E5%A5%BD%E5%BE%AA%E7%92%B0%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B%E3%82%A2%E3%83%88%E3%83%9F%E3%83%83%E3%82%AF%E3%83%BB%E3%83%8F%E3%83%93%E3%83%83%E3%83%84&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }

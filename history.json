@@ -1773,5 +1773,39 @@
     "retention": null,
     "swipe_rate": null,
     "avg_view_duration": null
+  },
+  {
+    "title": "たった1％の差が1年で1260倍の格差になる理由 #Shorts",
+    "theme": "複利と指数の罠による1%格差の爆発",
+    "selected_theme": "1%の差が100倍の差になる話（複利と指数の罠）",
+    "field": "数学",
+    "key_facts": [
+      "毎日1%成長を続けると1年後には約37.8倍に跳ね上がる",
+      "毎日1%サボり続けると1年後には約0.03倍まで激減する",
+      "成長する側とサボる側の格差は1年で約1260倍にまで拡大する",
+      "指数関数による複利効果により初期の微差が後半に不可逆な格差を生む"
+    ],
+    "angle": "不条理のゲーム理論",
+    "tone": "共感",
+    "hook": "たった1％の差が1260倍の格差を生む",
+    "hook_type": "数字の衝撃",
+    "emotion": "共感",
+    "comment_prompt": "あなたが今日から始める「1％の小さな改善」は何ですか？コメントで教えてください！",
+    "ending_type": "comment",
+    "opening_line": "たった1％の差が1260倍の格差を生む。",
+    "style": {
+      "語り口": "インタビュー形式",
+      "構成": "Q&A",
+      "視点": "モノや動物の視点",
+      "結末": "行動提案",
+      "長さ": "50秒"
+    },
+    "mode": "explore",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "retention": null,
+    "swipe_rate": null,
+    "avg_view_duration": null
   }
 ]
