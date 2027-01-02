@@ -1,116 +1,116 @@
 {
-  "title": "たった1％の差が1年で1260倍の格差になる理由 #Shorts",
-  "theme": "複利と指数の罠による1%格差の爆発",
-  "field": "数学",
+  "title": "寄付箱に1枚入れると4倍集まる心の奇跡 #Shorts",
+  "theme": "「みんなやってる」の一言で財布が開く社会的証明の心理と人間性",
+  "field": "大衆心理",
   "key_facts": [
-    "毎日1%成長を続けると1年後には約37.8倍に跳ね上がる",
-    "毎日1%サボり続けると1年後には約0.03倍まで激減する",
-    "成長する側とサボる側の格差は1年で約1260倍にまで拡大する",
-    "指数関数による複利効果により初期の微差が後半に不可逆な格差を生む"
+    "募金箱に最初から紙幣が入っているだけで寄付率は約4倍に急増する（社会的証明効果）",
+    "「多くの人が参加しています」という同調メッセージで行動確率は30％以上跳ね上がる",
+    "他人に同調して財布を開く瞬間、脳の報酬系が活性化し安心感を得ている",
+    "同調行動は単なる思考停止ではなく他者への信頼と連帯を求める本能である"
   ],
-  "angle": "不条理のゲーム理論",
-  "hook": "たった1％の差が1260倍の格差を生む",
-  "hook_type": "数字の衝撃",
-  "emotion": "共感",
-  "comment_prompt": "あなたが今日から始める「1％の小さな改善」は何ですか？コメントで教えてください！",
-  "ending_type": "comment",
-  "opening_line": "たった1％の差が1260倍の格差を生む。",
+  "angle": "最期のメッセージ",
+  "hook": "「みんな買ってる」に心動いたことない？",
+  "hook_type": "共感の問いかけ",
+  "emotion": "感動",
+  "comment_prompt": "あなたが思わず「みんなに合わせたい」と優しさを注いだ瞬間はありますか？",
+  "ending_type": "twist",
+  "opening_line": "「みんな買ってる」に心動いたことない？静かに息を引き取ったある観察者は、冷たい街頭の募金箱を見つめていました。",
   "scenes": [
     {
-      "narration": "たった1％の差が1260倍の格差を生む。記者さん、毎日1％成長する相棒とサボる僕、1年後どうなるか分かりますか？",
+      "narration": "「みんな買ってる」に心動いたことない？静かに息を引き取ったある観察者は、冷たい街頭の募金箱を見つめていました。",
       "visual_search_queries": [
-        "shiny gold coin macro interview",
-        "two coins diverging scale"
+        "winter street crowd poetic slow motion",
+        "donation box lonely street"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "1％の差が1260倍に！？",
+      "subtitle_text": "「皆買ってる」に心動いたことない？",
       "subtitle_color": "yellow",
       "subtitle_position": "bottom",
-      "screen_effect": "flash",
+      "screen_effect": null,
       "is_hook": true,
       "emphasis_words": [
-        "1260倍",
-        "格差"
+        "心動いたことない",
+        "募金箱"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "Q、たった1％でしょ？A、甘いです。1.01の365乗は37.8倍ですが、サボった僕は0.03倍まで縮みます。",
+      "narration": "空っぽの箱には誰も見向きもしないのに、たった一枚のお札が入るだけで、寄付の確率は一気に四倍へ跳ね上がります。",
       "visual_search_queries": [
-        "exponential graph animation growing",
-        "financial chart collapse"
+        "money in donation box close up",
+        "coin falling slow motion cinematic"
       ],
       "camera_motion": "static",
-      "subtitle_text": "37.8倍 vs 0.03倍",
+      "subtitle_text": "1枚の札で寄付が4倍に跳ね上がる",
       "subtitle_color": "white",
       "subtitle_position": "bottom",
-      "screen_effect": "none",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "37.8倍",
-        "0.03倍"
+        "四倍",
+        "跳ね上がる"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "Q、なぜそんな差に？A、複利の指数関数です。微差が掛け算で膨らみ、勝者が全てを奪う構造になるからです。",
+      "narration": "「大勢が支えています」という一言で、人の財布は開く。脳の報酬系が反応し、群れの一員になれた安心感に包まれるからです。",
       "visual_search_queries": [
-        "chain reaction domino effect",
-        "mathematical formula glow"
-      ],
-      "camera_motion": "zoom_in",
-      "subtitle_text": "掛け算が格差を広げる",
-      "subtitle_color": "cyan",
-      "subtitle_position": "bottom",
-      "screen_effect": "none",
-      "is_hook": false,
-      "emphasis_words": [
-        "複利",
-        "指数関数"
-      ],
-      "render_engine": "moviepy",
-      "polygon_template": "",
-      "polygon_params": {}
-    },
-    {
-      "narration": "Q、追いつけないの？A、無理です。一度ついた差を埋めるには、相手の100倍努力しないと追いつけません。",
-      "visual_search_queries": [
-        "person running behind far distance",
-        "overwhelming gap concept"
+        "brain neuron glowing warm light",
+        "human connection hands holding"
       ],
       "camera_motion": "zoom_out",
-      "subtitle_text": "100倍努力しないと無理",
-      "subtitle_color": "yellow",
+      "subtitle_text": "安心感という脳の報酬",
+      "subtitle_color": "cyan",
       "subtitle_position": "bottom",
-      "screen_effect": "none",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "追いつけない",
-        "100倍努力"
+        "報酬系",
+        "安心感"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
       "polygon_params": {}
     },
     {
-      "narration": "今日1％だけ自分に投資してみて。1年後、とんでもない化物になれますよ。あなたは今日、何を1％変えますか？",
+      "narration": "人はただ流され、カモにされているだけなのでしょうか。いいえ、彼が最期に遺した手記には、全く逆の真実が記されていました。",
       "visual_search_queries": [
-        "motivated person stepping forward",
-        "light bulb idea sunrise"
+        "vintage journal fountain pen writing",
+        "gentle sunlight sunset window"
       ],
       "camera_motion": "zoom_in",
-      "subtitle_text": "今日、何を1％変える？",
+      "subtitle_text": "最期の手記に遺された逆の真実",
       "subtitle_color": "white",
-      "subtitle_position": "center",
-      "screen_effect": "none",
+      "subtitle_position": "bottom",
+      "screen_effect": null,
       "is_hook": false,
       "emphasis_words": [
-        "投資",
-        "何を1％"
+        "最期の手記",
+        "真実"
+      ],
+      "render_engine": "moviepy",
+      "polygon_template": "",
+      "polygon_params": {}
+    },
+    {
+      "narration": "「私が差し出したのはお金ではない。見知らぬ誰かの善意を、信じた証だ」。同調とは、人が孤独を越えて繋がる祈りなのかもしれません。",
+      "visual_search_queries": [
+        "people walking smiling together warm sunlight",
+        "hope emotional cinematic sunset"
+      ],
+      "camera_motion": "zoom_out",
+      "subtitle_text": "同調とは、孤独を超える祈り",
+      "subtitle_color": "yellow",
+      "subtitle_position": "bottom",
+      "screen_effect": null,
+      "is_hook": false,
+      "emphasis_words": [
+        "善意を信じた証",
+        "祈り"
       ],
       "render_engine": "moviepy",
       "polygon_template": "",
@@ -118,9 +118,9 @@
     }
   ],
   "reference_book": {
-    "book_title": "複利で好循環をつくるアトミック・ハビッツ",
-    "hook_comment": "毎日1％の積み重ねが人生を激変させる理由、あなたは信じますか？",
-    "amazon_url": "https://www.amazon.co.jp/s?k=%E8%A4%87%E5%88%A9%E3%81%A7%E5%A5%BD%E5%BE%AA%E7%92%B0%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B%E3%82%A2%E3%83%88%E3%83%9F%E3%83%83%E3%82%AF%E3%83%BB%E3%83%8F%E3%83%93%E3%83%83%E3%83%84&tag=asdghgfds-22"
+    "book_title": "影響力の武器[第三版]: なぜ、人は動かされるのか（ロバート・B・チャルディーニ著）",
+    "hook_comment": "周りに流されて買ったもの、後悔していますか？それとも救われましたか？",
+    "amazon_url": "https://www.amazon.co.jp/s?k=%E5%BD%B1%E9%9F%BF%E5%8A%9B%E3%81%AE%E6%AD%A6%E5%99%A8%5B%E7%AC%AC%E4%B8%89%E7%89%88%5D%3A%20%E3%81%AA%E3%81%9C%E3%80%81%E4%BA%BA%E3%81%AF%E5%8B%95%E3%81%8B%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%88%E3%83%AD%E3%83%90%E3%83%BC%E3%83%88%E3%83%BBB%E3%83%BB%E3%83%81%E3%83%A3%E3%83%AB%E3%83%87%E3%82%A3%E3%83%BC%E3%83%8B%E8%91%97%EF%BC%89&tag=asdghgfds-22"
   },
   "uncertain_facts": []
 }
